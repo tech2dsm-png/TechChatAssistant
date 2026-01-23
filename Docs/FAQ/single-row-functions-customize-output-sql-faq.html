@@ -1,0 +1,578 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>SQL Single-Row Functions FAQs – UPPER, LOWER, ROUND, TO_DATE Explained</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="single-row functions SQL, customize SQL output, SQL single-row functions FAQ, SQL UPPER function, SQL LOWER function, SQL ROUND function, SQL TO_DATE function, SQL interview questions">
+		<meta name="description" content="Learn SQL single-row functions like UPPER, LOWER, ROUND, TO_DATE, and more. Includes real-world examples and FAQs for interview preparation and SQL practice." />
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/single-row-functions-customize-output-sql-faq.html" />
+
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script type="application/ld+json">
+					{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1. What is an SQL Single-row function? How is it different from a multi-row function?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Single-row function in SQL works on each individual row and returns one result per row. Examples include functions like UPPER(), LOWER() and TRIM(). These functions operate on specific data values within a single row at a time. Multi-row functions, or aggregate functions like SUM(), AVG(), or COUNT(), work across multiple rows and return a single summarized value. Single-row functions help format or change data in each row without affecting others, such as converting text to uppercase or rounding numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2. How does the UPPER() function convert text to all uppercase in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The UPPER() function converts all letters in a string to uppercase. For example, UPPER('hello') returns 'HELLO'. It's useful for standardizing text, especially for case-insensitive comparisons or to display data consistently in uppercase."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3. How would you use the LOWER() function to convert all characters in a string to lowercase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The LOWER() function converts all letters in a string to lowercase. For example, LOWER('HELLO') returns 'hello'. It helps create consistent text formatting, especially useful for case-insensitive searches or a friendlier display."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4. What does SQL’s TRIM() function do and how does it remove unwanted characters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The TRIM() function removes extra spaces or specified characters from the start and end of a string. For example, TRIM(' hello ') returns 'hello'. It cleans messy data where users might add unwanted spaces, ensuring accurate searching and matching."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5. How does the SQL CONCAT() function combine two or more strings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CONCAT() function joins multiple strings into one. For example, CONCAT('Hello', ' ', 'World') returns 'Hello World'. It's helpful to merge text from different columns or values, like combining first and last names or building custom messages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "6. How does the LENGTH() function return the number of characters in a string in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The LENGTH() function counts the total number of characters in a string, including spaces. For example, LENGTH('hello') returns 5. It's useful for validating input lengths or controlling how much text gets stored or displayed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "7. Explain the use of SUBSTR() function to extract a substring from a string.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The SUBSTR() function extracts a part of a string. For example, SUBSTR('hello world', 1, 5) returns 'hello'. It’s useful to get portions like area codes from phone numbers or usernames from emails."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "8. What is SQL's ROUND() function? How would someone use it to round a numeric value to a specific decimal place?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ROUND() rounds a number to the specified decimal places. For example, ROUND(123.456, 2) returns 123.46. It cleans up numbers for prices or reports, making values easier to read and consistent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "9. What is the use of CEIL() function in SQL and when would you use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CEIL() rounds a number up to the nearest whole number. For example, CEIL(4.3) returns 5. Use it when you always want to round up, like counting how many boxes are needed when packing items."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "10. How does the SQL FLOOR() function work? What result does it give when applied to a decimal number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FLOOR() rounds a number down to the nearest whole number. For example, FLOOR(4.7) returns 4. It’s useful for conservative estimates or when you want to avoid overcounting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "11. How does the MOD() SQL function return the remainder of a division operation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MOD() returns the remainder after dividing one number by another. For example, MOD(10, 3) equals 1. It’s handy to check divisibility or handle repeating cycles like scheduling tasks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "12. What does NVL() do in SQL, and how does it replace NULL values with a specified value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NVL() replaces NULL values with a value you specify. For example, NVL(salary, 0) turns NULL salaries into 0, helping keep data complete and preventing calculation errors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "13. What is the difference between COALESCE() and NVL() functions in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "COALESCE() returns the first non-NULL value from a list, like COALESCE(NULL, 'Hello', 'World') returning 'Hello'. Unlike NVL(), which handles only two values, COALESCE() can check many, making it more flexible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "14. How can you use the TO_CHAR() function to display dates as formatted strings in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TO_CHAR() converts a date into a readable text format. For example, TO_CHAR(SYSDATE, 'YYYY-MM-DD') returns '2024-11-26'. This is great for reports or user displays where date formatting matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "15. What does the TO_DATE() function do, and how can it convert a string into a date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TO_DATE() converts a string into a date format SQL understands. For example, TO_DATE('2024-11-26', 'YYYY-MM-DD') turns the string into an actual date, enabling accurate date operations like sorting and filtering."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "16. How does the TO_NUMBER() function convert strings into numbers in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TO_NUMBER() changes a numeric-looking string into a real number. For example, TO_NUMBER('1234.56') becomes the number 1234.56, allowing proper math calculations and avoiding errors with text data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "17. What does the TRUNC() function in SQL do? When would you use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The TRUNC() function cuts off a number or date to a specific decimal place or date part without rounding. For example, TRUNC(123.456, 2) returns 123.45, simply dropping the digits after two decimals. This is especially useful in financial calculations where you want to show precise values without rounding up or down. It’s also handy when working with dates — for example, removing the time portion and keeping only the date, making your results cleaner and easier to work with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "18. How can you use the REPLACE() function in SQL to substitute part of a string with another value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The REPLACE() function swaps out all occurrences of a specified substring within a string with a new value. For example, REPLACE('Hello World', 'World', 'SQL') will return 'Hello SQL'. This function is perfect when you want to update or clean up text data in bulk. Say you have outdated terms or misspellings in customer records — with REPLACE(), you can fix them all at once instead of editing each entry manually. It’s a simple yet powerful tool for managing your text fields efficiently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "19. What is the use of the LPAD() function in SQL and how does it work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The LPAD() function adds extra characters to the left side of a string until it reaches a certain length. For example, LPAD('123', 5, '0') returns '00123'. This is great when you want your data to have a consistent format — like padding zip codes, invoice numbers, or IDs with leading zeros. It ensures that all values line up neatly in reports or data exports, making your dataset look clean and professional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "20. How would you pad a string on the right using the RPAD() function in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The RPAD() function adds padding characters to the right side of a string to reach a desired length. For example, RPAD('Hello', 10, '*') returns 'Hello*****'. This is useful for formatting columns where fixed-length text is required. Whether it’s product codes or account numbers, RPAD() helps keep your data consistent by filling in extra spaces with characters you choose, giving your output a neat and uniform appearance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "21. What is the SIGN() function in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The SIGN() function tells you whether a number is positive, negative, or zero by returning 1, -1, or 0 respectively. For example, SIGN(-5) returns -1 and SIGN(10) returns 1. It’s especially helpful for classifying data based on its sign. In finance, for example, you could use it to quickly separate credits (positive values) from debits (negative values). It’s a simple yet powerful way to understand the direction of your numerical data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "22. What does the NVL2() SQL function do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The NVL2() function is a powerful way to handle NULL values in your data. It checks whether an expression is NULL or not, and returns one value if it is NOT NULL, and another value if it IS NULL. For example, if you run NVL2(NULL, 'Not Null', 'Null'), it will return 'Null' because the expression is NULL. This function is especially useful in reports or data processing when you want to clearly show different outcomes depending on whether data exists or is missing. Unlike NVL(), which only replaces NULL with one value, NVL2() gives you the flexibility to return different results for both cases, making your data handling much more precise and customizable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "23. How is the EXTRACT() function used in SQL to get parts of a date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The EXTRACT() function is designed to pull out specific parts of a date or time, such as the year, month, day, hour, or minute. For example, EXTRACT(YEAR FROM SYSDATE) returns the current year as a number. This function is incredibly helpful when you want to analyze or filter data by date components. Imagine you want to generate reports grouped by year or filter records to just those from a specific month — EXTRACT() makes this simple by breaking down complex date values into individual, usable parts. This helps you work with dates more flexibly and accurately in your queries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "24. How does the CONVERT() function in SQL change the data type of a value or column?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CONVERT() function allows you to change the data type of a value or an entire column from one format to another. For example, if you have the number 123 and you want to turn it into a string, you can use CONVERT(VARCHAR, 123), which will output '123' as text. This is very useful when your data needs to be treated differently depending on context. Say you want to apply string functions like UPPER() or SUBSTRING() to a numeric value — converting it to a string first makes this possible. It also helps prevent errors by ensuring that the data type matches the operation you want to perform, giving you more control and flexibility in your SQL queries."
+      }
+    }
+  ]
+}
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> SQL Single Row Functions  Interview questions SQL </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >Single Row Functions in SQL, Frequently Asked Questions to Customize Output.</h1>
+											
+													
+				<hr>
+				<h3>1. What is an SQL Single-row function? How is it different from a multi-row function?</h3>
+				 <p> A Single-row function in SQL works on each individual row and returns one result per row. Examples include functions like <code>UPPER()</code>, <code>LOWER()</code> and <code>TRIM()</code>. These functions operate on specific data values—like text or numbers—within a single row at a time.
+				On the other hand, multi-row functions, often called aggregate functions (like <code>SUM()</code>, <code>AVG()</code> or <code>COUNT()</code>), work across multiple rows and return a single value summarizing those rows.
+
+				Single-row functions are especially handy when you want to change or format data in each row without affecting others. For example, you might want to convert a name to uppercase, remove extra spaces from a string or round a number—all without changing the entire dataset. These functions help clean and transform data individually, making your results easier to read and work with.
+
+				</p> 
+				<hr> 
+				<h3>2. How does the UPPER() function convert text to all uppercase in SQL?</h3>
+				 <p> The <code>UPPER()</code> function takes any string and changes all its letters to uppercase. For instance, if you write <code>UPPER('hello')</code>, it will return <code>'HELLO'</code>.
+				This is really useful when you want to standardize text, especially in comparisons. For example, sometimes users enter data in different cases—like "Apple" or "apple". Using <code>UPPER()</code> ensures everything is in the same case, making it easier to compare or display results consistently. It also cleans up reports by showing all text in uppercase if that’s the preferred style.</p>
+ 				<hr> 
+ 			<h3>3. How would you use the LOWER() function to convert all characters in a string to lowercase?</h3>
+ 			 <p> The <code>LOWER()</code> function works the opposite way it converts all letters in a string to lowercase. For example, <code>LOWER('HELLO')</code> returns <code>'hello'</code>.
+			Just like <code>UPPER()</code>, <code>LOWER()</code> is great for making text consistent, especially when you want to ignore case differences in searches or comparisons. It’s also useful when you want the text to look friendlier or simpler on screen, as all lowercase letters often feel more casual or easier to read.
+
+			</p>
+						 <hr>
+			  <h3>4. What does SQL’s TRIM() function do and how does it remove unwanted characters?</h3>
+			   <p> The <code>TRIM()</code> function removes extra spaces (or sometimes other characters) from the start and end of a string. For example, <code>TRIM(' hello ')</code> returns <code>'hello'</code>, cutting off those unwanted spaces.</p><p>
+			This is super helpful when dealing with messy data where users might accidentally add spaces before or after words. Those extra spaces can cause problems when searching or matching data because 'hello' and ' hello ' wouldn’t be equal. Using <code>TRIM()</code> cleans things up and helps keep your queries accurate and your results consistent.
+
+			</p> 
+			<hr> 
+			<h3>5. How does the SQL CONCAT() function combine two or more strings?</h3>
+			 <p> The <code>CONCAT()</code> function joins multiple strings into one. For example, <code>CONCAT('Hello', ' ', 'World')</code> returns <code>'Hello World'</code>.
+			This is especially useful when you want to combine pieces of text from different columns or values. For example, if you have separate first and last names, you can combine them into a full name. Or you might create custom messages by joining fixed text with data from your database. It makes building readable and meaningful strings much easier.
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/sql-single-row-functions-faq.jpg" width="430" height="340" alt="SQL single row functions FAQ, Guide to customizing output using UPPER, LOWER, TO_DATE and ROUND functions">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	 <h3>6. How does the LENGTH() function return the number of characters in a string in SQL?</h3><p> The LENGTH() function counts the total number of characters in a string, including spaces. For example, LENGTH('hello') returns 5 because there are five letters. This function is really helpful when you want to check the size of text data. Imagine you want to make sure a username or a comment doesn’t get too long — LENGTH() helps you verify that easily. It’s a simple way to validate user input or control how much text gets stored or displayed. </p> 
+							     	 <hr> 
+							     	  <h3>7. Explain the use of SUBSTR() function to extract a substring from a string.</h3> 
+							     	  <p>The SUBSTR() function lets you pull out a smaller part of a string. For example, SUBSTR('hello world', 1, 5) gives you 'hello'. This is super useful when you only need a portion of the text. You tell SUBSTR() where to start and how many characters you want to grab. Think about extracting an area code from a phone number or getting just the username part of an email address — SUBSTR() makes these tasks easy. </p> <hr>
+							     	  <h3>8. What is SQL's ROUND() function? How would someone use it to round a numeric value to a specific decimal place?</h3>
+							     	   <p>  ROUND() rounds a number to the number of decimal places you choose. For instance, ROUND(123.456, 2) will return 123.46, rounding the number to two decimal places. This is handy when you want numbers to look cleaner or fit a certain format — like prices in a store or measurements in a report. It helps avoid long, messy decimals and makes sure your numbers are easy to read and consistent. </p>
+				<hr>
+			</article>
+			<article>
+				 <h3>9. What is the use of CEIL() function in SQL and when would you use it?</h3>
+				 <p> The CEIL() function rounds a number up to the nearest whole number. For example, CEIL(4.3) returns 5. You’d use CEIL() anytime you want to always round up. Imagine you’re packing items into boxes and you need to figure out how many boxes to use. If there’s a partial box needed, CEIL() helps count it as a full box — because you can’t have half a box! This is perfect for situations where you don’t want to underestimate. </p> 
+				 <hr>
+				   <h3>10. How does the SQL FLOOR() function work? What result does it give when applied to a decimal number?</h3>
+				   <p> FLOOR() rounds a number down to the nearest whole number. For example, FLOOR(4.7) returns 4. This function is handy when you want to avoid overestimating values. Say you want to know how many pages a set of items will take, but you want to round down to avoid counting extra pages unnecessarily. FLOOR() helps you round numbers down to be more conservative with your estimates. </p> 
+				   <hr> 
+				   <h3>11. How does the MOD() SQL function return the remainder of a division operation?</h3>
+				   <p>  MOD() gives you the remainder after dividing one number by another. For example, MOD(10, 3) equals 1 because 10 divided by 3 leaves a remainder of 1. This function is useful in situations where the remainder matters — like checking if a number is divisible by another (if the remainder is zero) or in repeating cycles, such as rotating through a list of items or scheduling tasks.
+				    </p> 
+				    <hr> 
+				     <h3>12. What does NVL() do in SQL, and how does it replace NULL values with a specified value?</h3>
+				     <p> NVL() replaces NULL values with a value you choose. For example, NVL(salary, 0) changes any NULL salary values to 0. This helps keep your data clean and easier to work with. NULLs can cause issues in calculations or make reports confusing. By replacing NULLs with a default like zero, you ensure your results are complete and easier to understand. </p>
+				      <hr>
+				        <h3>13. What is the difference between COALESCE() and NVL() functions in SQL?</h3>
+				        <p> COALESCE() returns the first non-NULL value from a list of values. For example, SELECT COALESCE(NULL, 'Hello', 'World') would return 'Hello'. Unlike NVL(), which only works with two values, COALESCE() can check many values and picks the first one that’s not NULL. This makes COALESCE() more flexible and powerful when you need to handle multiple possible NULL values in your data. </p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										<h3>14. How can you use the TO_CHAR() function to display dates as formatted strings in SQL?</h3>
+				<p>
+				  The <code>TO_CHAR()</code> function is super handy when you want to turn a date value into a readable text format. For example, using <code>TO_CHAR(SYSDATE, 'YYYY-MM-DD')</code> will show today’s date like <strong>2024-11-26</strong>.  
+				  This helps a lot when you need dates in a specific style — whether for reports, user-friendly displays, or just to keep things consistent. You can customize the format to show the year, month, day, or combine them in any way that fits your needs.
+				</p>
+				<hr>
+
+				<h3>15. What does the TO_DATE() function do, and how can it convert a string into a date?</h3>
+				<p>
+				  When you have a date stored as text, the <code>TO_DATE()</code> function converts that string into a proper date format SQL can understand. For example, <code>TO_DATE('2024-11-26', 'YYYY-MM-DD')</code> changes the string '2024-11-26' into an actual date.  
+				  This is especially useful when working with data imported from external sources or user inputs. It lets you sort, filter, or calculate date differences without errors, ensuring your database handles dates correctly and consistently.
+				</p>
+				<hr>
+
+				<h3>16. How does the TO_NUMBER() function convert strings into numbers in SQL?</h3>
+				<p>
+				  The <code>TO_NUMBER()</code> function takes a string that looks like a number and turns it into a real numeric value. For example, <code>TO_NUMBER('1234.56')</code> converts the text '1234.56' into the number <strong>1234.56</strong>.  
+				  This is essential when numbers are stored as text but you want to perform calculations like adding, subtracting, or averaging. Without this conversion, SQL won’t be able to do math with those values properly and may throw errors.
+				</p>
+			</article><hr>
+			<article>
+				<h3>17. What does the TRUNC() function in SQL do? When would you use it?</h3>
+				 <p> The <code>TRUNC()</code> function cuts off a number or date to a specific decimal place or date part without rounding. For example, <code>TRUNC(123.456, 2)</code> returns <code>123.45</code>, simply dropping the digits after two decimals.
+				This is especially useful in financial calculations where you want to show precise values without rounding up or down. It’s also handy when working with dates — for example, removing the time portion and keeping only the date, making your results cleaner and easier to work with.
+
+				</p>
+				 <hr>
+				  <h3>18. How can you use the REPLACE() function in SQL to substitute part of a string with another value?</h3> 
+				  <p> The <code>REPLACE()</code> function swaps out all occurrences of a specified substring within a string with a new value. For example, <code>REPLACE('Hello World', 'World', 'SQL')</code> will return <code>'Hello SQL'</code>.
+				This function is perfect when you want to update or clean up text data in bulk. Say you have outdated terms or misspellings in customer records — with <code>REPLACE()</code>, you can fix them all at once instead of editing each entry manually. It’s a simple yet powerful tool for managing your text fields efficiently.
+
+				</p>
+				 <hr>
+				  <h3>19. What is the use of the LPAD() function in SQL and how does it work?</h3>
+				   <p> The <code>LPAD()</code> function adds extra characters to the left side of a string until it reaches a certain length. For example, <code>LPAD('123', 5, '0')</code> returns <code>'00123'</code>.
+				This is great when you want your data to have a consistent format — like padding zip codes, invoice numbers, or IDs with leading zeros. It ensures that all values line up neatly in reports or data exports, making your dataset look clean and professional.
+
+				</p>
+				 <hr> 
+				 <h3>20. How would you pad a string on the right using the RPAD() function in SQL?</h3> 
+				 <p> The <code>RPAD()</code> function adds padding characters to the right side of a string to reach a desired length. For example, <code>RPAD('Hello', 10, '*')</code> returns <code>'Hello*****'</code>.
+				This is useful for formatting columns where fixed-length text is required. Whether it’s product codes or account numbers, <code>RPAD()</code> helps keep your data consistent by filling in extra spaces with characters you choose, giving your output a neat and uniform appearance.
+
+				</p> 
+				<hr>
+				<h3>21. What is the SIGN() function in SQL?</h3>
+				 <p> The <code>SIGN()</code> function tells you whether a number is positive, negative, or zero by returning 1, -1, or 0 respectively. For example, <code>SIGN(-5)</code> returns <code>-1</code> and <code>SIGN(10)</code> returns <code>1</code>.
+				It’s especially helpful for classifying data based on its sign. In finance, for example, you could use it to quickly separate credits (positive values) from debits (negative values). It’s a simple yet powerful way to understand the direction of your numerical data.
+
+				</p>
+			</article>
+			<hr>
+			<article>
+				<h3>22. What does the NVL2() SQL function do?</h3>
+				<p>
+				The NVL2() function is a powerful way to handle NULL values in your data. It checks whether an expression is NULL or not, and returns one value if it is NOT NULL, and another value if it IS NULL. For example, if you run NVL2(NULL, 'Not Null', 'Null'), it will return 'Null' because the expression is NULL.<br>
+				This function is especially useful in reports or data processing when you want to clearly show different outcomes depending on whether data exists or is missing. Unlike NVL(), which only replaces NULL with one value, NVL2() gives you the flexibility to return different results for both cases, making your data handling much more precise and customizable.
+				</p>
+				<hr>
+
+				<h3>23. How is the EXTRACT() function used in SQL to get parts of a date?</h3>
+				<p>
+				The EXTRACT() function is designed to pull out specific parts of a date or time, such as the year, month, day, hour, or minute. For example, EXTRACT(YEAR FROM SYSDATE) returns the current year as a number.<br>
+				This function is incredibly helpful when you want to analyze or filter data by date components. Imagine you want to generate reports grouped by year or filter records to just those from a specific month — EXTRACT() makes this simple by breaking down complex date values into individual, usable parts. This helps you work with dates more flexibly and accurately in your queries.
+				</p>
+				<hr>
+
+				<h3>24. How does the CONVERT() function in SQL change the data type of a value or column?</h3>
+				<p>
+				The CONVERT() function allows you to change the data type of a value or an entire column from one format to another. For example, if you have the number 123 and you want to turn it into a string, you can use CONVERT(VARCHAR, 123), which will output '123' as text.<br>
+				This is very useful when your data needs to be treated differently depending on context. Say you want to apply string functions like UPPER() or SUBSTRING() to a numeric value — converting it to a string first makes this possible. It also helps prevent errors by ensuring that the data type matches the operation you want to perform, giving you more control and flexibility in your SQL queries.
+				</p>
+			</article>
+			<hr>
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrive data Using SELECT Statement FAQ</a> ||&emsp;Next Topic==>
+											<a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Function To Customize output  FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="https://www.sankalandtech.com/sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/employee-salary-management-sql/salary-queries-for-interviews-employee-table.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+												<b>  Other Topics</b><br>
+											
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/joins-with-group-by-having.html">Joins With Group by Having</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="https://www.sankalandtech.com/Tutorials/Python/interview-questions/python-tuples-sets-guide.html">Python Topics wise Interview Questions</a>&emsp;
+		<a href="https://www.sankalandtech.com/Tutorials/java-interview-questions/advanced-threads-and-concurrency-in-java-interview-questions-faqs.html"> Java Topics wise Interview Questions</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Inteerview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

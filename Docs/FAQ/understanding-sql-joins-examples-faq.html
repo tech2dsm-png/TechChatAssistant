@@ -1,0 +1,608 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>SQL Joins Explained: FAQs with Examples to Combine Data Effectively</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL joins explained,SQL join examples FAQ,Cross join vs inner join,
+SQL natural join examples,Outer join in SQL,SQL join types,Combining data SQL joins">
+		
+		<meta name="description" content="Master SQL joins with this comprehensive FAQ. Learn how to use inner join, cross join, outer join, natural join, and more with practical examples for combining data across tables."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/understanding-sql-joins-examples-faq.html"/>
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Displaying Data from multiple tables SQL FAQ </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >Comprehensive FAQ on SQL Joins with Examples to Combine Data.</h1>
+											
+													
+				<hr>
+				<p>
+				<b >26.Can you use JOINs with UNION or INTERSECT? How does that work?</b><br>			 
+				Explanation: Yes, you can combine JOINs with UNION or INTERSECT to refine your query results. UNION and INTERSECT are set operations used to combine or find common results between two result sets, respectively. You can perform JOINs within the individual queries before applying UNION or INTERSECT.<br>
+				•UNION merges two result sets into one, eliminating duplicate rows.<br>
+				•INTERSECT return only those rows shared in common between two resultsets<br>
+				Next example<br>
+				SELECT EmployeeName FROM Employees<br>
+				JOIN Departments ON Employees.DepartmentID = Departments.DepartmentID<br>
+				WHERE DepartmentName = 'HR'<br>
+				UNION<br>
+				SELECT EmployeeName FROM Employees<br>
+				JOIN Projects ON Employees.EmployeeID = Projects.EmployeeID<br>
+				WHERE ProjectName = 'Project A';<br>
+				In this question, UNION joins the two names of employees together: one from the join of Employees and Departments and another from the join of Employees and Projects. The output contains all employees who either belong to the HR department or who work on "Project A."<br>
+				Additional Materials:<br>
+				MySQL, PostgreSQL, SQL Server Union and Intersect are supported by all these DBMS systems. PostgreSQL supports more complicated set operations.
+
+
+				
+					</p>
+					<hr>
+					<p>
+					<b >27.	How do you handle NULL values in a JOIN query and what are implications for your results?</b></br><br>
+					 Handling NULL values with the JOIN query is a real nightmare as NULLs are used when values are missing and to be compared with other values is one of the SQL's confusing acts that result in unexpected outcome. Results depend on join being used if there are any NULL values in the operation.<br>
+					•In INNER JOIN: rows with NULL values in the join columns are not returned because NULL does not equal any value.<br>
+					•In OUTER JOINs (LEFT, RIGHT, FULL): NULL values are returned in columns where there is no matching row in the other table. For example, in a LEFT JOIN if the right table doesn't have a matching row then the result will contain NULLs for columns from the right table.<br>
+					Example:<br>
+					SELECT E.EmployeeName, D.DepartmentName<br>
+					FROM Employees E<br>
+					LEFT JOIN Departments D ON E.DepartmentID = D.DepartmentID;<br>
+					If an employee is assigned to no department, then the result will show NULL in the DepartmentName.<br>
+					Notes:<br>
+					•MySQL, PostgreSQL, SQL Server: These databases are the same in their handling of NULL values in JOINs. NULL handling in PostgreSQL is even more intuitive with advanced set operations, whereas SQL Server supports options like ISNULL() or COALESCE() to manage NULL values more explicitly.
+
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >28.How would you join three or more tables in one query? Give an example for different types of joins.</b><br>	
+
+				When you join more than three tables in a SQL query, you can combine their data using different types of joins. Generally, there are three types: INNER JOIN, LEFT JOIN and RIGHT JOIN.<br>
+						Explanation<br>
+						1.INNER JOIN: It combines rows from all the tables where there is a match in the join condition.<br>
+						2.LEFT JOIN: It returns all rows from the left table and the matched rows from the right table. If no match is found then NULL values are returned for the right table.<br>
+						3.RIGHT JOIN: This returns all rows from the right table and the matching rows from the left table. If there is no match, it returns NULL values for the left table.<br>
+						Consider the following three tables<br>
+						Customers: This contains details of customers.<br>
+						Orders: This stores customer orders.<br>
+						Products: This contains the list of product details.<br>
+						SELECT<br>
+						c.CustomerName,<br>
+						o.OrderID,<br>
+						p.ProductName<br>
+						FROM<br>
+						Customers c<br>
+						INNER JOIN Orders o ON c.CustomerID = o.CustomerID<br>
+						INNER JOIN Products p ON o.ProductID = p.ProductID;<br>
+						Description:<br>
+						This query joins the Customers, Orders and Products tables. It retrieves the customer name, order ID and product name if all relationships match. You can modify the type of join such as LEFT JOIN based on whether you would like to retrieve unmatched records from one table.
+
+
+									
+				 </p>
+			    <hr>
+			    <p>
+			    <b >29.How do you use joins with window functions to analyze data?</b><br>
+				Using Window function You can perform calculations in rows of a table regarding the current row without collapsed result set. When in combination with joins it is extremely powerful for advanced data analytics.<br>
+				Use a JOIN to put data from multiple tables in an ORDER by statement and then apply an arithmetic function like ROW_NUMBER or RANK to analyze trends or ranks.<br>
+				Example<br>
+				SELECT E.EmployeeName, D.DepartmentName,<br> RANK() OVER (PARTITION BY D.DepartmentID ORDER BY E.Salary DESC) AS Rank<br>
+				FROM Employees E<br>
+				INNER JOIN Departments D ON E.DepartmentID = D.DepartmentID;<br>
+				In this query, RANK() is used to rank employees within their department based on their salary after performing the INNER JOIN with Departments.<br>
+				Notes:<br>
+				• MySQL, PostgreSQL, SQL Server: PostgreSQL and SQL Server handle window functions with joins pretty well. Window functions in MySQL work only starting from version 8.0. So here again the performance can depend on the MySQL version used.
+
+
+
+				
+		</p>
+		<hr>
+		<p>
+		<b >30. Can you do a join on more than one condition? If so, how?</b><br>
+		 
+		Yes, you can do a join on more than one condition using the AND or OR in the ON clause. This lets you join tables based on more than one column. It is useful to get better matching between the tables.<br>
+		SELECT E.EmployeeName, D.DepartmentName<br>
+		FROM Employees E<br>
+		JOIN Departments D<br>
+		ON E.DepartmentID = D.DepartmentID AND E.LocationID = D.LocationID;<br>
+		This join condition is based on two matching columns DepartmentID and LocationID between the Employees and Departments table.<br>
+		Notes<br>
+		• MySQL, PostgreSQL, SQL Server: All of the above databases support multiple joins. SQL Server and PostgreSQL are optimized for multi join operations, while MySQL will also handle multi join fairly well but would be needing more optimization for very big datasets.
+
+
+
+
+
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/sql-joins-examples-faq.jpg" width="430" height="340" alt="Illustration of SQL join types, including cross join, inner join, outer join and natural join, with examples.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >31.How does SQL optimize the execution of complex queries with multiple JOINs and how do you tune a query to run better?</b><br>
+							     	SQL optimizes the complex query with multiple JOINs by producing an execution plan, which shows how many operations should be carried out and which tables and indexes to use. The optimizer determines which join strategies such as nested loops or hash joins should be applied in light of the data size and structure for optimal processing.<br>
+					Indexes on join keys are most important. For example, selecting Orders and Customers based upon CustomerID improves data access speed through indexed columns where appropriate. Filtering early where possible also avoids extra unnecessary processing and returning the minimum number of columns eliminates additional computationally intensive operations.<br>
+					 example:<br>
+					SELECT e.Name, d.DepartmentName<br>
+					FROM Employees e<br>
+					INNER JOIN Departments d ON e.DepartmentID = d.DepartmentID<br>
+					WHERE d.Location = 'New York';<br>
+					For instance, indexing DepartmentID and filtering with the WHERE condition improve performance in this example.
+					In summary, SQL optimizes because of better planning, indexing and data processing. Developers can improve performance by careful design of queries.
+
+									
+
+
+
+
+							     	
+								</p><hr>
+								<p>
+								<b >32.How do you use joins with subqueries for filtering results?</b><br>
+								Using joins with subqueries help filter SQL query results by combining the power of joins and subqueries. This is how it's done:<br>
+
+					<b>Subquery in the WHERE Clause:</b><br>
+					A subquery is used in the WHERE clause to filter the results. For example, get employees in the 'Sales' department:<br>
+
+					SELECT e.EmployeeID, e.Name<br>
+					FROM Employees e<br>
+					WHERE e.DepartmentID = (SELECT d.DepartmentID FROM Departments d WHERE d.Name = 'Sales');<br>
+					The subquery fetches the DepartmentID for 'Sales', which is used by the main query to filter employees.<br>
+					<b>Subquery in the FROM Clause:</b><br>
+					A subquery in the FROM clause forms a temporary dataset for further joins.<br> For instance,<br>
+
+					SELECT e.EmployeeID, e.Name, t.TotalSales<br>
+					FROM Employees e<br>
+					JOIN (SELECT EmployeeID, SUM(SalesAmount) AS TotalSales FROM Sales GROUP BY EmployeeID) t<br>
+					ON e.EmployeeID = t.EmployeeID;<br>
+					In this case, the subquery fetches total sales for each employee which is joined with the details of the employees.<br>
+					<b>Subquery in the SELECT Clause:</b><br>
+					Subqueries in the SELECT clause compute additional values. For instance:<br>
+
+					SELECT e.Name, (SELECT AVG(Salary) FROM Employees) AS AverageSalary<br>
+					FROM Employees e;<br>
+					This compares each employee's salary to the overall company average.<br>
+
+					<b>Performance Considerations:</b><br>
+					Subqueries with joins can be resource-intensive. Optimizations like indexing join columns and avoiding unnecessary subqueries improve performance. Tools like EXPLAIN (MySQL) or EXPLAIN ANALYZE (PostgreSQL) can help analyze and fine-tune execution plans.<br>
+
+					In all major databases including MySQL, PostgreSQL and SQL Server these techniques offer advanced filtering and data manipulation capabilities, but with careful optimization of large datasets.
+
+
+						<hr>
+						<p>
+						<b >33.What are some join optimization techniques in SQL?</b><br>
+						Some techniques used to optimize SQL joins include<br>
+				1.Indexing: indexing the columns involved in joining on an index so as to accelerate retrieval of the data. For instance, creating indexes on columns like EmployeeID on both tables can speed up the joins on such columns.<br>
+				2.Filtering Data Early: Applying WHERE clauses before the join operation will reduce the number of rows to be involved in the join and thus, the workload to be processed.<br>
+				3.Avoid SELECT : Avoid selecting all columns using SELECT *. Specify only the columns required to avoid retrieving unwanted data.<br>
+				4. When you need only matching rows, use INNER JOINs and when you would need all rows from the first table, regardless of having a match use some other joins like LEFT JOIN or RIGHT JOIN.<br>
+				5. Query Execution Plans: Tools like EXPLAIN help see the query execution plan thus identify inefficient parts of the query.<br>
+				6. Subqueries and Hash Joins: Use subqueries or hash joins to optimize the performance for large datasets, by reducing the size of the dataset before joining.<br>
+				Indexing and Explain plans for MySQL, SQL Server and PostgreSQL.
+
+
+
+
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >34.How do you handle self-joins and recursive relationships in SQL?</b><br>
+						A self-join refers to joining a table against itself. typically, when comparing rows from the same table which might be useful such as when you wish to show a manager with his employees. Both rows will come from the employees table. When using aliases in a self-join, it becomes easier to decide on names for the same table and which of the table names goes with which selection.<br>
+			For instance, to determine who are the employees with their managers would be, such a query might take the following form:<br>
+			SELECT e.EmployeeID, e.Name, m.Name AS ManagerName<br>
+			FROM employees e<br>
+			LEFT JOIN employees m<br>
+			ON e.ManagerID=m.EmployeeID;<br>
+			In such a query, e is employee and m is an alias which in this case stands for Managers as well since they sit on the same table of employees. LEFT JOIN incorporates even those employees that have no manager because.
+			A recursive relationship is established when a record in one table references another record within the same table. A typical illustration is a hierarchical structure such as an organizational chart or a product category tree.
+			Recursive SQL queries are normally implemented using Common Table Expressions (CTEs) and especially with recursive queries.<br> Here is an example that returns all levels of employees in an organization:<br>
+			WITH RECURSIVE EmployeeHierarchy AS (<br>
+			SELECT EmployeeID, Name, ManagerID, 1 AS Level<br>
+			FROM employees<br>
+			WHERE ManagerID IS NULL<br>
+			UNION ALL<br>
+			SELECT e.EmployeeID, e.Name, e.ManagerID, eh.Level + 1<br>
+			FROM employees e<br>
+			INNER JOIN EmployeeHierarchy eh ON e.ManagerID = eh.EmployeeID<br>
+			)<br>
+			SELECT * FROM EmployeeHierarchy;<br>
+			This query begins with the top-level employees-those without a manager-and then, by repeating the process recursively, gets the rest.<br>
+			MySQL: Supports self-joins and recursive relationships. MySQL supports recursive CTE only from version 8.0.<br>
+			SQL Server: Self-joins are supported along with recursive CTEs, and there is no major limitation.<br>
+			PostgreSQL: Both self-joins and recursive CTEs are supported, like SQL Server.<br>
+			For optimization, ensure that you use proper indexing for recursive relationships and write recursive queries in such a manner that it minimizes the number of iterations to be done.
+
+			
+			</p>
+			<hr>
+			<p>
+				<b >35.How do you use joins with aggregate functions and GROUP BY statements?</b><br>
+				Combine Join with Aggregate Function and Grouping Column is probably the most versatile way of summarizing or getting insight from more than two related tables. A Join combines two or more table data rows on a particular column where related data value columns may have matched columns within it, whereas an Aggregate Function is an application used to group a set returned in a result set from any operation performed.<br>
+				For example, to obtain the sum of sales for each product in an order, you can join the orders table with the order_items table and use the SUM() aggregate function grouped by the product ID:<br>
+				SELECT p.ProductName, SUM(oi.Quantity * oi.Price) AS TotalSales<br>
+				FROM products p<br>
+				JOIN order_items oi ON p.ProductID = oi.ProductID<br>
+				GROUP BY p.ProductName;<br>
+				In this query JOIN combines the two tables on ProductID and it does the sum of sales for each product by using the SUM() function. The GROUP BY clause groups the result by ProductName, so you are getting one row for every product.<br>
+				MySQL, PostgreSQL and SQL Server: All of these support joins with aggregate functions and GROUP BY clauses. Syntax is pretty similar across these products, but indexing and query plans may vary depending on the product. Just keep in mind that joins and aggregations can have performance issues when dealing with large data sets.
+
+
+
+
+										
+			</p>
+			<hr>
+			<p>
+				<b >36.How to join on computed fields in SQL?</b><br>
+				JOINing on computed fields is very common in SQL as you need to compare or filter data based on expression or computed value instead of having the direct column values of the tables. Calculated field is a result of an arithmetic operation, functions or the concatenation of column values. You can include them directly in the ON clause of a JOIN.<br>
+				For example, suppose that you have two tables sales and discounts. You desire to join the two above tables on a calculated column where you are comparing an item's final price i.e. Price - Discount.<br>
+				SELECT s.ItemID, s.Price, d.Discount, (s.Price - d.Discount) AS FinalPrice<br>
+				FROM sales s<br>
+				JOIN discounts d ON (s.Price - d.Discount) = d.TargetPrice;<br>
+				In this query, s.Price - d.Discount is a computed field and the JOIN operation will use this expression to match rows between sales and discounts where the result of this calculation equals the TargetPrice in the discounts table.<br>
+				Notes for Other Databases:<br>
+				• MySQL, PostgreSQL and SQL Server: These databases allow to join on calculated fields just as well but performance is an issue here, depending on the complexity of calculation and size of data set, keep in mind proper indexing on columns used in computation is very important for better performance.
+
+
+
+
+
+				<br>
+				</p>
+				
+					<hr>
+
+					<p>
+					<b >37.What is the difference between a FULL OUTER JOIN and a UNION in combining data in multi table queries?</b><br>
+					A FULL OUTER JOIN and a UNION are two different ways to join multiple tables together. However, they work for different purposes and have different functionality. The FULL OUTER JOIN will pull in all the rows from both tables and then fill in NULL values in columns where there are no matches. This is helpful when examining the relationships between two data sets but maintaining non matching records. For example, in an employee and project database, a FULL OUTER JOIN will list all employees and projects even if some employees are not assigned to any project or some projects have no employees.<br>
+					A UNION merges two queries into one set, by default removing the rows of duplicate data. It doesn't line up rows with regard to relationships or matching columns but rather stacks them. in other words, appends rows from both queries. Take the case where a full distinct customer ID must be found in two tables that happen to contain online and in store customers, respectively. That would require UNION. FULL OUTER JOIN looks to be relationship minded whereas UNION is for bringing sets together without the necessity for connection.
+
+
+			
+					</p>
+					<hr>
+
+					<p>
+					<b >38.Compare INNER JOIN and LEFT JOIN with respect to NULL values in the joined columns.</b><br>
+					An INNER JOIN and a LEFT JOIN differ in how they handle NULL values when two tables are joined and their uses depend on the relationships in the data and the needs of the application.<br>
+				An INNER JOIN returns only the rows where there is a match between the joined columns of both tables. The joined column contains NULL values for rows that do not have a corresponding match in the other table. This join occurs when you want to return rows that exist in both tables.<br>
+				Example Query:<br>
+				SELECT customers.CustomerID, customers.Name, orders.OrderID, orders.OrderDate<br>
+				FROM customers<br>
+				INNER JOIN orders ON customers.CustomerID = orders.CustomerID;<br>
+				-- Displays only customers who have done some orders, but not the customers who haven't made any.<br>
+				A LEFT JOIN on the other hand, retrieves all rows from the left table the first table in the query-and matches from the right table the second table. NULL values are displayed for the columns of the right table if there is no match. The LEFT JOIN is used whenever you need to retain all data from the left table even though there may not be a corresponding data in the right table.<br><br>
+				Example Query:<br>
+				SELECT employees.EmployeeID, employees.Name, departments.DepartmentName<br>
+				FROM employees<br>
+				LEFT JOIN departments ON employees.DepartmentID = departments.DepartmentID;<br>
+				-- This will display all of the employees, even those assigned to no department.<br>
+				-- In such case, the column DepartmentName will contain NULL.<br>
+				In Brief Use INNER JOIN to draw attention to matched rows in each pair of tables and LEFT JOIN to pull over all rows from left side table no matter what.
+
+
+
+					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										<p>	
+										<b >39.Can you do joins on subqueries in the FROM clause? Illustrate by an example.</b><br>
+									Yes, you can use joins on subqueries inside the FROM clause. This allows you to treat the result of a subquery as an intermediate table that you can join back to other tables. The intermediate calculations of a subquery-the aggregation or filtering can get combined with data from other tables in the query. Use FROM clause subqueries to run derived table operations without creating a permanent table in the database.<br>
+							For example, let's say you have the requirement to obtain the total sales for each employee and then join it with the employees' table. In this case, the subquery will return the sum of sales per employee and the outer query will then join it with the employees' table using the EmployeeID as a common column.<br>
+							Example Query:<br>
+							SELECT t1.EmployeeID, t1.Name, t2.TotalSales<br>
+							FROM employees t1<br>
+							JOIN (<br>
+							SELECT EmployeeID, SUM(SalesAmount) AS TotalSales<br>
+							FROM sales<br>
+							GROUP BY EmployeeID) t2<br>
+							ON t1.EmployeeID = t2.EmployeeID;<br>
+							In this question, the subquery calculates total sales per employee (t2) and the outer query joins it with the employees table (t1). The result is a list of employees with their corresponding total sales. This technique is often used when dealing with complex data that requires aggregation or transformation before being joined with other data in the database.
+
+
+
+
+
+
+
+							<br>
+							 </p><hr>
+						 <p>
+
+					<b >40. What is the impact of a JOINS on the query execution time and how can I optimize these?</b><br>
+					Using JOINS in SQL queries can affect the query's execution time especially if you join big tables or use complex joins. The performance of a query relies on several factors the number of rows in the tables the type of join (INNER, LEFT, RIGHT etc.) available indexes and the capabilities of the SQL engine to optimize. Joins tend to add to the execution time of the query because combining data from more than one table can lead to bigger result sets or more complex calculations. Poorly optimized joins will lead to slowing down when dealing with big datasets.
+				To optimize queries having joins there are several ways of doing this. They include<br>
+				1.Using indexes: Make sure the columns joined have indexes. Indices speed up the location of the corresponding rows for the database engine, and thus optimize a join.<br>
+				2. Select the Correct Kind of Join: Consider the type of join you'll need to use. For example, an INNER JOIN might perform better than a LEFT or RIGHT JOIN as it only yields rows in which both tables contain a match. LEFT or RIGHT JOINS can yield more rows, so this may be slower for execution.<br>
+				3. Limit Join Operations: Avoid excessive joins where there is no added value to the result. For each join you have, the complexity of the query increases and hence the time it will take to execute.<br>
+				4. Apply WHERE Clauses Early: Filter data as early as possible in the query (i.e. in the WHERE clause or before the join) so that fewer rows have to be processed in the join operation, which will make it run faster.<br>
+				5. Select Only Necessary Columns: Instead of selecting all columns only select the columns you actually need. This will reduce the amount of data processed and improve performance.<br>
+				6.Consider Using Subqueries or Temporary Tables: In some cases, using a subquery or temporary table to pre-filter or pre-aggregate data before performing the join can improve performance, especially with complex or large datasets.<br>
+				In summary, joins can significantly impact query execution time, but by optimizing indexes, selecting the right join type, filtering early and limiting the number of joins, you can reduce execution time and improve performance
+
+
+
+					
+				</p><hr>
+				<p>
+					<b >41.Can I do a JOIN in the SELECT clause with a CASE expression? Illustrate with an example.</b><br>
+					
+					 Yes, you can do a JOIN in the SELECT clause with a CASE expression. The CASE expression enables you to have conditional logic right in your query, and when applied with a JOIN, that expression can then return differently based on conditions applied to joined tables. It will help whenever you want to have something, according to definite conditions, or maybe want the manipulation of data before a result set is returned to clients.<br>
+					Suppose there are two tables: employees and departments. You want to return an employee name along with their respective department name, but in that result set, you have certain conditions for which employees would get a label as "Special Department".<br>
+					Example Query:<br>
+					SELECT e.EmployeeID, e.Name,<br>
+					CASE<br>
+					WHEN d.DepartmentName = 'Sales' THEN 'Special Department'<br>
+					ELSE d.DepartmentName<br>
+					END AS Department<br>
+					FROM employees e<br>
+					JOIN departments d ON e.DepartmentID = d.DepartmentID;<br>
+					Explanation:<br>
+					• This question does an INNER JOIN from the employees to the departments on the DepartmentID.<br>
+					• CASE in the SELECT uses the DepartmentName, which evaluates if it is 'Sales' then label it 'Special Department' otherwise show the actual department name.<br>
+					• The result will show EmployeeID, Name and modified department name according to the CASE logic.<br>
+					This can be very useful when conditional logic needs to be applied to the data after joining has been done which makes for a more dynamic and customized query result.
+
+
+
+
+
+
+					
+				</p>
+			</article>
+			<article>
+				<p>
+				</p>
+			</article>
+			<hr>
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			
+				
+			<hr>
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="displaying-data-multiple-tables-sql-faq.html">Previous Joins Interview Qustions FAQ</a> ||&emsp;Next Topic==>
+											<a href="subqueries-solve-queries-sql-faq.html">Subquery FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+											<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Inteerview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

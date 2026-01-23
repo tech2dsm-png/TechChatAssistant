@@ -1,0 +1,480 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>SQL Indexing Best Practices FAQ Boost Query Performance with Expert Tips.</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL indexing, SQL best practices, clustered vs non-clustered index, SQL query performance, optimize SQL indexes">
+		
+		<meta name="description" content="Discover essential SQL indexing best practices in this FAQ. Learn how to use clustered and non-clustered indexes effectively, optimize query performance, and avoid common pitfalls with expert tips."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/indexing-best-practices-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Indexes in  SQL FAQ. </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >SQL Indexing Best Practices: FAQs to Optimize Query Performance</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What is indexes in SQL and Why index for queries performance?</b><br>	
+				Indexes is to facilitate retrieving data faster from server, its a type of pre sorted table, which Database can use search engine speed-up data retrieving. Since full table scanning is quite slower, the database and generally if the indexing operation is applied to most column which are more frequently referred column on the tables.<br>
+				Example Query:<br>
+				CREATE INDEX idx_customer_name ON customers (name);<br>
+				This index enables the database to speedily locate customer records based on name and queries filtering or ordering by the name column run much faster.
+
+
+
+				
+
+						<br>
+										
+
+				
+					</p>
+					<hr>
+					<p>
+					<b >2.What are the two major kinds of indexes in SQL?</b></br>
+					There are the two most common kinds of indexes.<br>
+					Single Column Index: An index created on a single column<br>
+					Multiple Column Index: An index created on more than one column.<br>
+					Unique Index: Ensures that not two rows of a table in the indexed columns can share the same value.<br>
+					Full-text Index: It is used when scanning large text fields.<br>
+					Spatial Index: It is used for geo-spatial data.<br>
+
+					Example Query<br>
+					CREATE INDEX idx_customer_name_age ON customers (name, age);<br>
+					This composite index would speed up queries filtering both by name and age
+
+
+
+
+
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >3.What are factors to be considered in determining the columns to be indexed in the table?</b><br>	
+
+				Indexes should be created on columns that are often used in WHERE clauses, JOIN conditions, or as part of ORDER BY. Avoid indexing columns that are frequently updated or that contain a large number of duplicate values, as it can slow down write operations.
+
+
+
+			
+				 </p>
+			    <hr>
+			    <p>4.What are some best practices for creating indexes in a large database? </b><br>
+				
+			    	For large databases, consider these practices:<br>
+
+					Index frequently used columns: Index columns used in search conditions (WHERE, JOIN, ORDER BY).<br>
+					Do not index too much: Too many indexes can degrade insert, update and delete performance.<br>
+					Use composite indexes: Composite indexes can be useful when the WHERE clause filters on multiple columns.
+
+
+
+
+
+				
+		</p>
+		<hr>
+		<p>
+		<b >5.What are the disadvantages of using indexes in SQL?
+		</b><br>
+		 Indexes improve query performance but slow down data modifications like INSERT, UPDATE and DELETE since the indexes must be updated every time the data changes. Indexes also consume additional storage space.
+		
+
+		</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+							<p> <img src="images/sql-indexing-best-practices.jpg" width="430" height="340" alt="Illustration of SQL indexing best practices, including tips for optimizing clustered and non-clustered indexes to improve query performance">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.How does the database choose which index to use when multiple indexes are available?</b><br>
+									The database query optimizer determines which index to use based on the structure of the query. It makes a cost-based decision to use one index over another, depending on factors such as selectivity of the indexed column(s), size of the dataset and complexity of the query. You can use the EXPLAIN command to see which index is being used for a query.<br>
+
+								Example Query:<br>
+								EXPLAIN SELECT * FROM customers WHERE name = 'John Doe';<br>
+
+								This will display which index the database uses to optimize the query.
+
+
+
+
+
+
+
+
+
+
+							     	
+								</p><hr>
+								<p>
+								<b >7.What is the effect of index fragmentation, and how does it recover?</b><br>
+								Index fragmentation occurs when the physical order of data in the index becomes out of sync with the logical order of rows. It can result in slower query performance because the database has to work hard to fetch data.<br>
+
+								Correcting Fragmentation:<br>
+								Rebuild the index: You can rebuild the index using ALTER INDEX to remove fragmentation.<br>
+								Example Query:<br>
+								ALTER INDEX idx_customer_name REBUILD;<br>
+								Reorganize the index: For minimal fragmentation, reorganizing might be a better solution.
+
+						<hr>
+						<p>
+						<b>8.What is a covering index and when would you use it?</b><br>
+						A covering index is an index that contains all the columns a query needs, so the database can serve the query using only the index without accessing the table data. This is very useful for read-heavy workloads.<br>
+						Example Query:<br>
+						CREATE INDEX idx_covering_customer ON customers (name, age, email);<br>
+						If the query just selects name, age and email the database is able to use this index without having to access the customers table at all.
+
+
+						 
+				
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.What effects do indexes have on  INSERT, UPDATE and DELETE? </b><br>
+						Every time you insert, update, or delete a row the indexes on the table need to be updated as well. That's extra work that slows down write operations, especially if there are many indexes on a table. You should minimize unnecessary indexes to get this balance right.
+
+
+
+			
+			</p>
+			<hr>
+			<p>
+				<b >10.What are the differences between clustered and non-clustered indexes?</b><br>
+				Clustered Index: The rows of the table are stored in the order defined by the index. A table has only one clustered index allowed.<br>
+				Non-clustered Index: The index is stored out of the table. On a table, multiple non-clustered indexes are allowed.<br>Example Query (Clustered Index):<br>
+				CREATE CLUSTERED INDEX idx_customer_id ON customers (customer_id);
+
+
+
+
+
+
+										
+			</p>
+			<hr>
+			<p>
+				<b >11.How do you optimize indexes for good performance when dealing with complex queries? </b><br>
+				For complex queries that contain multiple joins and conditions, use composite indexes that cover multiple columns involved in the query. Moreover, perform regular analysis and rebuild indexes to achieve optimal performance.<br>Example Query (Composite Index):<br>
+				CREATE INDEX idx_name_age_email ON customers (name, age, email);<br>
+				This composite index can be used to optimize the filtering query by name, age and email.
+
+
+				
+
+				<br>
+				</p>
+				
+					<hr>
+
+					<p>
+					<b >12.What is index cardinality and how does it impact the performance of an index? </b><br>
+					Cardinality is the number of unique values in an indexed column. High cardinality is for example, ideal for indexing performance while low cardinality means there are many duplicates and in this case the index might not reduce the search space that much.
+
+
+					
+			
+					</p>
+					<hr>
+
+					<p>
+					<b >13.What are index statistics and how can they assist with query optimization?</b><br>
+					Index statistics are statistics collected about the distribution of values within indexed columns. The database optimizer takes this information into account when choosing which index to use for which queries. Maintaining up-to-date index statistics is critical in maintaining optimal query performance.
+
+					   
+
+
+
+
+
+
+					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										<p>	
+										<b >14.When should you drop an index in SQL? </b><br>
+										You should drop an index if it is not frequently used, if it greatly slows down the speed of writing operations or if it consumes unnecessary disk space. You can find unused indexes by tracking the execution plans of queries and performance metrics.<br>
+										Example Query:<br>
+										DROP INDEX idx_customer_name ON customers;
+
+
+
+
+								
+							<br>
+							 </p><hr>
+						 <p>
+
+					<b >15.What is a bitmap index and when to use it? </b><br>
+					A bitmap index is an index of special type used to represent existence in a column using bits-0s and 1s. This type of index proves to be useful when cardinality in a column is low.<br> for example, gender or flags with a limited number of distinct values, like 0s and 1s.<br>
+						Query:<br>
+						CREATE BITMAP INDEX idx_gender ON customers (gender);<br>
+						This index works well for columns with few distinct values and can speed up queries that filter on those columns.
+
+					
+
+
+
+
+				</p>
+
+					
+				</p>
+			</article><hr>
+			<article>
+				<p>
+				</p>
+			</article>
+			
+								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			
+			
+			
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="set-operators-sql-faq.html">Set operators SQL FAQ.</a> ||&emsp;Next Topic==>
+											<a href="window-functions-analytic-functions-sql-faq.html">Windowing Function and Analytics function SQL FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p>
+												<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+												
+											<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

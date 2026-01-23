@@ -1,0 +1,666 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>SQL FAQ Best Practices for Managing Views with Examples and Use Cases</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="Managing views in SQL,SQL views tutorial,Best practices for SQL views,
+SQL views FAQ,Creating and managing views in SQL,Benefits of SQL views,SQL view examples and use cases">
+		
+		<meta name="description" content="Discover how to create, manage, and optimize views in SQL with this detailed FAQ. Learn about their benefits, practical examples, and best practices for database management."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/managing-views-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Managing View in SQL FAQ. </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >Comprehensive FAQ: Managing Views in SQL</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What is a view in SQL and why do humans use it? </b><br>	
+				A SQL view is basically a virtual table. It's simply a stored query representing data from one or more existing tables. Imagine a sort of custom lens that will allow you to look upon a particular subset of data. <br>Here's the main list:<br>
+				Why views?<br>
+				1.Simplify access<br>
+				Views can encapsulate complex SQL queries so that users don't need to understand the underlying complexity to access specific data.<br>
+				Views can be customized so that data is relevant to specific users or use cases.<br>
+				2. Security Enhancement<br>
+				Data Privacy: views can limit access to certain columns or rows of information, thus protecting sensitive information.<br>
+				Role-Based Access: Many users can be assigned different views, so they view only the data they need.<br>
+				3. Data Consistency:<br>
+				Ensure Integrity of Data: A view can be used to monitor for data consistency and stop accidental modifications of the data.<br>
+				Represent Data Consistently: You can establish uniform representation of data by creating a specific view.<br>
+				In essence, views will prove to be a powerful way of managing, securing and presenting data in a non-technical way.
+
+				
+
+						<br>
+										
+
+				
+					</p>
+					<hr>
+					<p>
+					<b >2.What is the CREATE VIEW statement?</b></br>
+					The CREATE VIEW statement is how you create a SQL view. It's actually kind of like saving an existing result set as a virtual table. You create a view by specifying which columns you are going to include and what tables you will be pulling this information from in MySQL.<br>
+					Here is what it might look like:<br>
+					CREATE VIEW CustomerOrders AS<br>
+					SELECT CustomerID, OrderID, OrderDate<br>
+					FROM Orders;<br>
+					This will present you with a view named CustomerOrders having only CustomerID, OrderID and OrderDate from the Orders table. You may now query this view just like you do to the actual table to easily see and analyze them.
+
+
+
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >3.How do you display the structure of a view in SQL?</b><br>	
+
+				There are several ways, depending on your specific database system, to display the structure of a SQL view.<br>
+				One very common method is by using the DESCRIBE or DESC command. For example, for MySQL and Oracle you use this command:<br>
+				DESCRIBE view_name;<br>
+				In PostgreSQL, you use this command:<br>
+				\\d+ view_name;<br>
+				The above commands will produce verbose output about the columns within a view including types and more.
+				Many database management systems will also let you navigate graphically to explore the structure of views. You can, for example right click on a view in SQL Server Management Studio or Oracle SQL Developer, browse the context menu that appears to select "View Definition" or "View Script" so you can look at the SQL code under which these views were written.<br>
+				You can be able to get the clarity on how the view is constructed and what information is presented with these methods.
+
+
+
+			
+				 </p>
+			    <hr>
+			    <p>4.How do you update data in a view if the view is updatable? </b><br>
+				
+			    	Updating Data in an Updatable View Not every view is updatable. To update data through a view, the view should be designed such that updation of the modifications is pushed toward the underlying base tables.<br>
+					If the view is updatable, you can update its data using the UPDATE statement. This will then update the corresponding data in the base table(s).<br>
+					Here is a simple example:<br>
+					SQL<br>
+					-- Suppose you have an updatable view called 'CustomerOrdersView'<br>
+					UPDATE CustomerOrdersView<br>
+					SET OrderQuantity = 10<br>
+					WHERE OrderID = 123;<br>
+					The update statement above will change the OrderQuantity column of the base table, thereby updating the view.<br>
+					But this is not so with all views. Highly composite views that involve some sort of join, aggregates or subqueries will often not be updatable directly.<br>
+					To check the updatable status of your view, you can first check in your database's documentation. Otherwise, most databases will have tools where you can analyze the view's definition. Finally, one good way to figure this out is to apply your update on a minimalistic level first.
+
+
+
+
+				
+		</p>
+		<hr>
+		<p>
+		<b >5.How to Drop a View using DROP VIEW?
+</b><br>
+		 
+		To delete a SQL view completely and permanently from a database, one requires the DROP VIEW command. The same statement deletes the view definition itself as well as the view.<br>
+		Here is the simple syntax of it:<br>
+		DROP VIEW view_name;<br>
+		Here you just replace view_name with the actual name of the view you wish to delete. <br>For example to delete a view named CustomerOrdersView you would execute the following:<br>
+		DROP VIEW CustomerOrdersView;<br>
+		As soon as you execute the above command the view will be completely deleted and it will no longer be possible to access it.
+
+
+
+
+
+
+
+
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/managing-sql-views-faq.jpg" width="430" height="340" alt="Illustration showing SQL views management with examples, use cases and best practices for effective database design.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.How do you handle views in multiple schemas?</b><br>
+									Managing views across multiple schemas requires careful planning and organization. Here are the essential strategies:<br>
+				<b>1.Centralized View Management</b><br>
+				There should be a schema especially created to hold all views shared. This makes central management and maintenance much easier.<br>
+				Use clear naming conventions. Views should easily identify what they are about through consistent naming conventions.
+				Document in detail for each view regarding its purpose, underlying tables, and usage guidelines.<br>
+				<b>2.Permission Grant:</b><br>
+				•Role-Based Access Control: Role or user assigned appropriate permissions to control which views to access.<br>
+				•Fine-Grained Permissions: Specific permissions for viewing and querying data but modification privileges were restricted to the authorized users<br>
+				<b>3.Schema-Specific Views:</b><br>
+				•Local Views: Views were created within individual schemas to encapsulate specific data and logic for that schema.<br>
+				•Cross-schema references: SCHEMA qualifier when a reference to an object is necessary in another schema<br>
+				<b>4.Periodical Review and Maintenance</b><br>
+				•Review period: Periodically scan the views for correctness, as well as relevance in a system.<br>
+				•Update Period: Update the views whenever needed either from changes in its underlying tables or due to new business requirements.<br>
+				•Drop unused views: One deletes unused views to avoid clutter and can possibly impact performance.<br>
+				With the above guidance, you will be dealing with more than one schema and guarantee that your data is consistent, secure and accessible.
+
+
+
+
+
+
+
+
+							     	
+								</p><hr>
+								<p>
+								<b >7.How do you use the WITH CHECK OPTION when you are creating a view so that integrity can be ensured about your data?</b><br>
+								   The clause with check option is surely very powerful in maintaining data integrity in SQL views. But while attached with the clause of CREATE VIEW, this surely makes sure that there should always be a condition to follow the defined rule that is present in view itself for the data modifications to occur.<br>
+							For example, we have a table of Products with columns ProductID, ProductName and Price. We can then define a view called ExpensiveProducts which will only return products whose prices are above 100:<br>
+							CREATE VIEW ExpensiveProducts<br>
+							AS<br>
+							SELECT ProductID, ProductName, Price<br>
+							FROM Products<br>
+							WHERE Price > 100<br>
+							WITH CHECK OPTION;<br>
+							Now, if trying to update a product price from the ExpensiveProducts view to a value less than 100 is not accepted by the database because the update violates the WHERE clause of the view, this would prevent data corruption caused by accident or even by bad intention and thus preserve the integrity of the data.<br>
+							Worth noting is the fact that WITH CHECK OPTION clause is not supported in all database systems. Another thing is the effect of complexity of the view and of the structures in the tables underlying the view. Views that are quite complex could make this clause inapplicable.<br>
+							Sensible usage of the WITH CHECK OPTION clause can greatly strengthen data integrity and security for your database system.
+
+
+
+
+
+
+						<hr>
+						<p>
+						<b>8.How would you use operations on a view? Such as SELECT,INSERT,UPDATE,DELETE.</b><br>
+						 <b>Operations on Views</b><br>
+				Despite the fact that views make the access and modifications of the data easier, this capability is applied only with respect to the definition of a view or database system applied.<br>
+				<b>SELECT:</b><br>
+				•Directly Query the View: Just like you can query any table using a SELECT, you can query a view directly using a SELECT.<br>
+				<b>INSERT, UPDATE and DELETE :</b><br>
+				•Updatable Views : For some types of views it is possible to do an INSERT, UPDATE or DELETE upon the view. However that must be possible on its underlying base tables.<br>
+				•Restrictions: Generally, views which contain complex joins, aggregate functions, or GROUP BY clauses are not updatable.<br>
+				•INSTEAD OF Triggers: In a few database systems, you can use INSTEAD OF triggers to specify special actions to be performed in case you perform INSERT, UPDATE or DELETE operations on a view. This helps you control how data in the underlying tables is modified.<br>
+				<b>Important Points:</b><br>
+				•View Definition: The definition of the view-complexity, including joins, aggregate functions and subqueries-may affect its updatability.<br>
+				•Base Tables: Constraints or triggers applied to the base tables to limit modifications to them will be propagated to the view.<br>
+				•Database System: Support for operations against views varies from one DB system to another. Refer to the documentation for your specific database system for more details on how it handles these.
+				Understanding these factors and the limitations of views, one can make adequate use of views to further ease data access and its manipulation without compromising the data integrity. 
+
+
+
+  
+
+
+
+
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.How do you manage complexity in queries when building views for simplification of operations? </b><br>
+						Handling complex queries when creating views simplifies repetitive tasks and makes the work with data easier. A view is a kind of virtual table that stores a result of a predefined query. Instead of writing and then managing a complex query in a loop, you might define it once as a view and use it afterwards like a table.<br>
+						For example, to make a sum of the sales for every customer based on the joining Customers and Orders, the query could contain join and aggregate operation as well:<br>
+						CREATE VIEW CustomerSales AS<br>
+						SELECT<br>
+						c.CustomerID,<br>
+						c.Name AS CustomerName,<br>
+						SUM(o.OrderAmount) AS TotalSales<br>
+						FROM<br>
+						Customers c<br>
+						INNER JOIN<br>
+						Orders o ON c.CustomerID = o.CustomerID<br>
+						GROUP BY<br>
+						c.CustomerID, c.Name;<br>
+						This view encapsulates the logic of calculation of total sales. Now, instead of re-writing a query every time, one could just query the view. Suppose one wants to know all customers with sales greater than 1000.<br>
+						SELECT * FROM CustomerSales WHERE TotalSales > 1000;<br>
+						This reduces code duplication and makes the operations simple to the end user or developers. The views are specifically useful in reporting and analytics where complex calculations and joins are quite common.
+
+
+
+			
+			</p>
+			<hr>
+			<p>
+				<b >10.How to update a view if the underlying table structure changes?</b><br>
+				If the structure of an underlying table changes, then you need to update a view in order to make it still compatible with the new structure. Here is how to do it:<br>
+				1. Identify Changes in the Table: Determine what has been changed in the table structure, that is, columns added, removed or renamed. Such changes may impact columns used in the view.<br>
+				2. Update the View : You update the definition of the view using the CREATE OR REPLACE VIEW statement. It allows you to change the view's query based on the new structure of the table.<br>
+				Suppose that the column called OrderDate in the Orders table was there earlier but its name was changed to be known as PurchaseDate. Its updated view also requires this change:<br>
+				Earlier View<br>
+				CREATE VIEW RecentOrders AS<br>
+				SELECT OrderID, OrderDate FROM Orders WHERE OrderDate > '2024-01-01';<br>
+				Updated View<br>
+				CREATE OR REPLACE VIEW RecentOrders AS<br>
+				SELECT OrderID, PurchaseDate FROM Orders WHERE PurchaseDate > '2024-01-01';<br>
+				3.Test the View: You should update the script and run the query as a view to verify functionality.<br>
+				4.Drop and Recreate (if necessary): Your database won't have support for using CREATE OR REPLACE VIEW drop the previous view created to use the new updated queries.<br>
+				5. Update dependencies: Check and update all the dependent queries, reports or applications using the view to ensure they process changes properly.<br>
+				This will make sure that your view is functional and also updated with the new table structure.  
+
+
+
+
+
+										
+			</p>
+			<hr>
+			<p>
+				<b >11.How do you use views for security purposes to control access to sensitive data? </b><br>
+			
+				Views are some strong SQL tools when talking about data security. They can be useful when you would like to have control over a table by displaying just the selected columns or rows while hiding important data, say your salary or address. You might, for example, have an Employees table where there are some columns as sensitive as the Salary column or SSN number. You may want a view with those columns masked out.<br>
+				CREATE VIEW PublicEmployeeData AS<br>
+				SELECT EmployeeID, Name, Department FROM Employees;<br>
+				You can grant the users access to this view while denying them access to the underlying table. That way, the users would only be exposed to necessary data without exposing sensitive information. Views also enforce consistent security policies and simplify permission management.
+
+				<br>
+				</p>
+				
+					<hr>
+
+					<p>
+					<b >12.How do you use JOIN in a view to join data from multiple tables? </b><br>
+					In SQL views you can create a virtual table that spans two or more tables based on the type of JOIN used. Hence, instead of using individual queries you can easily get multiple related information with a single query.<br>
+					Here's an example of having an Employees and Departments: a view is created with employee information appended to a department name like this : <br>
+					CREATE VIEW EmployeeDepartment AS<br>
+					SELECT e.EmployeeID, e.Name, d.DepartmentName<br>
+					FROM Employees e<br>
+					INNER JOIN Departments d ON e.DepartmentID = d.DepartmentID;<br>
+
+					In the example, it puts together employee information and corresponding department name by using Employees and Departments tables with joining it upon DepartmentID. A view can be queried just as if it were one table, making it easy for users to access related information.
+
+					
+			
+					</p>
+					<hr>
+
+					<p>
+					<b >13.How do I create a view that involves an aggregate function such as SUM() or AVG()?</b><br>
+					   You will end up getting the view containing an aggregate function like SUM() or AVG() on your database. That means complex calculations can be made through a simplified view and hence it improves the way data analysis is achieved. You can do all complex calculations on huge data sets without re-writing the same logic in all the queries by using aggregate functions like SUM(), AVG(), COUNT(), etc. While defining a view with aggregate functions, you generally use GROUP BY clause to group your data by some columns and then apply the aggregate function to get a summary of the data. For example, suppose that you have a table called Sales with columns ProductID and SaleAmount. Suppose you need to know the total sales for each product. You can create a view so that you do not repeat this computation in every query.<br>
+					Here is how<br>
+					CREATE VIEW TotalSalesPerProduct AS<br>
+					SELECT ProductID, SUM(SaleAmount) AS TotalSales<br>
+					FROM Sales<br>
+					GROUP BY ProductID;<br>
+					In this example, the view TotalSalesPerProduct aggregates SaleAmount by ProductID for the computation of total sales concerning each product. Since GROUP BY is applied by ProductID the output will be a sum taken per each product.
+					After you have built a view, you easily access this sum using the following select statement:
+					SELECT * FROM TotalSalesPerProduct;<br>
+					This makes your queries simpler because you are not required to make constant recalculations of your total sales each time you need this information. This approach gives you a reliable, reusable way of retrieving your aggregated data.<br>
+					Use views with aggregate functions since these have the advantage of calculating once and consistently throughout all your queries. These can be especially very handy when you have reporting or analysis where you might summarize the data quite often.
+
+
+
+
+
+
+					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										<p>	
+										<b >14.How do you use a view to present summarized or formatted data to users? </b><br>
+										To use a view for displaying summarized or formatted data to users, you aggregate, filter and format the data as needed. Views enable you to hide the complexity of underlying queries and present the data in a more user-friendly and understandable format. For example, you could use a view to show the total sales for each product from a Sales table:<br>
+										CREATE VIEW SalesSummary AS<br>
+										SELECT ProductID, ProductName, SUM(SaleAmount) AS TotalSales<br>
+										FROM Sales<br>
+										GROUP BY ProductID, ProductName;<br>
+										In this view, the calculation has been made simple by aggregation on the ProductID, ProductName and application of SUM() function to make total sales data come out. The users need to query the view which automatically will return summarized data without requiring a user-manual aggregation logic. With this method, it simplifies how formatted consistent and aggregated data could be presented directly towards users.
+
+
+
+								
+							<br>
+							 </p><hr>
+						 <p>
+
+					<b >15.How would you allow and deny view permissions to a view to specific users? </b><br>
+					You use the GRANT and REVOKE SQL statements to give and take away permissions on a view to selected users. This allows you to control access and modify what is displayed by a view.<br>
+					<b>Granting Permissions</b><br>
+					You can grant individual rights such as SELECT, INSERT, UPDATE or DELETE to a view. <br>The syntax for granting select ability on the view SalesSummary for a user called user1 would be like this:
+					GRANT SELECT ON SalesSummary TO user1;<br>
+					If you want to give many different rights, say like above, you might have multiple GRANT commands.<br>
+					GRANT SELECT, UPDATE ON SalesSummary TO user1;<br>
+					<b>Revoking Permissions:</b><br>
+					The REVOKE command will be used to take away the permission from a user account.<br> The following statement removes the SELECT permission from the user1 on the SalesSummary view:<br>
+					REVOKE SELECT ON SalesSummary FROM user1;<br>
+					You can also do multiple deletions in the same command:<br>
+					REVOKE SELECT, UPDATE ON SalesSummary FROM user1;<br>
+					•Granting Permissions: The GRANT command allows the users to perform certain operations on the view, such as viewing or updating the data.<br>
+					•Revoking Permissions: The REVOKE command deletes those permissions, so that users cannot access or change data according to your permissions.<br>
+					These commands control the access to views and keep sensitive data safe so that only authorized users can access it.
+
+
+
+
+				</p><hr>
+				<p>
+					<b >16.How do you create indexed views to improve query performance? </b><br>
+					
+					You have to start by creating a view with the SCHEMABINDING option in order to create indexed views and improve query performance. This makes it so that the underlying tables cannot be modified as long as the view is in existence, otherwise an index cannot be created. <br>Here is how you might do this:<br>
+					CREATE VIEW SalesSummary<br>
+					WITH SCHEMABINDING AS<br>
+					SELECT ProductID, SUM(SaleAmount) AS TotalSales<br>
+					FROM dbo.Sales<br>
+					GROUP BY ProductID;<br>
+					You then create an unique clustered index on view. The clustered index places the result set of a view in physical storage hence data retrieval is faster when it does not have to recalculate the result set time and again for every query. <br>Using the following SQL statement<br>
+					CREATE UNIQUE CLUSTERED INDEX IX_SalesSummary_ProductID ON SalesSummary(ProductID);<br>
+					The SCHEMABINDING option binds a view to the schema of the underlying tables so they cannot be changed in such a way that would affect a view. The clustered index physically organizes data into a sequence of values placed on a disk or hard drive, which makes that data faster to access, and queries that need long complex calculations or aggregations will run much faster when optimized with indexed views.
+
+
+
+
+
+
+					
+				</p>
+			</article>
+			<article>
+				<p>
+				</p>
+			</article>
+			<hr>
+			<article>
+				<p>
+
+				<b>17.How do you handle materialized views for performance optimization?</b><br>
+				In an interview, handling materialized views for performance optimization usually comes up as improving query performance by storing the result of complex queries physically. Materialized views are not like regular views because they store data instead of calculating it on the fly, which makes them very beneficial for performance, especially when dealing with large datasets.<br>
+				Refresh strategy to be reconsidered while building materialized views. There are a variety of refresh strategies for materialized views.<br> These include<br>
+				1.Immediate Refresh: The view is populated as soon as it is created.<br>
+				2.Complete Refresh: Data is recalculated completely every time it is refreshed, which would be very resource-intensive<br>
+				3.Incremental (Fast) Refresh: only changed data gets refreshed which is the most efficient means of refreshing when the volume of data is large<br>
+				4.On-Commit Refresh: Automatically refreshed when changes are made on the underlying tables.<br>
+				Indexing on materialized views needs to be used along with filtering or joining to make query performance optimize. Also, partitioning the view helps in handling large amounts of data by splitting up huge chunks of data into smaller bits and hence it becomes more efficient.<br>
+				Thus, you can administer these materialized views and obtain greatly improved performance on complex queries, diminish loading on underlying tables and, thus enhance the overall efficiency of a system at hand.
+
+				
+				
+					
+					
+				</p>
+				<hr>
+				<p>
+
+
+
+					<b  >18.How do you make your view consistent and non-changing even with WITH CASCADE?</b><br>
+					It  allows WITH CASCADE to maintain view consistency and integrity, which ultimately implies that it maintains data integrity in the related tables. It is often used by means of foreign key constraints and automatically propagates changes created in the parent table over the child tables. For views, it ensures consistency as it reflects updates and deletes within the underlying tables and then also within the views. For example, consider the following view, which is joined with Orders and Customers with a foreign key relationship deleting a customer from the Customers table will cascade the change to the Orders table and the view, with no orphaned records:. WITH CASCADE ensures that all changes done in the parent table are updated automatically in all child tables and views related to it so that there is no inconsistency of data and referential integrity is maintained throughout the database.
+
+
+
+					
+				</p>
+				<hr>
+				<p>    
+					<b>19.How do you treat NULL values in views while keeping the data quality intact? </b><br><br>
+				Treatment of NULL values in views is important while dealing with calculations or aggregation processes so that the data integrity can be maintained. Some common practices include using the COALESCE() function or NVL() function, if you are an Oracle user, so NULLs will not affect data integrity because of replacement with a default value. For example, consider the sales report view where some of the transactions have missing amounts. You can replace NULL with zero so that the report would show complete data.<br>
+				Following is the SQL example.<br>
+				CREATE VIEW SalesReport AS<br>
+				SELECT<br>
+				ProductID,<br>
+				COALESCE(SUM(SaleAmount), 0) AS TotalSales<br>
+				FROM Sales<br>
+				GROUP BY ProductID;<br>
+				In this expression, COALESCE(SUM(SaleAmount), 0) ensures that NULL values in the SaleAmount column are replaced with a value of 0 so that no missing data impacts the sales total. Thus, the output of the report is perfectly accurate even though some sale amounts are missing.
+
+				
+					
+
+
+
+
+				</p>
+				<hr>
+				<p>  
+					<b >20.How do you use views to enforce business rules (e.g. discount eligibility)?</b><br>
+					Using views to enforce business rules, like discount eligibility, involves adding logic directly into the view definition. This way you can ensure that only valid data based on the business rules is presented to the user, which simplifies application logic and ensures consistency. For instance, a business rule may be that a customer gets a discount only if his or her total purchase is more than 500. In a view, you could use a CASE statement in order to implement this kind of logic and return just those customers who qualify for a discount.<br>
+					Here is an example in SQL<br>
+					CREATE VIEW DiscountEligibleCustomers AS<br>
+					SELECT<br>
+					CustomerID,<br>
+					TotalPurchase,<br>
+					CASE<br>
+					WHEN TotalPurchase > 500 THEN 'Eligible'<br>
+					ELSE 'Not Eligible'<br>
+					In this case, when checking whether a customer's purchases have totaled over 500 or not, it gives you 'Discount Eligible' or 'Not Eligible', enforcing the business rule immediately at the database level to always get the correct status at query time without you handling the logic at an application level. This avoids things being inconsistent, produces less errors and keeps enforcement centralised.
+
+			</p>
+			<hr>
+				
+			</article>								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			
+			
+			
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="ddl-manage-tables-relationships-sql-faq.html">Managing Tables DDL and Relationships FAQ.</a> ||&emsp;Next Topic==>
+											<a href="set-operators-sql-faq.html">SET Operators FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+											<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

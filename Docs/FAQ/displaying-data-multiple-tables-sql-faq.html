@@ -1,0 +1,1186 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>SQL Joins Explained: Your Go To FAQ for Displaying Data from Multiple Tables</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL joins explained, display data multiple tables SQL, INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, CROSS JOIN, NATURAL JOIN, SQL subqueries, NULL values in joins, SQL join performance, SQL aggregate functions, non-equality joins, JOIN vs UNION, eliminate duplicates SQL, self-join SQL, SQL join FAQs, data combining SQL">
+		<meta name="description" content="Unlock SQL joins! This friendly FAQ guide simplifies INNER, LEFT, RIGHT, FULL OUTER, CROSS and NATURAL JOINs, plus subqueries, NULLs, performance and more. Perfect for mastering data from multiple tables.">
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/displaying-data-multiple-tables-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/displaying-data-multiple-tables-sql-faq.html"
+  },
+  "headline": "SQL Joins: Your Simple Guide to Displaying Data from Multiple Tables (FAQ)",
+  "description": "Unlock SQL joins! This friendly FAQ guide simplifies INNER, LEFT, RIGHT, FULL OUTER, CROSS, and NATURAL JOINs, plus subqueries, NULLs, performance, and more. Perfect for mastering data from multiple tables.",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.sankalandtech.com/images/sql-joins-data-tables-diagram.webp",
+    "width": "600",
+    "height": "450",
+    "caption": "Diagram illustrating how SQL joins combine data from multiple tables, showing concepts like INNER, LEFT, RIGHT, FULL OUTER, CROSS, and NATURAL joins."
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Sankalan Data Tech",
+    "url": "https://www.sankalandtech.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Sankalan Data Tech",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.sankalandtech.com/images/sankalan1.jpg"
+    }
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can you explain the core differences between INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL OUTER JOIN in SQL and how their support varies in MySQL, SQL Server and PostgreSQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SQL JOINs combine data from multiple tables. INNER JOIN is strict, returning only rows with perfect matches in both tables (e.g., employees with departments). LEFT JOIN (or LEFT OUTER JOIN) returns all rows from the left table and matches from the right; if no match, NULLs appear for right-table columns. RIGHT JOIN (or RIGHT OUTER JOIN) is the opposite, returning all rows from the right table and matches from the left. FULL OUTER JOIN combines all rows from both tables, showing NULLs where no match exists. MySQL supports INNER, LEFT, RIGHT JOINs, but needs UNION for FULL OUTER JOIN. SQL Server and PostgreSQL natively support all four types."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do NULL Values Work in SQL JOINs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NULL means 'no data' or 'unknown.' In SQL JOINs, NULLs behave differently: INNER JOIN strictly excludes rows with NULLs in the joining column because NULL doesn't match anything. LEFT JOIN includes all left-table rows, showing NULLs for right-table columns when no match is found. RIGHT JOIN is the opposite, including all right-table rows and showing NULLs for left-table columns if no match. FULL OUTER JOIN combines all rows from both tables, displaying NULLs for unmatched parts from either side. All major databases (MySQL, SQL Server, PostgreSQL) handle NULLs in JOINs consistently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Do a Self-Join in SQL, and When Is It Super Handy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A self-join connects a table to itself to compare rows within that single table. You use aliases (nicknames) for the table to differentiate its roles. For instance, to find employees and their managers from an 'Employees' table, you'd join 'Employees E' to 'Employees M' on 'E.ManagerID = M.EmployeeID'. This technique is great for hierarchical data (like reporting structures) or comparing items in the same list. MySQL, PostgreSQL, and SQL Server all support self-joins consistently using aliases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a CROSS JOIN and How is It Different from Other Joins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CROSS JOIN creates a 'Cartesian product,' pairing every row from the first table with every row from the second, without any matching condition. This results in a potentially huge list (rows in table1 * rows in table2). Unlike other JOINs, a CROSS JOIN doesn't require matches; it simply combines all possible pairings. For example, `SELECT * FROM Products CROSS JOIN Categories;` pairs every product with every category. While supported by all major databases, use with caution due to the large result sets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Use Joins with Subqueries to Filter Your Results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Combining a JOIN with a subquery lets you filter data based on conditions derived from another query. A subquery is a 'query inside a query,' often used in `WHERE` or `HAVING` clauses. For example, to find employees in departments with more than 10 people, you'd JOIN Employees and Departments, then use a subquery in the `WHERE` clause to get the IDs of departments meeting that size criteria. This technique provides precise filtering based on dynamic conditions. All major databases support this."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Difference Between LEFT JOIN and LEFT OUTER JOIN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no difference between LEFT JOIN and LEFT OUTER JOIN; they are synonyms and refer to the exact same type of join. Both return all rows from the left table and any matching rows from the right table, showing NULL for right-table columns if no match is found. All major database systems (MySQL, PostgreSQL, SQL Server) treat these terms identically, yielding the same results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Use Joins with GROUP BY to Summarize Data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Combining JOINs with `GROUP BY` lets you summarize data (like `COUNT`, `SUM`, `AVG`) across multiple tables. You join tables, then group by a common column (e.g., DepartmentName) to perform calculations for each group. This is great for quick summaries. All major databases support this."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Do a NATURAL JOIN and When Is It a Good Idea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A NATURAL JOIN automatically connects two tables based on columns with identical names and compatible data types, simplifying the query by removing the explicit `ON` clause. While supported by all major databases, use with caution: if common column names don't represent your intended join key, it can give unexpected results. An `INNER JOIN` with a clear `ON` condition is often safer for predictable outcomes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What Does the USING Keyword Do in SQL Joins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The `USING` keyword simplifies join conditions when tables share columns with the exact same name. Instead of `ON table1.column = table2.column`, use `USING(column_name)`. SQL automatically matches columns by that name. It makes queries shorter and easier to read. All major databases support `USING`."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a RIGHT OUTER JOIN and How Is It Different from a LEFT OUTER JOIN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A RIGHT OUTER JOIN returns all rows from the right table and any matching rows from the left, showing NULLs for left-table columns if no match. For example, to see all departments (even empty ones) and their employees, you'd use a RIGHT JOIN. It differs from LEFT OUTER JOIN in which side's records are *all* returned: LEFT keeps all left-table rows, RIGHT keeps all right-table rows. They are mirror images. All major databases support RIGHT OUTER JOIN."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Use JOINs with Aggregate Functions in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Combining JOINs with aggregate functions (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) allows you to perform calculations on data spread across multiple tables. You join the tables, then use `GROUP BY` to apply these calculations to grouped data. This is powerful for data analysis. All major databases fully support this."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Perform a JOIN Using 'Greater Than' or 'Less Than' Conditions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can join tables using 'non-equality' conditions like `>`, `<`, `>=`, or `<=`. These 'non-equi joins' connect tables based on value ranges or comparisons, not just exact matches. This is useful for comparing related data like dates or numbers. All major databases support non-equality joins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the Big Difference Between JOIN and UNION in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JOIN combines columns from two or more tables side-by-side (horizontal merge). UNION merges rows from two or more SELECT statements one on top of the other (vertical stack). The main difference: JOIN works on columns, UNION works by stacking rows. UNION also removes duplicates by default. Both are fully supported by MySQL, PostgreSQL, and SQL Server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Get Rid of Duplicate Rows When Using JOINs in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When joining tables, you might get duplicate rows if there are multiple matches. To remove these, use `DISTINCT` in your `SELECT` statement. This ensures each unique combination of selected columns appears once. Alternatively, `GROUP BY` with aggregate functions can consolidate duplicates. All major databases support `DISTINCT`, but performance depends on table size and indexing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the Benefit of Using EXISTS with JOINs Compared to a Regular JOIN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The `EXISTS` clause is efficient for checking if related rows exist without retrieving data. It stops when it finds one match, making it faster than a `JOIN` for simple existence checks, especially on large datasets. Use `EXISTS` to confirm a relationship, and `JOIN` to fetch and combine data from both tables. All major databases support both."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Join More Than Two Tables in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You join more than two tables by adding multiple `JOIN` clauses, chaining them one after another. Each `JOIN` connects to a table already included, based on a common column. This is common for complex data retrieval for reports or analysis. All major databases fully support multi-table joins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What Happens When You Use a LEFT JOIN with a WHERE Clause?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A `LEFT JOIN` returns all left-table rows and matching right-table rows, filling NULLs for unmatched right-table columns. A `WHERE` clause then filters these results *after* the join. For example, `WHERE D.DepartmentID IS NULL` after a LEFT JOIN shows only employees *without* a department. This is powerful for finding unmatched data. All major databases handle this consistently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Handle Rows That Don't Have a Match When You JOIN Tables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If rows don't have a match: an `INNER JOIN` excludes them. To include unmatched rows, use an `OUTER JOIN` (LEFT, RIGHT, or FULL). For example, a `LEFT JOIN` returns all left-table rows, showing NULLs for right-table columns where no match exists. This ensures no primary table rows are omitted due to missing matches. All major databases handle OUTER JOINs consistently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do JOINs Affect Performance When You're Working with Really Big Tables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JOINs on large tables can significantly impact performance, especially without proper indexing on join columns. `INNER JOIN` is generally faster as it returns only matching rows. `OUTER JOINs` require extra processing for NULLs and non-matching rows. Query complexity also increases processing time. Performance varies across MySQL, PostgreSQL, and SQL Server, with indexing being key for all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Make Sure Your SQL JOINs Give You the Right Results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To ensure correct JOIN results, precisely define your join condition (primary/foreign keys, matching data types). Test with sample data to verify outcomes (e.g., NULLs in LEFT JOINs). Use `DISTINCT` or `GROUP BY` to eliminate duplicates. These practices help guarantee accurate results across MySQL, PostgreSQL, and SQL Server, though specific optimizations may vary for large datasets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Join Tables When Their Columns Have Different Names?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can join tables with different column names by explicitly specifying the columns in the `ON` clause, even if their names don't match (e.g., `ON E.DeptID = D.DepartmentID`). This manually maps the columns. This is the most common and clearest way to handle such joins. All major databases support this method consistently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How Do You Use JOINs with Functions Like COUNT, SUM, AVG, MIN and MAX?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Combining JOINs with aggregate functions ('COUNT', 'SUM`, 'AVG', 'MIN', 'MAX') allows you to summarize data across multiple tables. You join the tables, then use `GROUP BY` to apply these calculations to grouped data. This is powerful for data analysis. All major databases fully support this."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BL0LEN3N4S"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-BL0LEN3N4S');
+    </script>
+
+		
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Displaying Data from multiple tables SQL FAQ </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >SQL Joins: Your Simple Guide to Displaying Data from Multiple Tables (FAQ)</h1>
+											
+													
+				<hr><p>
+    <h3>Question:1 Can you explain the core differences between INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL OUTER JOIN in SQL and how their support varies in MySQL, SQL Server and PostgreSQL?</h3>
+</p>
+				<p>
+    
+    Ever wondered how you bring data together from different tables in SQL? That's where JOINs come in! INNER JOIN, LEFT JOIN, RIGHT JOIN, and FULL OUTER JOIN are like special tools that combine rows from two or more tables based on columns they have in common. Think of it like connecting pieces of a puzzle!<br>
+    <br>
+    <b>Let's break down how each one works:</b><br>
+    <br>
+    <b>INNER JOIN:</b> This one is a bit strict! It only shows you rows where both tables have a perfect match. If a row in one table doesn't have a matching row in the other, it just won't show up. For example, if you're looking for employees and their departments an INNER JOIN will only list employees who actually have a department.<br>
+    <br>
+    <b>LEFT JOIN (or LEFT OUTER JOIN):</b> Think of this as the "keep everything from the left" join. It brings back all the rows from your first table (the one on the left), plus any matching rows from the second table (the one on the right). If there's no match on the right side, you'll see NULL (which means "empty" or "nothing there") for those columns. So, if you want to see all your employees, even if some aren't in a department yet, a LEFT JOIN is what you need. You'll see their info and NULL where a department is missing.<br>
+    <br>
+    <b>RIGHT JOIN (or RIGHT OUTER JOIN):</b> This is just like the LEFT JOIN, but it works the other way around! It grabs all the rows from your second table (the one on the right) and any matching rows from the first table (the one on the left). If there's no match on the left, you'll get NULL values for those columns. This is super useful when you want to include every single record from the right table, even if it doesn't have a match on the left.<br>
+    <br>
+    <b>FULL OUTER JOIN:</b> This join is like inviting everyone to the party! It brings back all rows from both tables, connecting them up where they match. If a row doesn't have a match in the other table, it will still appear, but with NULL values for the parts that are missing. Use this when you really need to see all the data from both tables, whether they have a connection or not.<br>
+    <br>
+    <b>Quick Chat About Databases (MySQL, PostgreSQL, SQL Server):</b><br>
+    <br>
+    MySQL: It's good with INNER, LEFT, and RIGHT JOINs right out of the box. But for a FULL OUTER JOIN, you'll need a clever trick: you can combine a LEFT JOIN and a RIGHT JOIN using `UNION` to get the same result.
+    <br>
+    QL Server: This one's super flexible! It fully supports all four types of JOINs: INNER, LEFT, RIGHT and FULL OUTER JOIN. The way you write them is simple and follows standard SQL rules.
+    <br>
+    PostgreSQL: Just like SQL Server, PostgreSQL is ready for anything! It also fully supports all four JOIN types (INNER, LEFT, RIGHT, and FULL OUTER JOIN) using the same easy standard SQL way.
+    <br>
+    <br>
+    <b>To Sum It Up:</b><br>
+    <br>
+    MySQL: Handles INNER, LEFT and RIGHT JOINs directly. For FULL OUTER JOIN, you'll need to use UNION to bring results together.
+    <br>
+    SQL Server & PostgreSQL: Both are fully prepared for all four JOIN types, just as standard SQL describes.
+</p>
+
+
+					<hr>
+					
+    <h3>Question:2. How Do NULL Values Work in SQL JOINs?</h3><p>
+    Ever wondered what happens to NULL values when you join tables in SQL? Good question! NULL`basically means 'no data' or 'unknown.' When you're combining tables, these NULL's can act a bit differently depending on the type of JOIN you use. Let's see how each one handles them:<br>
+    <br>
+    <b>INNER JOIN:</b> This join is super strict! It only brings back rows where there's a perfect match in both tables. If a row has a NULL in the column you're joining on, that row gets completely left out. Why? Because NULL doesn't match anything, not even another NULL!<br>
+    <br>
+    <b>LEFT JOIN (or LEFT OUTER JOIN):</b> This is the "keep everything from the left" table. It includes all rows from your first table (the 'left' side). If a row from the left table doesn't find a match in the right table, then NULL values will show up for all the columns coming from the right table. It's like saying, 'Here's everything from the left and if there's nothing on the right to go with it, we'll just show blanks.'<br>
+    <br>
+    <b>RIGHT JOIN (or RIGHT OUTER JOIN):</b> This is just the opposite of a LEFT JOIN! It includes all rows from your second table (the 'right' side). If a row from the right table doesn't find a match in the left table, you'll see NULL values for all the columns coming from the left table. It's for when you want to make sure every record from the right side is included.<br>
+    <br>
+    <b>FULL OUTER JOIN:</b> This join tries to bring everything together from both tables. If a row has no match in the other table, it will still appear, but with NULL values filling in the missing parts from the unmatched side. So, you get all rows, with blanks where there's no connection.<br>
+    <br>
+    <b>Important Note:</b>
+    When it comes to how NULL values are handled in JOINs, all the main databases (like MySQL, SQL Server and PostgreSQL) work pretty much the same way. INNER JOINs will always leave out rows with NULL's in the joining column. LEFT and RIGHT JOINs will introduce NULL's for unmatched rows. And a FULL OUTER JOIN will show NULL's for unmatched rows from both tables.
+</p>
+
+				<hr>
+			
+    <h3>3. How Do You Do a Self-Join in SQL, and When Is It Super Handy?</h3><p>
+    Imagine you have a single table, but you need to compare different rows within that very same table. Sounds a bit like talking to yourself, right? Well, that's exactly what a self-join is in SQL! It's when a table basically joins up with itself to help you find connections or compare information. To keep things from getting confusing, we always give the table a couple of different nicknames (called "aliases") when we do this.
+    <br><br>
+    Let's use a common example: Say you have an 'Employees' table. In this table, each employee has a manager and that manager is also*listed as an employee in the same table. If you want to easily see who reports to whom, a selfjoin is your best friend!
+    <br><br>
+    Here's what that SQL code might look like:
+    <br>
+    <code>
+    SELECT E.EmployeeName, M.EmployeeName AS ManagerName<br>
+    FROM Employees E<br>
+    JOIN Employees M ON E.ManagerID = M.EmployeeID;
+    </code>
+    <br><br>
+    <b>What's going on in that code?</b><br>
+    E and M are just simple, temporary nicknames(alias) we've given to the same 'Employees' table. Think of it like calling the same person "John" and "Mr. Smith" in different contexts.<br>
+    The JOIN part then connects each employee (from the E version of the table) to their manager (from the M version of the table). It does this by matching the ManagerID from the employee's record to the EmployeeID of the manager's record. Pretty neat, huh?
+    <br><br>
+    You'd use a self-join any time you need to find relationships or compare data that's all tucked away in one single table. This is incredibly useful for things like:
+    <br>
+    Figuring out who reports to whom in a company (what we call "hierarchical data" or "parent-child relationships").<br>
+    Comparing an item to other items in the same list (e.g., finding products that are more expensive than their average category price).<br>
+    Identifying duplicate entries within a table.
+    <br><br>
+    <b>Good News for Your Database:</b><br>
+    Whether you're working with MySQL, PostgreSQL or SQL Server, they all handle self-joins in the exact same easy way. You just use those nicknames (aliases) for the table and the logic works perfectly across all of them. So, no surprises there!
+</p>
+
+			    <hr>
+			   
+    <h3>4. What is a CROSS JOIN and How is It Different from Other Joins?</h3> <p>
+    Imagine you have two separate lists of things and you want to create every single possible combination between an item from the first list and an item from the second list. That's exactly what a CROSS JOIN does in SQL! It creates what's called a "Cartesian product" – which just means it takes every single row from your first table and pairs it up with every single row from your second table.
+    <br><br>
+    The big difference here is that, unlike other JOINs a CROSS JOIN doesn't need any matching conditions. You don't tell it how to connect the rows it just connects all of them! This can lead to a huge list of results, because the number of rows you get back is simply the number of rows in your first table multiplied by the number of rows in your second table. So, be careful with it!
+    <br><br>
+    Here's a simple example of a CROSS JOIN:
+    <br>
+    <code>
+    SELECT *<br>
+    FROM Products<br>
+    CROSS JOIN Categories;
+    </code>
+    <br><br>
+    This little piece of code would give you a list showing every single product paired up with every single category. If you have 10 products and 5 categories, you'd get 50 rows back!
+    <br><br>
+    <b>How is a CROSS JOIN different from the others?</b>
+    <br>
+     <b>INNER JOIN:</b> This one only brings back rows where there's a perfect match in both tables. It's selective.<br>
+    <b>LEFT/RIGHT JOIN:</b> These bring back all rows from one table, and only the matching ones from the other (filling in `NULL`s where there's no match). They're about keeping one side complete.<br>
+    <b>CROSS JOIN:</b> This is the "no rules" join! It simply creates all possible pairings between rows from both tables, without needing any common columns or matching conditions. It's about full combination, not matching.
+    <br><br>
+    <b>Important Tip for Databases (MySQL, PostgreSQL, SQL Server):</b><br>
+    All these databases understand and support the CROSS JOIN syntax. Just remember to use it wisely! Because it creates so many combinations, a CROSS JOIN can quickly give you a massive result set if your tables are large. So, always double-check if it's truly what you need before running it on big tables!
+</p>
+
+		<hr>
+		
+    <h3>5. How Do You Use Joins with Subqueries to Filter Your Results?</h3><p>
+    Sometimes, you need to filter your data based on a condition that's a bit tricky to figure out directly. That's where combining a JOIN with a subquery becomes incredibly powerful!
+    <br><br>
+    Think of a subquery as a query inside a query. It's like asking a mini question first to get a specific piece of information and then using that answer in your main question. Subqueries are often used in the WHERE part of your SQL statement (to filter rows) or the HAVING part (to filter groups).
+    <br><br>
+    Let's look at an example: Imagine you want to find all employees who work in departments that have more than 10 employees. You can't just look at an employee's record to know how many people are in their department. Here's how you'd do it:
+    <br><br>
+    <code>
+    SELECT E.EmployeeName, D.DepartmentName<br>
+    FROM Employees E<br>
+    JOIN Departments D ON E.DepartmentID = D.DepartmentID<br>
+    WHERE D.DepartmentID IN <br>
+    (SELECT DepartmentID FROM Employees GROUP BY DepartmentID HAVING COUNT(*) > 10);
+    </code>
+    <br><br>
+    <b>Let's break down this clever code:</b><br>
+    <b>The Inner Query (Subquery):</b> (SELECT DepartmentID FROM Employees GROUP BY DepartmentID HAVING COUNT(*) > 10)<br>
+        This little query runs first. It goes through the Employees table groups employees by their DepartmentID, and then picks out only those DepartmentID's where the count of employees is greater than 10. So, it gives us a list of "big" departments.</p><p>
+    <b>The Outer Query (Main Query with JOIN):</b>SELECT E.EmployeeName, D.DepartmentName FROM Employees E JOIN Departments D ON E.DepartmentID = D.DepartmentID WHERE D.DepartmentID IN (...)<br>
+        This part joins the Employees table (aliased as E) with the Departments table (aliased as D) based on their DepartmentI.<br>
+        Then, the WHERE D.DepartmentID IN (... clause steps in. It uses the list of "big" DepartmentID's from our subquery to filter the joined results. This means you'll only see employees who belong to those larger departments.
+    <br><br>
+    This technique is super useful when your filtering condition depends on a calculation or a specific set of data that you can only get by running another query first. It helps you get very precise with your data selection!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL and SQL Server all handle joins combined with subqueries in pretty much the same way. The syntax you see above works across all of them, even though they might have slightly different ways of optimizing how they run these queries behind the scenes. The core logic remains the same!
+</p>
+
+			
+				</article>
+               
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/sql-joins-data-tables-diagram.webp" width="430" height="340" alt="Diagram illustrating how SQL joins combine data from multiple tables, showing concepts like INNER, LEFT, RIGHT, FULL OUTER, CROSS and NATURAL joins.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							   
+    <h3>6. What is the Difference Between LEFT JOIN and LEFT OUTER JOIN?</h3> <p>
+    Here's a fun little secret about SQL: there is absolutely no difference between LEFT JOIN and LEFT OUTER JOIN! They are just two different ways of saying the exact same thing. Think of "OUTER" as an optional word you can add – it doesn't change how the join works at all.
+    <br><br>
+    Both terms refer to the join that brings back all rows from your first table (the "left" one), plus any matching rows from the second table (the "right" one). If a row from the left table doesn't find a match in the right table, you'll see NULL (meaning "empty" or "nothing there") for all the columns that would have come from the right table.
+    <br><br>
+    Let's look at an example to make it super clear:
+    <br>
+    <code>
+    SELECT E.EmployeeName, D.DepartmentName<br>
+    FROM Employees E<br>
+    LEFT JOIN Departments D ON E.DepartmentID = D.DepartmentID;
+    </code>
+    <br><br>
+    This query will give you a list of all your employees. If an employee is part of a department, you'll see their department name. But if an employee isn't assigned to any department yet, you'll simply see NULL in the DepartmentName column for that employee. It's that simple!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    Every major database system out there (like MySQL, PostgreSQL, and SQL Server) treats LEFT JOIN and LEFT OUTER JOIN as perfect synonyms. You can use either term and you'll always get the exact same results. So, feel free to pick whichever one you like best!
+</p>
+<hr>
+							
+    <h3>7. How Do You Use Joins with GROUP BY to Summarize Data?</h3>	<p>
+    Sometimes, you don't just want to combine data you want to summarize it, like counting things up or finding averages, but across information from different tables. That's when combining JOINs with GROUP BY becomes super powerful!
+    <br><br>
+    GROUP BY lets you put rows with the same values into groups. When you use it with a JOIN, you can run calculations (like SUM to add things up, COUNT to count them or AVG for the average) on columns that might come from either of your joined tables.
+    <br><br>
+    Let's look at an example: Say you want to find out how many employees are in each department.
+    <br><br>
+    <code>
+    SELECT D.DepartmentName, COUNT(E.EmployeeID) AS NumberOfEmployees<br>
+    FROM Employees E<br>
+    JOIN Departments D ON E.DepartmentID = D.DepartmentID<br>
+    GROUP BY D.DepartmentName;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    First, we JOIN the Employees table (E) with the Departments table (D) using their DepartmentID. This brings all the employee and department info together.<br>
+     Then the GROUP BY D.DepartmentName part tells SQL to gather all the rows that have the same DepartmentName into one group.<br>
+    Finally, COUNT(E.EmployeeID) counts how many employees are in each of those groups. The AS NumberOfEmployees just gives this count a nice, readable name.
+    <br><br>
+    So, this query first links up employees with their departments and then it neatly counts how many employees belong to each specific department. It's perfect for getting quick summaries!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL and SQL Server all play nicely when you combine JOINs with GROUP BY. The way you write the code and the way it logically works is the same across all these systems. While they might have tiny differences in how they make it run fastest behind the scenes, the results you get will be consistent.
+</p>
+
+						<hr>
+					
+    <h3>8. How Do You Do a NATURAL JOIN and When Is It a Good Idea?</h3>	<p>
+    The NATURAL JOIN is a special kind of join that's a bit like magic – it tries to figure out the join condition all by itself! It automatically connects two tables if they have columns with the exact same name and a compatible type of data.
+    <br><br>
+    This can make your SQL code look simpler because you don't have to explicitly type out the ON condition (like ON Employees.DepartmentID = Departments.DepartmentID). However, it only works well if your tables actually share one or more columns with identical names that you want to join on. If the names don't match up perfectly, or if you have columns with the same name but different meanings, it can get tricky!
+    <br><br>
+    Here's an example:
+    <br>
+    <code>
+    SELECT *<br>
+    FROM Employees<br>
+    NATURAL JOIN Departments;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    This code will join the Employees and Departments tables.<br>
+    If both tables happen to have a column named DepartmentID (and it's the same type of data), the NATURAL JOIN will automatically use that column to link the tables. It's like an invisible ON clause!
+    <br><br>
+    <b>Important Things to Remember:</b><br>
+    MySQL, PostgreSQL and SQL Server all support NATURAL JOIN. However, because it's so automatic, you need to be really careful when using it. If your tables have columns with the same name but you don't want to join on them, a NATURAL JOIN might give you unexpected results. It's often safer to use INNER JOIN and clearly state your ON condition to make sure you're joining exactly how you intend!
+</p>
+
+				
+				<hr>
+			</article>
+			<article>
+				
+    <h3>9. What Does the USING Keyword Do in SQL Joins?</h3><p>
+    When you're joining two tables and they happen to share one or more columns with the exact same name (and you want to join them on those common columns), the USING keyword can make your SQL code a bit tidier!
+    <br><br>
+    Instead of writing out the full join condition like ON table1.column_name = table2.column_name, you can simply use USING(column_name). SQL then automatically knows to match the columns by that specific name in both tables.<br> It's a shortcut for common join situations!
+    <br><br>
+    Here's an example:
+    <br>
+    <code>
+    SELECT *<br>
+    FROM Employees E<br>
+    JOIN Departments D USING (DepartmentID);
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    This query will join the Employees table (E) and the Departments table (D).<br>
+    The USING (DepartmentID) part tells SQL: "Hey, find the DepartmentI` column in both Employees and Departments, and use that to connect the rows."<br>
+    This means you don't have to write ON E.DepartmentID = D.DepartmentID – it's already understood!
+    <br><br>
+    The USING clause is super helpful because it cleans up your query, especially when you have many columns with the same name across tables that you want to join on. It makes your code shorter and often easier to read at a glance.
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL and SQL Server all support the USING clause. While there might be tiny differences in how they handle it internally for performance, the basic idea and syntax work the same way across all of them. It's a neat trick to simplify your join conditions!
+</p>
+
+			<hr>
+			
+    <h3>10. What is a RIGHT OUTER JOIN and How Is It Different from a LEFT OUTER JOIN?</h3><p>
+    Let's talk about the RIGHT OUTER JOIN! This join is all about making sure you get every single row from your second table (the one on the "right" side). It brings back all those rows, plus any matching rows it finds from your first table (the "left" side). If a row from the right table doesn't find a partner in the left table, you'll see NULL (meaning "empty" or "nothing there") for all the columns that would have come from the left table.
+    <br><br>
+    Here's an example of a RIGHT OUTER JOIN:
+    <br>
+    <code>
+    SELECT E.EmployeeName, D.DepartmentName<br>
+    FROM Employees E<br>
+    RIGHT JOIN Departments D ON E.DepartmentID = D.DepartmentID;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    This query will give you a list of all departments.<br>
+    For each department, if there are employees assigned to it, you'll see their names.<br>
+    But if a department exists but has no employees yet, the EmployeeName column for that department will simply show NULL. This is super useful if you want to see all your departments, even the empty ones!
+    <br><br>
+    <b>So, how is a RIGHT OUTER JOIN different from a LEFT OUTER JOIN?</b>
+    <br>
+    It's actually quite simple:
+    <br>
+    A LEFT OUTER JOIN (or just LEFT JOIN) gives you all the records from the table on the left side of the JOIN keyword, plus any matches from the right.<br>
+     A RIGHT OUTER JOIN (or just RIGHT JOIN) gives you all the records from the table on the right side of the JOIN keyword, plus any matches from the left.
+    <br><br>
+    The main difference is just which "side" of the join you want to keep all records from. They are mirror images of each other!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL, and SQL Server all support RIGHT OUTER JOIN in pretty much the same way. You'll get consistent behavior and results across all these database systems.
+</p>
+
+			<hr>
+		
+    <h3>11. How Do You Use JOINs with Aggregate Functions in SQL?</h3>	<p>
+    When you need to perform calculations like counting, adding up numbers, finding averages or getting the highest/lowest values and that data is spread across different tables, JOINs combined with aggregate functions are your go to solution!
+    <br><br>
+    Aggregate functions (like COUNT(), SUM(), AVG(), MAX() or MIN()) help you summarize data. When you use them after joining tables, you can run these calculations on the combined information.
+    <br><br>
+    For example, let's say you want to figure out the total salary spent for each department. Here's how you'd do it:
+    <br>
+    <code>
+    SELECT D.DepartmentName, SUM(E.Salary) AS TotalSalary<br>
+    FROM Employees E<br>
+    JOIN Departments D ON E.DepartmentID = D.DepartmentID<br>
+    GROUP BY D.DepartmentName;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    First, we JOIN the Employees table (E) with the Departments table (D) using their common DepartmentID. This brings all the employee and department details together.<br>
+    Then, SUM(E.Salary) adds up all the salaries.<br>
+    The GROUP BY D.DepartmentName part is crucial: it makes sure that the SUM calculation happens separately for each department. So, you get the total salary for "Sales," then for "Marketing" and so on.<br>
+    The AS TotalSalary just gives our summed-up salary column a clear, easy to read name.
+    <br><br>
+    This technique is perfect for getting summarized reports from complex data that lives in multiple places!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL and SQL Server all fully support using JOINs with aggregate functions. The way you write the code and the logic it follows is exactly the same across all these systems. While they might handle big data slightly differently behind the scenes to make it run fast, the results you get will be consistent.
+</p>
+
+				
+					<hr>
+
+					
+    <h3>12. How Do You Perform a JOIN Using "Greater Than" or "Less Than" Conditions?</h3><p>
+    Most of the time, when we join tables, we're looking for exact matches (like ON A.ID = B.ID). But did you know you can also join tables using "non-equality" conditions, like > (greater than), < (less than), >= (greater than or equal to), or <= (less than or equal to)?
+    <br><br>
+    These "non-equi joins" are super useful when you want to connect tables based on values that don't need to be exactly the same, but rather fall within a certain range or have a specific relationship. It's like finding connections based on comparisons instead of perfect matches!
+    <br><br>
+    Here's an example: Imagine you want to find employees whose hire date is after their last salary raise date.
+    <br>
+    <code>
+    SELECT E.EmployeeName, S.Salary<br>
+    FROM Employees E<br>
+    JOIN Salaries S ON E.EmployeeID = S.EmployeeID<br>
+    WHERE E.HireDate > S.LastRaiseDate;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    First, we JOIN the Employees table (E) with the Salaries table (S) by matching EmployeeID. This brings together employee details and their salary records.<br>
+    Then, the magic happens in the WHERE E.HireDate > S.LastRaiseDate; part. This condition filters the joined results, showing you only those employees where their HireDate is later than their LastRaiseDate from the salary table.
+    <br><br>
+    Non-equality joins are incredibly helpful for comparing data that's related by ranges, like dates, times or even numbers. They let you find connections that aren't just about exact matches, opening up more ways to analyze your data!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL, and SQL Server all support non-equality joins in pretty much the same way. The syntax is consistent across these systems, so you can use these comparison operators in your JOIN conditions without worrying about major differences. While their performance might vary slightly with very large datasets the core logic remains the same.
+</p>
+
+					<hr>
+
+					
+    <h3>13. What's the Big Difference Between JOIN and UNION in SQL?</h3><p>
+    This is a super common question and it's important to get it right! While both JOIN and UNION help you combine data in SQL, they do it in completely different ways.
+    <br><br>
+    Think of it like this:
+    <br>
+    A JOIN takes rows from two or more tables and combines them side-by-side (adding more columns) based on a common column. It's like merging two spreadsheets horizontally.<br>
+    A UNION takes the results of two or more SELECT statements and merges them one on top of the other (adding more rows) into a single list. It's like stacking two spreadsheets vertically.
+    <br><br>
+    The biggest difference is simple: JOIN works on columns, while UNION works by stacking rows.
+    <br><br>
+    Here's an example of a JOIN:
+    <br>
+    <code>
+    SELECT E.EmployeeName, D.DepartmentName<br>
+    FROM Employees E<br>
+    JOIN Departments D ON E.DepartmentID = D.DepartmentID;
+    </code>
+    <br><br>
+    This query would combine the EmployeeName from the Employees table with the DepartmentName from the Departments table, showing you employees and their corresponding departments all in one wider result set.
+    <br><br>
+    And here's an example of a UNION:
+    <br>
+    <code>
+    SELECT EmployeeName FROM Employees<br>
+    UNION<br>
+    SELECT ManagerName FROM Managers;
+    </code>
+    <br><br>
+    This query would take all the EmployeeName's from the Employees table and stack them together with all the ManagerName's from the Managers table, giving you one long list of names. By default, UNION also automatically removes any duplicate names from the final list (unless you use UNION ALL).
+    <br><br>
+    <b>To break it down simply:</b><br>
+    <b>JOIN:</b> Combines columns from different tables into a single, wider result.<br>
+    <b>UNION:</b> Combines rows from different query results into a single, longer list of rows. It also removes duplicate rows unless you specify UNION ALL.
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL, and SQL Server all fully support both JOIN and UNION. While they might have minor differences in how they handle performance, especially with very large tables or complex queries the core way they combine data remains the same across all systems.
+</p>
+
+									<hr>
+         						</article> 
+         						
+         						
+         						
+         																	
+									<article>
+									
+    <h3>14. How Do You Get Rid of Duplicate Rows When Using JOINs in SQL?</h3>	<p>
+    It's pretty common: when you join two tables, especially if there are multiple matching rows in one of them, you might end up with duplicate rows in your final result. This can make your data look messy and be hard to read. Luckily, SQL gives us a couple of easy ways to clean this up, mainly by using the DISTINCT keyword or aggregate functions.
+    <br><br>
+    Let's focus on DISTINCT first, as it's the most direct way to handle this:
+    <br><br>
+    <b>Using DISTINCT:</b><br>
+    The DISTINCT keyword tells SQL, "Hey, only show me unique combinations of the columns I've selected!" It's a simple way to ensure each unique row appears just once.
+    <br><br>
+    Here's an example:
+    <br>
+    <code>
+    SELECT DISTINCT E.EmployeeName, D.DepartmentName<br>
+    FROM Employees E<br>
+    JOIN Departments D ON E.DepartmentID = D.DepartmentID;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    This query first joins the Employees and Departments tables.<br>
+    Then, the DISTINCT keyword steps in. It looks at the *entire combination of EmployeeNam` and DepartmentName for each row. If it finds two rows with the exact same EmployeeName AND DepartmentName, it will only keep one of them.<br>
+    So, you'll get a list where each unique employee-department pairing is shown only once, even if the underlying join generated multiple repeats.
+    <br><br>
+    Handling duplicate data is super important, especially when you're working with very large joined tables. Without DISTINCT, your results can grow wildly in size with a lot of repeated information, making it tough to analyze.
+    <br><br>
+    (Another way to handle duplicates, especially if you're counting or summing things, is by using aggregate functions like COUNT() along with GROUP BY, as we discussed earlier. That helps summarize the data instead of just listing unique rows.)
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL, and SQL Server all support the DISTINCT keyword in the same way. It works consistently across all of them. Just remember that making SQL find and remove duplicates can sometimes take a bit longer, especially with huge tables. The actual speed might depend on your table size and how complex your query is. Sometimes, adding special "indexes" to your tables can help speed things up significantly!
+</p>
+<hr>
+    <h3>15. What's the Benefit of Using EXISTS with JOINs Compared to a Regular JOIN?</h3><p>
+    This is a super smart question that gets into how SQL works behind the scenes! When you want to check if related rows exist in another table, you might automatically think of a JOIN. But sometimes, the EXISTS clause can be a much more efficient and faster option, especially with large amounts of data.
+    <br><br>
+    The main advantage of EXISTS is that it's designed to simply check for existence, not to retrieve data. As soon as it finds just one match in the subquery, it stops looking and returns TRUE. This can make it incredibly fast for basic checks, much faster than a regular JOIN that has to find and combine all matching rows.
+    <br><br>
+    Let's look at an example where EXISTS is used to find employees who actually belong to a department:
+    <br>
+    <code>
+    SELECT e.EmployeeID, e.Name<br>
+    FROM Employees e<br>
+    WHERE EXISTS (<br>
+    &nbsp;&nbsp;SELECT 1<br>
+    &nbsp;&nbsp;FROM Departments d<br>
+    &nbsp;&nbsp;WHERE d.DepartmentID = e.DepartmentID<br>
+    );
+    </code>
+    <br><br>
+    <b>What's happening here?</b> This query will give you a list of employee IDs and names. The EXISTS part simply checks: "Does a department exist for this employee's DepartmentID?" As soon as it finds one, it moves on to the next employee. It doesn't actually bring back the department's name or other details.
+    <br><br>
+    Now, compare that to a typical `JOIN` for the same purpose:
+    <br>
+    <code>
+    SELECT e.EmployeeID, e.Name, d.DepartmentName<br>
+    FROM Employees e<br>
+    INNER JOIN Departments d<br>
+    ON e.DepartmentID = d.DepartmentID;
+    </code>
+    <br><br>
+    This JOIN query also finds employees with departments, but it fetches and combines the DepartmentName into the result set for every matching employee.
+    <br><br>
+    <b>Key Differences to Remember:</b><br>
+    <b>Purpose:</b> EXISTS is all about checking if a condition is true (does something exist?). JOIN is about fetching and combining data from different tables.<br>
+    <b>Performance:</b> For simple "does it exist?" checks, EXISTS is often more efficient because it stops as soon as it finds one match. A JOIN has to go through all matches and prepare all the combined data.<br>
+    <b>Use Case:</b> Use EXISTS when you just need to confirm a relationship (e.g., "Are there any orders for this customer?"). Use JOIN when you need to actually see and use data from both tables (e.g., "Show me the customer's name and their order details").
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL, and SQL Server all support both EXISTS and JOIN with the same syntax. While the way they optimize these queries for speed might be a bit different (especially with large datasets and well-set-up "indexes"), the core logic and how they behave remain consistent across all platforms.
+</p>
+<hr>
+    <h3>16. How Do You Join More Than Two Tables in SQL?</h3><p>
+    Databases often spread related information across many different tables. So, it's super common to need to combine data from more than just two tables! The good news is, it's pretty straightforward. You just keep adding JOIN clauses, one after another, making sure each new join logically connects to one of the tables you've already included.
+    <br><br>
+    Think of it like building a chain: Table A joins to Table B and then Table B joins to Table C and so on. You just need to make sure there's a good connection (a common column) between each pair you link up.
+    <br><br>
+    Here's an example: Let's say you want to see employee names, their department names and the projects they are working on. This means you need data from Employees, Departments and Projects tables.
+    <br>
+    <code>
+    SELECT E.EmployeeName, D.DepartmentName, P.ProjectName<br>
+    FROM Employees E<br>
+    JOIN Departments D ON E.DepartmentID = D.DepartmentID<br>
+    JOIN Projects P ON E.EmployeeID = P.EmployeeID;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    We start with the Employees table (given the nickname E).<br>
+    Then, we JOIN it with the Departments table (D) using E.DepartmentID = D.DepartmentID. Now we have employee and department info together.<br>
+    Right after that, we add another JOIN! This time, we connect the combined results to the Projects table (P) using E.EmployeeID = P.EmployeeI.<br>
+    Each JOIN condition makes sure that only rows with matching values are brought into the final result.
+    <br><br>
+    Joining multiple tables is a everyday task in real-world database work, especially when you're pulling data for reports, dashboards or business analysis. It's how you get a complete picture from scattered information!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL and SQL Server all fully support joining many tables together. The way you write these multi-table joins is the same across all these systems. Just keep in mind that as your joins get more complex and your tables get bigger, the speed of your query can vary. This is often because of how the database "optimizes" the query and whether you have good "indexes" set up on your tables to help speed up those connections.
+</p>
+
+			</article>
+			
+			<hr>
+			<article>
+			
+    <h3>17. What Happens When You Use a LEFT JOIN with a WHERE Clause?</h3>	<p>
+    We know that a LEFT JOIN is designed to bring back all rows from your left table plus any matching rows from the right. If there's no match on the right side, it fills in NULL values for those right-table columns. But what happens if you add a WHERE clause to this mix?
+    <br><br>
+    Adding a WHERE clause after a LEFT JOIN can significantly change your results, because it filters the rows after the join has already done its job. This is super useful for finding specific kinds of unmatched data.
+    <br><br>
+    Let's look at an example: Imagine you want to find only the employees who are not assigned to any department.
+    <br>
+    <code>
+    SELECT E.EmployeeName, D.DepartmentName<br>
+    FROM Employees E<br>
+    LEFT JOIN Departments D ON E.DepartmentID = D.DepartmentID<br>
+    WHERE D.DepartmentID IS NULL;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    First, the LEFT JOIN runs: It takes all employees from table E and tries to find their matching departments in table D. For any employee without a department, D.DepartmentName (and D.DepartmentID) will be NULL.<br>
+    Then, the WHERE D.DepartmentID IS NULL clause kicks in. This part acts as a filter on the results of the LEFT JOIN. It removes all the rows where an employee did have a matching department (because D.DepartmentID wouldn't be NULL for them).<br>
+    So, the final result is a list of only those employees who are not in any department!
+    <br><br>
+    This technique is incredibly powerful for identifying missing relationships or incomplete data. It lets you pinpoint records in your main table that don't have corresponding information in a related table.
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL, and SQL Server all handle LEFT JOINs combined with a WHERE clause in the same logical way. The syntax works consistently across these systems. While there might be slight differences in how they optimize the query for speed the core behavior of filtering after the join remains the same.
+</p>
+
+				<hr>
+			
+    <h3>18. How Do You Handle Rows That Don't Have a Match When You JOIN Tables?</h3>	<p>
+    When you're joining tables, it's pretty common to have some rows in one table that just don't have a matching rows in the other table based on your join condition. So, what happens to those "unmatched" rows?
+    <br><br>
+    If you use an INNER JOIN, it's very strict: any row that doesn't find a perfect match in both tables will simply be left out of your results.<br>
+     But if you want to keep those unmatched rows and still see them, that's where OUTER JOINs(like LEFT JOIN, RIGHT JOIN, or FULL OUTER JOIN) come in handy! They're designed to include rows even if there's no direct match.
+    <br><br>
+    Let's look at an example using a LEFT JOIN to make sure we see all employees, even if they don't have a department assigned:
+    <br>
+    <code>
+    SELECT E.EmployeeName, D.DepartmentName<br>
+    FROM Employees E<br>
+    LEFT JOIN Departments D ON E.DepartmentID = D.DepartmentID;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    With this LEFT JOIN, every single employee from the Employees table (E) will show up in the results.
+    If an employee has a DepartmentID that matches a `DepartmentID` in the Departments table (D), you'll see their DepartmentName.<br>
+    However, for any employees who don't have an assigned department (meaning their DepartmentID doesn't find a match in the Departments table), the `DepartmentName` column will simply show NULL.
+    <br><br>
+    <b>Think of it this way:</b>
+    If you had used an INNER JOIN here any employees without an assigned department would have been completely missing from your result list.<br>
+    But the LEFT JOIN makes sure that no rows from your "left" table (Employees in this case) are left out just because they're missing a match in the "right" table. It's a great way to see all your primary data, even if some related info is missing.
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL, and SQL Server all handle this behavior of OUTER JOIN's in the same way. You'll get consistent results across all three systems. Just keep in mind that when you're working with really big tables, any type of join can use a lot of computer resources, so it's a good idea to test how fast your queries run, especially if performance is critical!
+</p>
+
+				<hr>
+				
+    <h3>19. How Do JOINs Affect Performance When You're Working with Really Big Tables?</h3><p>
+    When you're dealing with massive amounts of data in your database, using JOIN's can have a big impact on how fast your queries run. If you're joining very large tables and you haven't set things up properly, your queries can become super slow!
+    <br><br>
+    Think of it this way: the more data there is, the harder it is for the database to find specific matching values across those huge lists. This often leads to much slower query performance.
+    <br><br>
+    Here are the key things that influence how fast your JOINs run on big tables:
+    <br><br>
+    <b>Indexes:</b> This is probably the most important factor! Having the right "indexes" on the columns you use for joining (your ON conditions) can dramatically speed things up. An index is like a pre-sorted phone book for your data; it helps the database quickly find the rows it needs without scanning the entire table. For example, if you join on EmployeeID, make sure that column is indexed!
+    <br>
+     <b>Join Type:</b> Believe it or not, the type of join you use can also affect speed. Generally, an INNER JOIN is often faster than an OUTER JOIN (like LEFT or RIGHT). This is because OUTER JOIN's have to do extra work to include all rows from one side and fill in NULL's for the unmatched ones.
+    <br>
+    <b>Query Complexity:</b> If your query involves joining many tables together or if you're doing lots of calculations (aggregations) at the same time, it will naturally take more processing power and time. Keeping your queries as simple as possible and only joining tables you truly need can help a lot.
+    <br><br>
+    <b>Quick Note on Databases (MySQL, PostgreSQL, SQL Server):</b><br>
+    All three of these database systems (MySQL, PostgreSQL and SQL Server) have their own clever ways of trying to make your JOIN queries run as fast as possible. They each have different "query optimizers" that try to find the best plan to execute your query. SQL Server is often known for its strong optimization for very large datasets, especially when you have a good indexing strategy. PostgreSQL is also very robust, and MySQL can perform well too, especially if your joins are well-defined and you have appropriate indexes in place. When dealing with big data, it's always a good idea to test your queries on your specific database to see how they perform!
+</p>
+
+				<hr>
+			
+    <h3>20. How Do You Make Sure Your SQL JOINs Give You the Right Results?</h3>	<p>
+    It's super important to trust the data your SQL JOIN's give you! To make sure your joins always return exactly what you expect, you need to be very clear about how your tables connect and then double-check your work.
+    <br><br>
+    Here's how you can guarantee your joins are giving you the correct results:
+    <br><br>
+     <b>Be Precise with Your Join Condition:</b> This is the most crucial step! Your ON clause (the join condition) must clearly define how rows from one table relate to rows in another.<br>
+        Use the Right Columns: Always use the correct columns from each table for your join. These are usually the "primary key" from one table and the "foreign key" from the other – these are designed to link related data.<br>
+        <b>Check Data Types and Values:</b> Make sure the columns you're joining on have compatible data types (e.g., don't try to join a text column with a number column unless you're very sure). Also, confirm that the values in those columns actually make sense for a match.
+    <br>
+    <b>Test with Sample Data:</b> Don't just run your query on your full, huge database right away! Test it first on a small, sample set of data where you already know what the results should look like.<br>
+         For example, if you're using a LEFT JOIN, specifically check if rows from the left table that don't have a match on the right are correctly showing NULL values. This helps catch unexpected behavior.
+    <br>
+     <b>Use DISTINCT or GROUP BY for Duplicates:</b> Sometimes, even with a well-defined join, you might end up with extra, duplicate rows in your result. This often happens if one side of your join has multiple matches.<br>
+        If you just want unique rows, use SELECT DISTINCT ... to remove those duplicates.<br>
+        If you need to summarize data and count unique items, GROUP BY combined with aggregate functions (like COUNT()) is your best friend.<br>
+    <br><br>
+    By being careful with your join conditions, testing your queries and knowing how to handle duplicates, you can be confident that your SQL joins are giving you accurate and reliable results!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    The core ideas behind making sure your joins return correct results are the same across MySQL, PostgreSQL and SQL Server. However, when you're dealing with truly massive datasets, some databases offer more advanced features. For instance, PostgreSQL can handle very sophisticated join operations (like "hash joins" or "merge joins") that are optimized for certain scenarios. SQL Server also has advanced ways to optimize join strategies, often using "indexed views" or specific join hints to ensure both correctness and speed. The key is to understand your data and test your queries in your specific database environment.
+</p>
+
+			<hr>
+			
+    <h3>21. How Do You Join Tables When Their Columns Have Different Names?</h3>	<p>
+    It's a common situation: you have two tables that should be connected, but the columns that hold the linking information have different names*in each table. Don't worry, SQL has a simple way to handle this!
+    <br><br>
+    You can still join these tables by simply telling SQL exactly which columns to use from each table in your ON clause. You don't need the columns to have the same name, as long as they contain related data (like an ID number).
+    <br><br>
+    Here's an example: Imagine your Employees table has a column called DeptID, but your Departments table calls its ID column DepartmentID. They hold the same kind of information, just with different names.
+    <br>
+    <code>
+    SELECT E.EmployeeName, D.DepartmentName<br>
+    FROM Employees E<br>
+    JOIN Departments D ON E.DeptID = D.DepartmentID;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+    We're joining the Employees table (given the nickname E) with the Departments table (given the nickname D).<br>
+    The ON E.DeptID = D.DepartmentID part is the key! Even though the column names (DeptID and DepartmentID) are different, we're explicitly telling SQL to match rows where the value in E.DeptID is the same as the value in D.DepartmentID.
+    <br><br>
+    This is essentially "manual column mapping" in your ON clause. You're directly telling SQL how to link the rows, even with different column names. This is the most common and clearest way to handle such joins.
+    <br><br>
+    (Sometimes, people might also use "column aliasing" within a subquery if they want to make the names match before the main join, but directly specifying them in the ON clause is usually the most straightforward approach.)
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL and SQL Server all handle joining tables with different column names in the same way, using the method shown above. It works consistently across all platforms. In SQL Server, it's especially good practice to always use those "fully-qualified" names (like E.DeptID and D.DepartmentID) to avoid any confusion, even if column names are the same, just to be super clear!
+</p>
+
+				
+			<hr>
+			</article>								
+			
+			
+			<article>
+				
+    <h3>22. How Do You Use JOINs with Functions Like COUNT, SUM, AVG, MIN and MAX?</h3><p>
+    When you need to combine data from several tables and then perform calculations to summarize that combined data, JOINs with aggregate functions are your best friends!
+    <br><br>
+    Aggregate functions are special SQL tools that help you crunch numbers:<br>
+    COUNT(): To count how many items there are.<br>
+    SUM(): To add up all the values.<br>
+    AVG(): To find the average value.<br>
+    MIN(): To find the smallest value.<br>
+    MAX(): To find the largest value.
+    <br><br>
+    By using these with a JOIN, you can analyze data across different groups or categories that are spread across multiple tables. For example, you might want to join a Sales table with a Products table to figure out the total number of sales for each product or the average price of items sold in a certain category.
+    <br><br>
+    Here's a common example: Let's calculate the total number of sales for each product:
+    <br>
+    <code>
+    SELECT P.ProductName, COUNT(S.SaleID) AS TotalSales<br>
+    FROM Products P<br>
+    JOIN Sales S ON P.ProductID = S.ProductID<br>
+    GROUP BY P.ProductName;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+     First, we JOIN the Products table (P) with the Sales table (S) using their common ProductID. This brings all the product details and their sale records together.<br>
+     Then, `COUNT(S.SaleID)` counts how many sales records there are.<br>
+     The `GROUP BY P.ProductName` part is key: it tells SQL to group all the sales for the same product together before counting. So, you get a separate count for each unique product.<br>
+     The AS TotalSales just gives our counted sales a clear, easy-to-read name.
+    <br><br>
+    You can easily swap COUNT(S.SaleID) with SUM(S.Amount) to get the total amount sold or AVG(S.Price) for the average price, and so on. This makes it incredibly flexible for all sorts of data analysis!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL and SQL Server all fully support using aggregate functions with JOINs. The way you write the code and the logic it follows is exactly the same across all these systems. While PostgreSQL is often praised for handling large aggregate queries well, and SQL Server has clever "optimizers" for efficient grouping, MySQL might sometimes need a little extra attention (like good indexing) for very large aggregate calculations with joins to perform at its best.
+</p>
+<hr>
+    <h3>23. Why Are Aliases So Handy in SQL JOINs, and How Do They Make Code Easier to Read?</h3><p>
+    When you're writing SQL queries, especially ones that involve joining multiple tables, things can sometimes get a bit long and messy. That's where **aliases** come to the rescue!
+    <br><br>
+    Aliases are simply temporary, shorter nicknames you give to tables (or even columns) within a query. They don't change the actual name of the table in your database; they just make your current query much cleaner and easier to read.
+    <br><br>
+    The main advantage is readability and conciseness. Instead of typing out Employees.EmployeeName every time, you can just type E.EmployeeName. This becomes super helpful when you're joining many tables or when table names are very long.
+    <br><br>
+    You create an alias by using the AS keyword (though AS is often optional, it's good practice to include it for clarity).
+    <br><br>
+    Here's an example:
+    <br>
+    <code>
+    SELECT E.EmployeeName, D.DepartmentName<br>
+    FROM Employees AS E<br>
+    JOIN Departments AS D ON E.DepartmentID = D.DepartmentID;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+     We've given the Employees` table the short nickname E.<br>
+     We've given the Departments table the short nickname D.<br>
+     Now, instead of writing Employees.EmployeeName` and Departments.DepartmentName, we can simply write E.EmployeeName and D.DepartmentName.
+    <br><br>
+    This makes the query not only shorter to type but also much more readable, especially when you have many tables involved or complex join conditions. It's a common and highly recommended practice in SQL!
+    <br><br>
+    <b>Good News for Databases:</b><br>
+    MySQL, PostgreSQL and SQL Server all handle aliases in the exact same way. The benefits of using aliases – making your queries more readable and concise – are consistent across all these database systems. Using aliases is considered standard practice for writing clear and efficient SQL.
+</p>
+
+									
+			</article>
+			<hr>
+			<article>
+				
+    <h3>24. Performance Differences: INNER JOIN vs. OUTER JOINs (LEFT/RIGHT/FULL)</h3><p>
+    When you're working with SQL, the type of JOIN you choose can actually make a difference in how fast your queries run. Generally, an INNER JOIN will perform differently (and often faster) than OUTER JOINs like LEFT, RIGHT or FULL OUTER JOIN.
+    <br><br>
+    Here's the main reason why:
+    <br>
+    An INNER JOIN is like a strict matchmaker: it only returns rows where there's a perfect match in both of the tables you're joining. If a row doesn't have a partner in the other table, it's simply left out. Because it's only dealing with matching data, it usually uses fewer computer resources and can be quite fast.
+    <br>
+     OUTER JOINs (LEFT, RIGHT, FULL) are more inclusive. They have to return rows even if there's no corresponding match in one of the joined tables. This means they need to do extra work:<br>
+         They scan one or both tables more thoroughly.<br>
+         They have to generate and fill in `NULL` values for all the columns where no match was found.
+    <br><br>
+    For example, a LEFT JOIN will bring back every single row from the left table, even if there's no match on the right. For those unmatched rows, it will put NULL in all the columns that would have come from the right table. This "extra work" of handling NULL's and ensuring all rows from one side are included means OUTER JOINs typically require more processing and can be slower than INNER JOINs, especially with large datasets.
+    <br><br>
+    <b>Quick Note on Databases (MySQL, PostgreSQL, SQL Server):</b><br>
+    The actual performance will always depend on many things: how complex your query is, the size of your tables, and most importantly, whether you have good "indexes" set up on your join columns.
+    <br>
+    SQL Server is often very good at optimizing INNER JOIN's and can handle large datasets efficiently with well-planned queries and indexing strategies.<br>
+    PostgreSQL has a powerful "query optimization engine" that can be very smart about executing complex OUTER JOIN's efficiently.<br>
+    MySQL might sometimes need more careful "indexing" and specific query tuning to perform well with large OUTER JOIN queries.
+    <br><br>
+    So, while INNER JOINs are generally faster, the best performance often comes from understanding your specific database and making sure your tables are properly indexed for the joins you're using most!
+</p>
+
+			</article>
+			<hr>
+			<article>
+				
+    <h3>25. How Do You Handle Missing (NULL) Values in Your Results After a LEFT JOIN or FULL OUTER JOIN?</h3><p>
+    When you use LEFT JOIN or FULL OUTER JOIN, you'll often see NULL values pop up in your result set. Remember, NULL just means "missing," "unknown," or "not applicable" data. These NULL's appear in columns where a row from one table couldn't find a matching partner in the other table.
+    <br><br>
+    It's super important to handle these `NULL` values properly because:
+    <br>
+    They can be confusing: NULL's might make your data look incomplete or vague to someone reading your report.<br>
+    They can cause problems: If you try to do math or combine text with NULL values, the result is often just NULL, which might not be what you want.<br>
+    Better Presentation: Showing raw NULL's can be messy and unclear for users who don't understand what NULL means in a database.
+    <br><br>
+    Luckily, SQL gives us special functions to replace or deal with NULL values in a meaningful way. The most common and widely supported function is COALESCE(). Other functions like ISNULL() (SQL Server) or NVL() (Oracle) do similar jobs.
+    <br><br>
+    Let's look at an example using COALESCE() to make our results more user-friendly after a LEFT JOIN:
+    <br>
+    <code>
+    SELECT e.EmployeeID, e.Name, COALESCE(d.DepartmentName, 'Not Assigned') AS DepartmentName<br>
+    FROM Employees e<br>
+    LEFT JOIN Departments d<br>
+    ON e.DepartmentID = d.DepartmentID;
+    </code>
+    <br><br>
+    <b>What's happening in this code?</b><br>
+     This query first performs a LEFT JOIN to get all employees and their corresponding department names. As we know, if an employee doesn't have a department, d.DepartmentName will be NULL.<br>
+    The magic happens with COALESCE(d.DepartmentName, 'Not Assigned'). This function looks at d.DepartmentName.<br>
+        If d.DepartmentName has an actual value (is not NULL), COALESCE will use that value.<br>
+         If d.DepartmentName is NULL, COALESCE will replace it with the next value you provide, which in this case is the friendly phrase Not Assigned.
+    The AS DepartmentName just gives this new, cleaner column a good name.
+    <br><br>
+    This COALESCE() function is a fantastic technique for creating clear, user friendly reports and dashboards. It helps you present your data in a way that's easy to understand, even when some information is missing, while still keeping your original data safe and sound!
+</p>
+
+			</article>
+			<hr>
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="conversion-functions-conditional-expressions-sql-faq.html">Conversion Function Conditional Expression FAQ</a> ||&emsp;Next Topic==>
+											<a href="understanding-sql-joins-examples-faq.html">Next  Joins FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr><p><a href="https://www.sankalandtech.com/sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/employee-salary-management-sql/salary-queries-for-interviews-employee-table.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a>
+											</p></div>
+											<div class="dashed"><p>
+									<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/joins-with-group-by-having.html">Joins With Group by Having</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="https://www.sankalandtech.com/Tutorials/Python/interview-questions/python-tuples-sets-guide.html">Python Topics wise Interview Questions</a>&emsp;
+		<a href="https://www.sankalandtech.com/Tutorials/java-interview-questions/advanced-threads-and-concurrency-in-java-interview-questions-faqs.html"> Java Topics wise Interview Questions</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+													
+											
+															
+									</div>
+									<hr>
+									<div class="dashed">
+
+												
+													<p><b>Other Topics </b><br><a href="https://www.sankalandtech.com/Tutorials/java-interview-questions/java-control-flow-statements-operators-interview-faqs.html"> Java Control Flow and Loops Interview Questions</a>&emsp;&emsp;<a href="https://www.sankalandtech.com/Tutorials/Python/interview-questions/python-control-structures-loops.html">Python Loops Interview Questions</a>&emsp;&emsp;<a href="https://www.sankalandtech.com/Tutorials/C/array-mcq-c.html">C language Function FAQ</a>&emsp;&emsp;<a href="https://www.sankalandtech.com/Tutorials/java-interview-questions/basic-oops-concept-interview-questions-faq.html">Java OOps Interviw Questions</a>&emsp;&emsp;<a href="https://www.sankalandtech.com/Tutorials/Python/interview-questions/python-tuples-sets-guide.html">Python FAQ</a>&emsp;&emsp;<a href="https://www.sankalandtech.com/Tutorials/Python/interview-questions/generators-iterators-python.html"> Python Generator Iterator FAQ</a></p>					
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

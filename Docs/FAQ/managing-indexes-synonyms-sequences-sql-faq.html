@@ -1,0 +1,797 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>Comprehensive FAQ: Managing Indexes, Synonyms, and Sequences in SQL</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="Managing indexes in SQL,SQL synonyms guide,
+Working with sequences in SQL,SQL index management FAQ,Sequences and synonyms in SQL,Best practices for SQL sequences,Optimizing SQL with indexes">
+		
+		<meta name="description" content="Learn the best practices for managing indexes, synonyms and sequences in SQL. This FAQ provides clear explanations, examples and optimization tips for efficient database management."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/managing-indexes-synonyms-sequences-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Managing indexes,synonyms and Sequences FAQ </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >FAQs on Managing Indexes, Synonyms and Sequences in SQL</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What is an index and why is it important in SQL?  </b><br>			 
+				An index in SQL is the database object that makes data retrieval from a table fast. Just like an index in a book, it is what makes it possible for the database to locate specific rows within the table based on values present in one or more columns. An index works on creating some other, often times B tree or even hash-table-like data structure holding a copy of the indexed columns sorted by their contents and points into rows in the actual table.<br>
+
+				Indexes are important for these reasons.<br>
+
+				<b>Rapid querying performance:</b> They dramatically speed up the performance particularly at selects statements that include the querying search, sort and filter through the data. They remove full table scanning procedures and such can be time-consuming during such a process when huge-sized tables are involved.<br>
+
+				<b>Fastened Join Operations Speed:</b> Optimized indexes can significantly improve the speed of join operations by efficiency in locating the desired rows that match up during merging operations.<br>
+
+				<b>Efficient Sorting:</b> Indexes help to sort query results much more rapidly, especially with the usage of ORDER BY clauses.<br>
+
+				<b>Disk I/O Reduction:</b> As indexes allow the database to access data faster, the required disk I/O is reduced and helps improve the system's performance as a whole.<br>
+
+				But indexes come with a cost. They use extra space and compromise the performance of update operations to data, such as INSERT, UPDATE and DELETE since every modification incurs overhead to update the index for every modification operation on the underlying table. Hence, the columns to index are important for the pattern of queries involved.
+
+						<br>
+										
+
+				
+					</p>
+					<hr>
+					<p>
+					<b >2.How do you create an index on a table column?</b></br>
+					Creating an index on a table column in SQL helps improve query performance by allowing the database to quickly locate rows without scanning the entire table. The index is created using the CREATE INDEX statement, which specifies the index name the table and the column(s) to index.<br>
+				For instance, to define an index on the employee_id column of the employees table you use:<br>
+				CREATE INDEX idx_employee_id<br>
+				ON employees(employee_id);<br>
+				This makes such queries as follows much faster:<br>
+				SELECT * FROM employees WHERE employee_id = 101;<br>
+				You may also use a composite index on two or more columns.<br> For example, if you frequently filter by both department_id and salary you can build a composite index:<br>
+				CREATE INDEX idx_department_salary<br>
+				ON employees(department_id, salary);<br>
+				Improves performance but at a trade-off. It requires more space and can slow the execution of INSERT, UPDATE and DELETE because it needs to update an index. Hence, indexes need to be applied strategically where frequently queried columns exist.  
+
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >3.How do you drop an index from a table?</b><br>	
+
+				To drop an index in a table in SQL you use the DROP INDEX statement. This command would remove an index from a database that may free up its storage space and improve insert, update and delete operations performance. However, removing an index may have effects on speed of data retrieving, particularly in queries with which one used that index in order to find the data within it in an efficient way.<br>
+				Syntax is as follows,<br>
+				DROP INDEX index_name;<br>
+				For instance, to drop an index named idx_employee_id from the employees table:<br>
+				DROP INDEX idx_employee_id;<br>
+				This drops the index and stops its effect on query performance.
+
+			
+				 </p>
+			    <hr>
+			    <p>4.How do you use unique indexes to enforce uniqueness in a column?  </b><br>
+				A unique index makes sure that the values in a column, such as an email address or username are unique. It ensures data integrity since it prevents duplication in a column.<br>
+				For instance, if you want to be sure no two users share the same email, you can establish a unique index on the email column of the users table:<br>
+				CREATE UNIQUE INDEX idx_unique_email
+				ON users(email);<br>
+
+				That is a unique index, which makes sure if someone tries to insert a duplicate email to the database that it will reject it with an error, keeping your data consistent and reliable.
+
+
+
+				
+		</p>
+		<hr>
+		<p>
+		<b >5.How do you use composite indexes to create multi-column indexes? </b><br>
+		 
+		A composite index is an index on more than one column, meant to support better performance on queries whose filtering or ordering operations include conditions on multiple columns taken together. It is also helpful when you frequently encounter your WHERE, ORDER BY clauses containing a combination of columns used together.<br>
+		For instance, given an employees table that you constantly query using both department_id and salary, you will be able to create a composite index as follows:<br><br>
+		CREATE INDEX idx_department_salary<br>
+		ON employees(department_id, salary);<br>
+		This index enables the database to very quickly locate rows of interest whenever such a query as the following is executed:<br><br>
+		SELECT * FROM employees<br>
+		WHERE department_id = 5 AND salary > 50000;<br>
+		By creating indexes on multiple columns simultaneously, composite indexes improve the efficiency of queries greatly.
+
+
+
+
+
+
+
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/managing-indexes-synonyms-sequences-sql-faq.jpg" width="430" height="340" alt="Illustration explaining SQL indexes, synonyms, and sequences for effective database optimization and management.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.How do you manage indexes in a database? </b><br>
+									Index management in the database involves creating, maintaining and optimizing indexes so that there is efficient query performance in exchange for storage and update costs. Proper management includes creating indexes on frequently queried columns, monitoring their usage and removing unnecessary indexes.<br>
+									Key Steps in Index Management:<br>
+									<b>1. Creating Indexes:</b><br>
+									Use the CREATE INDEX or CREATE UNIQUE INDEX statements to create indexes on often accessed columns. as given below.
+									CREATE INDEX idx_employee_name ON employees(name);<br>
+									<b>2. Dropping Indexes:</b> <br>Delete unused or redundant indexes in order to free storage and reduce overhead on modification of data:<br>
+									DROP INDEX idx_employee_name;<br>
+									<b>3. Monitoring Indexes:</b><br> As a part of database utilities or queries monitor index usage and decide whether indexes help or hurt performance.<br>
+									<b>4. Rebuild Indexes:</b><br> For broken or stale indexes, apply rebuild commands such as ALTER INDEX. REBUILD to ensure efficiency.<br>
+									<b>5.Avoid Over-Indexing:</b><br> Too many indexes can inflate storage usage and degrade performance for INSERT, UPDATE and DELETE. Create indexes only when needed. Optimal query performance is achieved by actively managing indexes with minimum resource costs.
+
+
+
+
+
+
+							     	
+								</p><hr>
+								<p>
+								<b >7.How do you improve query performance with indexes? </b><br>
+								   Indexes are one of the essential facilities to optimize query performance in SQL-based databases. They operate as a map and help the database locate some rows immediately rather than the full table scan. An index on one or more columns, which appear most frequently in WHERE clauses, join conditions, or sorting operations (ORDER BY) makes execution of those queries highly efficient.<br>
+								Example<br>
+								Let us assume that a table has been created and named as Employees and column EmployeeID receives queries very frequently. The process of creating an index on EmployeeID will enable searching of any row very fast from the table without scanning it. This can be performed as follows:<br>
+								CREATE INDEX idx_employee_id ON Employees(EmployeeID);<br>
+								Here<br>
+								The CREATE INDEX statement creates an index named idx_employee_id on column EmployeeID.<br>
+								• When you execute a query like this:<br> SELECT * FROM Employees WHERE EmployeeID = 101; <br>the database retrieves the appropriate row through its index.<br>
+								Indexes are particularly useful for big tables but have trade-offs. While they speed up the read operation, write operations such as INSERT, UPDATE, and DELETE can get slow since the index must be updated too. So, selecting the appropriate columns to index based on patterns will lead to optimal performance with no unnecessary overhead.
+
+
+
+
+						<hr>
+						<p>
+						<b>8.How do you use EXPLAIN to analyze query performance with indexes?</b><br>
+						 The EXPLAIN statement is an excellent tool in learning how the database is executing your queries. You would know such things as whether or not the database used an index to access your information or if it has scanned an entire table to access it. This kind of information is very helpful in query optimization.<br>
+
+							For example, assume that you have an Employees table and often search for some employee using their EmployeeID.<br> Then you can run this query with EXPLAIN:<br><br>
+							EXPLAIN SELECT * FROM Employees WHERE EmployeeID = 101;<br>
+							The results will tell you whether the database is using an index to find the row or scanning the whole table. If the database isn't using an index, you can create one like this:<br><br>
+							CREATE INDEX idx_employee_id ON Employees(EmployeeID);<br>
+							After adding the index, re-running the EXPLAIN command will show that the database now uses the index to perform the query thereby speeding it up. Use EXPLAIN to see how your queries are working and what to change to make them run more efficiently.
+
+  
+
+
+
+
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.How do you create a sequence to generate unique numbers?</b><br>
+						A sequence in SQL is used to create unique numbers, often for primary keys or other fields that require an unique identifier. Sequences are independent database objects that automatically increment based on the rules set. They are useful for creating unique values without manual intervention.<br>
+					Creating a Sequence<br>
+					Suppose you need to create unique EmployeeID numbers that start at 1001 and increment by 1.<br>
+					<br>CREATE SEQUENCE EmployeeID_Seq<br>
+					START WITH 1001<br>
+					INCREMENT BY 1<br>
+					NOCACHE;<br>
+					•CREATE SEQUENCE: It defines a new sequence called EmployeeID_Seq.<br>
+					•START WITH 1001: It states the initial value for the sequence.<br>
+					•INCREMENT BY 1: It states to increase the sequence value by 1 each time you want a new number in the sequence.<br>
+					•NOCACHE: It prevents the preallocation of sequence values. Instead, it produces a value each time it is needed (useful in avoiding gaps in sequences).<br>
+					Generating the Next Value<br>
+					The following is how you can create the next value in the sequence:<br>
+					<br>SELECT EmployeeID_Seq.NEXTVAL FROM DUAL;<br>
+					This returns the next unique number in the sequence. For example, the first call would return 1001 the second 1002, and so on.<br>
+					Application in Table Inserts<br>
+					You can use the sequence directly in INSERT statements:<br>
+					INSERT INTO Employees (EmployeeID, Name, Age)<br>
+					VALUES (EmployeeID_Seq.NEXTVAL, 'John Doe', 30);<br>
+					<br>Why Use Sequences?<br>
+					Sequences ensure uniqueness are very efficient, and eliminate the possibility of duplication when inserting rows into tables. They are of special use in multiuser environments where concurrency can result in duplicate values without adequate precaution.
+
+
+
+			
+			</p>
+			<hr>
+			<p>
+				<b >10.How do you use NEXTVAL and CURRVAL to get sequence values?</b><br>
+				Using NEXTVAL and CURRVAL in SQL with Example<br>
+
+				NEXTVAL and CURRVAL are pseudocolumns in SQL used to work with sequences that generate unique numeric values.<br> NEXTVAL retrieves the next value in the sequence and increments it, while CURRVAL gives the last value generated by NEXTVAL in the current session. However, CURRVAL can only be used after calling NEXTVAL in the same session.<br>
+
+				For example, create a sequence named order_seq as follows:<br>
+
+				<br>CREATE SEQUENCE order_seq START WITH 1 INCREMENT BY 1;<br>
+
+				Each time you reference order_seq.NEXTVAL it returns a next value such as 1 and increments the sequence. Use this in an INSERT statement like the following:<br>
+
+				<br>INSERT INTO orders (order_id, customer_name) VALUES (order_seq.NEXTVAL, 'John Doe');<br>
+
+				Later in the same session you will be able to obtain the last value that was generated by referring to CURRVAL:<br>
+
+				<br>SELECT order_seq.CURRVAL FROM dual; -- Output: 1<br>
+
+
+				Emphasize during interviews that NEXTVAL guarantees uniqueness even in concurrent access across sessions, and since sequence values are non-transactional they can't be rolled back once they are generated. Thus, sequences are the best option to use for creating unique IDs.  
+
+
+
+										
+			</p>
+			<hr>
+			<p>
+				<b >11.How do you manage sequences in SQL (e.g., ALTER, DROP)?  </b><br>
+				Managing sequences in SQL is easy and allows you to alter or drop them when you need to.<br> To alter an existing sequence, you can use the ALTER SEQUENCE command.<br>
+				For instance, you can change the amount of step through which the sequence increments, a new limit or enable it to restart when reaching the maximum value. If initially you have defined a sequence to increment by 1 but then want to set it to increment by 10 you could issue <br>ALTER SEQUENCE my_sequence INCREMENT BY 10;<br>
+				without disrupting its value. <br>A sequence can be dropped if no longer needed, simply with the DROP SEQUENCE command. <br>You may drop a sequence such as the one created when a project is finished no longer in use by a sequence and instead you may issue the command as shown: <br>
+				DROP SEQUENCE my_sequence;<br>
+				Dropping the sequence is done when it has no active database objects which rely on the sequence as well as dropping sequences keep the database organized and up-to-date for change.
+
+
+
+
+
+				<br>
+				</p>
+				
+					<hr>
+
+					<p>
+					<b >12.What is the purpose of a synonym in SQL? </b><br>
+					A synonym in SQL is merely an alias or some other name of database object which can be tables, view, sequence as well as stored procedure. So basically it serves to easier access, especially when that objects can be located in any number of schemas or any number of databases. Having created synonym, one can get at object by a shorter convenient name while making query a cleaner easier to maintain:<br>
+
+					Also synonyms introduce a kind of abstraction-they will now hide the name of the actual object or even its location, which is very useful in cases where the names of objects in complex systems change and a person has to refer to objects but these objects are under another schema, so he could not refer every time to that full schema name.
+					For example, one does not have to write 'HR.employees' every where. You can make that a synonym in that particular area so it would then even appear in the actual query itself.<br>
+
+					Synonyms can also help if you want to refer to objects across different databases or even in distributed systems. With use of synonyms, you ensure that even if the underlying object changes-for example, its name or location-the synonym remains the same thus, the effect on your applications will be minimal.
+			
+					</p>
+					<hr>
+
+					<p>
+					<b >13.How do you create a synonym for a table or view? </b><br>
+					   To create a synonym for a table or view in SQL you use the CREATE SYNONYM statement. This allows you to refer to a table or view by a different name, simplifying queries and maintaining flexibility.<br> The basic syntax is:<br>
+
+						CREATE SYNONYM synonym_name FOR schema_name.object_name;<br>
+
+						For example, if you have a table 'HR.employees', you can create a synonym 'emp' like this:<br>
+
+						CREATE SYNONYM emp FOR HR.employees;<br>
+
+						Now you write 'HR.employees' in your query. Use 'emp':<br>
+
+						SELECT * FROM emp;<br>
+
+						It is also more concise and manageable with queries.
+
+
+
+
+
+					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										<p>	
+										<b >14.How do you drop a synonym? </b><br>
+										To drop a synonym in SQL, one uses the DROP SYNONYM statement. This deletes the synonym from the database but does not affect the object underneath it-the table or view that was being referred to by the synonym.<br>
+							The basic syntax is:<br>
+							DROP SYNONYM synonym_name;
+							For example if you had created a synonym emp for the 'HR.employees' table you can delete it using the following command:<br>
+							DROP SYNONYM emp;<br>
+							After this, synonym emp will get deleted and any query you use which references it, then the error will result unless you create a synonym again or refer to the object directly.
+
+								
+							<br>
+							 </p><hr>
+						 <p>
+
+					<b >15.How do you use synonyms to reference database objects? </b><br>
+					SQL Synonyms will give an alias or shorten a name for the objects in the database such as the tables, views, sequence and even the stored procedure. These turn helpful in writing fewer complex queries since you could utilize even more abbreviated or meaningful names of these objects if they come within the other schemas or other databases. This is how one can make use of them in order to address the database objects.<br>
+					1.CREATE SYNONYM Use the CREATE SYNONYM statement to create a synonym for a database object.<br>
+					CREATE SYNONYM synonym_name FOR schema_name.object_name;<br>
+					To create a synonym for the HR.employees table<br>
+					CREATE SYNONYM emp FOR HR.employees;<br>
+					2.Use the Synonym After creating the synonym you can refer to the object using the synonym name in your queries.<br>
+					SELECT * FROM emp;<br>
+					Instead of writing the HR.employees, you just use emp, and it cuts down on the length of the query and is easier to maintain.<br>
+					3.Cross-Schema Access: Synonyms allows you to reference objects in other schemas without having to know the name of each schema at that time. For instance, if HR.employees is located in another schema, then creating a synonym such as emp allows referring to it as if it were located in your schema:.<br>
+					4.Simplify Complex Names: Synonyms can be used to make long or complex object names easier to read in a query.
+					In short, synonyms abstract the underlying structure of your database objects and provide a much more flexible, user-friendly way to refer to them in SQL queries.
+
+
+				</p><hr>
+				<p>
+					<b >16.How do you handle schema changes involving synonyms?</b><br>
+					
+					 Whenever schema changes are applied for instance renaming, moving objects to some other schema or changing type of the object, synonyms shall be updated or recreated in order to function properly. Dropping and then recreating.<br>
+					for example: DROP SYNONYM emp;<br>
+					CREATE SYNONYM emp FOR HR.new_employees;<br>
+					If an object is moved to another schema, you must modify the synonym to point to the new schema.<br>
+					DROP SYNONYM emp;<br>
+					CREATE SYNONYM emp FOR Sales.employees;<br>
+					If the object type is changed, for example from a table to a view re-create the synonym as the new object type<br>
+					DROP SYNONYM emp;<br>
+					CREATE SYNONYM emp FOR HR.employee_view;<br>
+					These updates mean that synonyms will keep on working following schema changes.
+
+
+
+
+
+					
+				</p>
+			</article>
+			<article>
+				<p>
+				</p>
+			</article>
+			<hr>
+			<article>
+				<p>
+
+				<b>17.How do you create an index on an expression or function? </b><br>
+
+				
+				When schema changes are made including rename, object movement to a new schema or type change for objects, synonyms must be updated or rerun so functionality is ensured. If an object is renamed the synonym should be dropped and recreated with the new object name.<br>
+				For example:<br>
+				DROP SYNONYM emp;<br>
+				CREATE SYNONYM emp FOR HR.new_employees;<br>
+				If the object is moved to a different schema then you have to update the synonym accordingly to the new schema.<br>
+				DROP SYNONYM emp;<br>
+				CREATE SYNONYM emp FOR Sales.employees;<br>
+				If the type of the object changes from table to view, you have to recreate the synonym with new type of the object.<br>
+				DROP SYNONYM emp;<br>
+				CREATE SYNONYM emp FOR HR.employee_view;<br>
+				Synonyms will work after schema changes.
+					
+					
+				</p>
+				<hr>
+				<p>
+
+
+
+					<b  >18.How do you look at the database information for indexes?</b><br>
+					A user wants to see how indexes are accessed as well as troubleshoot why they don't work. Most database systems provide system views or commands that can be used to print out information about the indexes, including their name, associated table and column name as well as the number of times they were referenced.<br>
+					For example, you can query the USER_INDEXES and USER_IND_COLUMNS views in Oracle to obtain information about indexes. USER_INDEXES shows all indexes in your schem, while USER_IND_COLUMNS shows the columns indexed.<br>
+					Here is a query that fetches index information for a table named employees:<br>
+					SELECT index_name, table_name, uniqueness<br>
+					FROM user_indexes<br>
+					WHERE table_name = 'EMPLOYEES';<br>
+					<br>To see the indexed columns:<br>
+					SELECT index_name, column_name<br>
+					FROM user_ind_columns<br>
+					WHERE table_name = 'EMPLOYEES'';<br>
+					<br>You can see the index information by using SHOW INDEX in MySQL.<br>
+					SHOW INDEX FROM employees;<br>
+					It gives the details about index name, included columns and whether the index is unique or not.<br> For PostgreSQL, you query the pg_indexes system catalog.<br>
+					SELECT indexname, tablename, indexdef<br>
+					FROM pg_indexes<br>
+					WHERE tablename = 'employees';<br>
+					These commands help you to know the structure and use of indexes. They help you identify places where optimization of queries or elimination of unnecessary indexes could be important for efficient performance of a database.
+
+					
+
+
+
+					
+				</p>
+				<hr>
+				<p>    
+					<b  >19.How do you manage and optimize sequences in high-transaction environments? </b><br><br>
+				
+				
+					Managing and optimizing sequences in high-transaction environments is critical to maintaining database performance and ensuring that operations operate uninterruptedly. Since sequences generate unique values primarily for primary keys an inefficient sequence can negatively affect overall transaction throughput.<br>
+					One is to increase the cache size for the sequence.<br> A bigger cache reduces disk I/O because it preallocates more values in memory, which minimizes contention.<br>
+					For example:<br>
+					ALTER SEQUENCE order_seq CACHE 1000;<br>
+					The other is to adjust the increment value. <br>If the sequential numbering is not an issue then a bigger increment value can reduce the conflicts of concurrent transactions:<br>
+					ALTER SEQUENCE order_seq INCREMENT BY 10;<br>
+					Monitoring sequence usage regularly ensures the sequences satisfy application requirements. If there is an allowable gap between sequence values, sequences may be reserialized to provide optimal storage. Furthermore, using sequences only when available and batch requests can greatly reduce overhead. Finally, wraparound values can be managed through proper setting of a maximum to ensure continuity instead of reset.<br>
+					Through implementation of these strategies, you may optimize the behavior of a sequence for smooth performance in the high-transaction environment.
+
+
+
+
+				</p>
+				<hr>
+				<p>  
+					<b >20.How do you use CREATE INDEX with options like ASC or DESC?</b><br>
+					You use the CREATE INDEX statement with options like ASC (ascending) or DESC (descending). This lets you specify the order in which columns in an index are sorted. The feature is especially useful when you have queries that sort and filter frequently in a specific order, helping improve performance.<br>
+				Syntax:<br>
+				CREATE INDEX index_name ON table_name (column1 ASC, column2 DESC);<br>
+				In this scenario, column1 is indexed in ascending order and column2 is indexed in descending order. The sort options are used to improve query performance for specific ORDER BY clauses<br>.
+				Use Case<br>
+				Suppose that you have a table named sales with columns: sale_date and amount. A large number of queries yield sales ordered in descending by date and then in ascending by amount. <br>
+				<br>You could create an index as follows:<br>
+				CREATE INDEX idx_sales_date_amount<br>
+				ON sales (sale_date DESC, amount ASC);<br>
+				If the database has an index to access it faster, this query like the one illustrated here is executed:<br>
+
+				SELECT sale_date, amount<br>
+				FROM sales<br>
+				ORDER BY sale_date DESC, amount ASC;<br>
+				You combine ASC and DESC in an index to fine-tune database structure toward patterns of query execution to enhance performance of data access where data retrieval is sorted.
+
+ 					
+						
+
+
+
+
+					
+				</p>
+			<hr>
+				<p>
+					<b >21.How do you optimize index usage in large databases?</b><br>				
+				
+					   Optimization of index usage in large databases is a very important requirement for maintaining high query performance and efficient storage. Proper management of indexes minimizes the time taken to respond to queries and ensures balanced resources for the system.<br>
+					This can be achieved in the following ways:<br>
+					1. Index columns that will frequently appear in the SQL query. Identify columns that are present in WHERE, JOIN, ORDER BY or GROUP BY clause and make indexes on columns.<br>
+					Avoid indexing rarely accessed columns to avoid storage.<br>
+					CREATE INDEX idx_customer_name ON customers (name );<br>
+					2. Composite Indexes: One composite index can improve query performance if the query also filters by more than column.<br>
+					Ensure that the columns of the index are in the order of filters in queries.<br>
+					CREATE INDEX idx_order_date_customer ON orders (order_date, customer_id);<br>
+					3. Monitor and Drop Unused Indexes: Monitor index usage by using database tools or system views to drop unused indexes that waste storage.<br>
+					DROP INDEX idx_unused_index;<br>
+					4. Use Covering Indexes: Build indexes such that they cover all the columns queried so that the table is not accessed.<br>
+					CREATE INDEX idx_full ON orders (order_date, customer_id, order_total);<br>
+					5. Partition Indexes: Partitioning of indexes in a big table runs better as the data is indexed only to those partitions<br>
+					Big databases may remain in their optimum levels if constantly checked and optimized and also kept abreast of the needs of the query.
+
+				
+				</p>
+				
+			<hr>
+			</article>								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			<article>
+				<p>
+					<b >22.How will you handle index fragmentation and performance degradations?</b><br>
+					Index fragmentation as well as performance degradations must be handled for maintaining a database's efficiency. Because, over a period when data gets inserted, updated or deleted the indexes get fragmented causing slower performance of queries and space usage increases. How to deal with it?<br>
+					1. Index Fragmentation<br>
+					Using database-dependent tools or queries: fragmentation level.<br>
+					SQL Server. sys.dm_db_index_physical_stats Returns fragmentation information;<br>
+					SELECT *<br>
+					FROM sys.dm_db_index_physical_stats(NULL, NULL, NULL, NULL, 'DETAILED');<br>
+					2. Rebuild Index<br>
+					For those highly fragmented indexes where the fragmentation level > 30%. Do a complete rebuild and reorganizes index pages and compacts. Generally, these are performed in large databases<br>
+					ALTER INDEX idx_name ON table_name REBUILD;<br>
+					3. Rebuild Indexes: When fragmentation is moderate that may be 5 to 30% rebuild of the index rebuilds the pages at the leaf level of an index hence consuming more resources.<br>
+					ALTER INDEX idx_name ON table_name REBUILD ;<br>
+					4. Use Fill Factor: It uses an appropriate fill factor of an index at the time of creating or rebuilding indexes such that it leaves out space for future inserts that will not increase fragmentation:<br>
+					CREATE INDEX idx_name ON table_name (column_name) WITH (FILLFACTOR = 80);<br>
+					5. Index Maintenance Scheduling: Schedule regular maintenance tasks on indexes during off-peak hours in order not to impact performance.<br>
+					Monitor and correct fragmentation in indexes so that they work correctly, thereby supporting faster queries and efficient storage usage.
+
+					 
+
+
+						
+
+
+
+
+
+					</p>
+									
+			</article>
+			
+			<article>
+				<p>
+					</p>
+			</article>
+			<hr>
+			<article>
+				<p>
+					<b>23.How do you apply index hints to regulate the execution of queries?</b><br>
+					How to use Index Hints in Oracle for Controlling Execution Plans<br>
+				An index hint in Oracle is used to force the optimizer to use a specific index in the execution of a query. It can be very handy when the optimizer has chosen an execution plan that is less efficient than another or when you are certain that a particular index will provide better performance.<br>
+				To apply an index hint in Oracle, you'll use the /*+ INDEX(table_name index_name) */ syntax, which you put in your SELECT statement. An INDEX hint tells the optimizer to apply a specific index for the table in your query.<br>
+				Syntax:<br>
+				SELECT /*+ INDEX(table_name index_name) */ column_names<br>
+				FROM table_name<br>
+				WHERE condition;<br>
+				Example:<br>
+				Let's assume you have a table employees with an index idx_employee_name on the name column. If Oracle's optimizer selects a suboptimal index or doesn't use an index, you can explicitly tell it to use idx_employee_name as follows:<br>
+				SELECT /*+ INDEX(employees idx_employee_name) */ *<br>
+				FROM employees<br>
+				WHERE name = 'John';<br>
+				This will make use of the idx_employee_name index on the employees table. Thus, it will reap the advantage of having an optimized query performance. A word of caution, though: the index hints restrict the adaptability of the optimizer. In a situation like that of the structural change this is highly disastrous.<br>
+				Other Database Notes:<br>
+				For MySQL, the index hints can be applied with USE INDEX, FORCE INDEX or IGNORE INDEX clauses.<br>
+				•SQL Server Index hints as parameter to WITH (INDEX) clause<br>
+				•PostgreSQL PostgreSQL does not support index hints and instead of it relies on statistics and query optimizer to decide on index usage.
+
+					</p>
+				</article>
+			<hr>
+			<article>
+				<p>
+					<b> 24.How do you apply sequences in the INSERT statement? </b><br>
+					Applying Sequences in the INSERT Statement in Oracle.<br>
+				In Oracle, sequences are primarily used to produce unique numbers, usually for primary key columns. A sequence is an independent object that generates a series of numbers. This number can be applied directly into INSERT statements to fill columns automatically.<br>
+				To use a sequence in an INSERT statement, you call the NEXTVAL function of the sequence to produce the next available value.<br>
+				That value can then be used to insert into the appropriate column.<br>
+				Syntax:<br>
+				INSERT INTO table_name (column1, column2,.)<br>
+				VALUES (sequence_name.NEXTVAL, value2,.);<br>
+				Suppose you have a sequence called emp_seq for generating employee IDs and a table employees with the columns employee_id, name and salary. To add a new record to the employees table by using the sequence for the employee_id column, the SQL statement will be as follows:<br>
+				INSERT INTO employees (employee_id, name, salary)<br>
+				VALUES (emp_seq.NEXTVAL, 'John Doe', 50000);<br>
+				In this case, emp_seq.NEXTVAL creates the next value from the emp_seq sequence and puts it in the employee_id column.
+				Other Databases Notes:<br>
+				MySQL: MySQL does not have sequences as in Oracle. Here, it is using AUTO_INCREMENT to auto-generate unique values for columns of the primary key.<br>
+				SQL Server: SQL Server has IDENTITY columns to auto-generate unique values as in MySQL with the help of AUTO_INCREMENT<br>
+				PostgreSQL: PostgreSQL has sequence and the NEXTVAL function same as Oracle. You can utilize sequence_name.NEXTVAL in the INSERT statement.
+
+					</p>
+			</article>
+			<hr>
+			<article>
+				<p>
+					<b>25.How does the database manage automatic index creation?</b><br>
+Managing Automatic Index Creation by the Database in Oracle.<br>
+The Oracle database auto-creates some indexes to support integrity constraints, like the primary key and unique constraints. These indexes created automatically enhance the performance of operations such as INSERT, UPDATE or DELETE since the database must have uniqueness or enforce foreign relationships.<br>
+Types of Automatically Created Indexes:<br>
+<b>1.Primary Key Index:</b> When a primary key constraint is created, Oracle automatically creates a unique index on the primary key column(s).<br>
+Example:<br>
+CREATE TABLE employees (<br>
+employee_id INT PRIMARY KEY,<br>
+name VARCHAR2(100)<br>
+);<br>
+Here, Oracle will automatically create a unique index on the employee_id column to enforce the primary key constraint.<br>
+<b>2.Unique Index:</b> When an attribute is specified as unique on a column or set of columns, Oracle also creates a unique index that prevents duplicate values.<br>
+For Example:<br>
+CREATE TABLE employees (<br>
+employee_id INT,<br>
+email VARCHAR2(100) UNIQUE<br>
+);<br>
+In this case, Oracle will create a unique index on the email column to enforce uniqueness for email addresses.<br>
+<b>3.Foreign Key Index:</b> While foreign key constraints never creates an index in some circumstances, in most of the scenarios it is preferred that user will create indexes manually in columns which are assigned to a foreign key for performance enhancement. It never does so unless the foreign key constraint with the option ON DELETE CASCADE has been defined or else mentioned to the Oracle specifically<br>
+Control Over Automatic Indexing<br>
+Although the database automatically creates indexes for integrity constraints, you should still be in control of how those indexes impact performance. Regularly review index usage and eliminate or disable unused indexes. Tools like the DBMS_STATS package can help gather statistics so that the optimizer makes better decisions.<br>
+Other Databases' Notes<br>
+•MySQL: MySQL creates indexes for primary keys and unique constraints automatically. For foreign keys, MySQL only creates an index when the index is explicitly specified or when the index is needed for optimization.<br>
+•SQL Server: SQL Server automatically creates a unique index for the primary key and for unique constraints. Indexes for foreign keys must sometimes be manually created.<br>
+• PostgreSQL: PostgreSQL creates indexes automatically for primary and unique constraints. Foreign keys, however, do not automatically create indexes, and they should be manually added for performance reasons.
+
+					</p>
+			</article>
+			<hr>
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="managing-tables-dml-statements-sql-faq.html">Managing Tables Using DML FAQ.</a> ||&emsp;Next Topic==>
+											<a href="ddl-manage-tables-relationships-sql-faq.html">DDL to Manage Tables and Relationships FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr><p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+									<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>SQL FAQ Managing Tables and Using DML Statements Effectively</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL DML statements FAQ,Managing tables in SQL,DML operations in SQL,
+SQL insert update delete guide,Working with DML statements,SQL table management tips,Practical examples of DML in SQL">
+		
+		<meta name="description" content="Discover how to manage SQL tables and use DML statements like INSERT, UPDATE, DELETE, and MERGE effectively. This FAQ includes examples and best practices for handling data."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/managing-tables-dml-statements-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Managing table using DML SQL FAQ </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >Frequently Asked Questions About Managing Tables and DML Statements in SQL</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What are DML statements and how do they differ from DDL statements?</b><br>			 
+				DML and DDL are two major types of SQL statements which have somewhat different functions.<br>
+						DML Statements:<br>
+						DML statements are used to manipulate the existing database tables data. They can include insertion, updating, deletion and retrieving of data operations. The most commonly used commands of DML include the following:<br>
+
+						INSERT. Adds new records in a table.<br>
+						UPDATE. Changes existing data in a table.<br>
+						DELETE: Deletes records from a table.<br>
+						SELECT: Retrieves data from one or more tables (even though it is more commonly thought of as a query statement, it is a DQL).<br>
+						DML statements modify the contents of the tables but do not change the structure. These statements operate on the actual data within a database that allows for CRUD (Create, Read, Update, Delete).<br>
+
+						DDL Statements:<br>
+						DDL statements are ones that define, alter and maintain the structure of database objects such as tables, indexes, views.<br> The general DDL commands are:<br>
+
+						CREATE: Creates new database objects like tables, views, indexes, etc.<br>
+						ALTER: The structure of existing database objects can be altered using this command for example, adding or deleting columns in a table.<br>
+						DROP: Database objects, such as tables or indexes will be deleted using the DROP command.<br>
+						TRUNCATE: deletes or removes all rows of a table without deleting the table itself, effectively resetting it.<br>
+						The DDL operations modify the schema or structure of the database. Thus, the changes are usually permanent. Unlike DML the DDL statements automatically commit the changes, which could not be rolled back without a rollback to a prior backup.<br>
+
+						<b>Differences</b><br>
+						Purpose<br>
+
+						The DML is geared toward manipulating the data within tables<br>
+						The DDL is used to define or alter the structure of the database.<br>
+						<br>Effect of the change on the database:</br>
+
+						DML changes modify data like adding, updating, or deletion of records.<br>
+						DML changes modify database schema, such as creating or deleting tables.<br><br>
+						Transaction Control:<br>
+						Changes made to DML can be rolled back or committed as these are parts of a transaction.<br>
+						By default, DDL changes are auto committed and cannot be rolled back.<br>
+
+
+						Changes made to DML can be rolled back or committed as these are parts of a transaction.<br>
+						By default, DDL changes are auto-committed and cannot be rolled back.
+
+						<br>
+										
+
+				
+					</p>
+					<hr>
+					<p>
+					<b >2.How do you insert data into a table using the INSERT INTO statement? </b></br>
+					The INSERT INTO statement in SQL is used to add new rows of data into a specific table. There are two ways to use the INSERT INTO statement. Either column names can be mentioned or the values can be inserted without specifying column names. This will allow inserting data into selected columns of a table, so it is easier to handle tables with many columns or with default values. This approach maintains clarity and avoids errors in cases when some columns are optional or have default values. In case the column names are not specified, you need to provide values for all columns as ordered by the schema of a table.<br>
+					Example 1: Insert Data by Specifying Columns<br>
+
+					Consider the Employees table with columns EmpID, EmpName and Department.<br>
+					To insert a new employee record using this statement, you can use:<br><br>
+					INSERT INTO Employees (EmpID, EmpName, Department)<br>
+					VALUES (1, 'John Doe', 'Sales');<br>
+					Above, a new row is inserted in the Employees table as follows: EmpID as 1, EmpName as John Doe and Department as Sales.<br><br>
+
+				Example 2: Insert Data Without Specifying Columns<br>
+
+				You would insert data without listing column names, which is less common and should be used with caution:<br>
+				INSERT INTO Employees<br>
+				VALUES (2, 'Jane Smith', 'Marketing');<br>
+				Here, the values 2, Jane Smith and Marketing are added directly in the order of the table's schema. This often is unsafe because when a scheme changes in the future, issues arise due to changed-to-be columns. Thus, it would be safer to list column names explicitly. Both methods will suffice, but specifying columns is usually recommended for greater maintainability.
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >3.How do you insert multiple rows of data into a table at once?</b><br>	
+
+				SQL supports inserting multiple rows of data in a table. This is done by using a single 'INSERT INTO' statement, which takes less time than inserting rows individually because there are fewer transactions involved and hence better performance. This general syntax here involves use of the 'INSERT INTO' statement followed by a list of values for each row in a comma separated list.<br><br>
+				1. Inserting Multiple Rows in MySQL, PostgreSQL and SQL Server<br>
+
+			In these databases, you can insert multiple rows using a single 'INSERT INTO' statement as follows:<br>
+			INSERT INTO Products (ProductID, ProductName, Price)<br>
+			VALUES<br>
+			(1, 'Laptop', 1000.50),<br>
+			(2, 'Smartphone', 599.99),<br>
+			(3, 'Tablet', 350.00);<br>
+			This statement inserts three new rows in the 'Products' table in one statement. It inserts a 'Laptop', a 'Smartphone' and a 'Tablet' with their respective prices.<br><br>
+
+			2. Inserting Multiple Rows in Oracle.<br>
+
+			In Oracle, the syntax above is also valid. However, another way is the use of the 'INSERT ALL' statement, mainly when inserting into multiple tables or if the 'VALUES' keyword is not used.<br>
+
+			INSERT ALL<br>
+			INTO Products (ProductID, ProductName, Price) VALUES (4, 'Monitor', 150.75)<br>
+			INTO Products (ProductID, ProductName, Price) VALUES (5, 'Keyboard', 30.00)<br>
+			INTO Products (ProductID, ProductName, Price) VALUES (6, 'Mouse', 25.50)<br>
+			SELECT * FROM DUAL;<br>
+			This Oracle specific technique 'INSERT ALL' inserts multiple rows effectively in one 'SELECT' statement from 'DUAL', a special table with no rows used in Oracle for such purpose only.<br>
+
+			<br>Benefits of Inserting Multiple Rows at Once.<br>
+
+			Inserting multiple rows at once can reduce the number of transactions made between the application and the database. This makes the operation faster and more efficient, and it also helps maintain consistency because all the rows are inserted in one go, thus reducing the chance of partial data insertion in case an error occurs.
+
+
+			
+				 </p>
+			    <hr>
+			    <p>
+			    <b >4.How do you use INSERT INTO with subqueries to insert data? </b><br>
+				This could be an efficient way of dynamically populating a table based on data from another table using the INSERT INTO statement and subqueries. This eliminates the workload of doing it manually, since the actual entries may be obtained through a SELECT query against data that satisfies certain conditions. The subquery is the dynamic source of its data this could then really make the process more responsive to real time changes within the database. This is particularly useful in situations where the relationships between data in tables are strong, like filtering or aggregation of rows before being inserted into another table.<br>
+				Suppose we have two tables Employees with attributes such as EmpID, Name, Department, and Salary and HighEarners which tracks employees whose salary is more than 75000 with attributes EmpID, Name and Salary. The qualifying data for insertion into the HighEarners table could be obtained by something like:<br>
+				INSERT INTO HighEarners (EmpID, Name, Salary)  <br>
+				SELECT EmpID, Name, Salary  <br>
+				FROM Employees  <br>
+				WHERE Salary > 75000;  
+
+
+
+				
+		</p>
+		<hr>
+		<p>
+		<b >5.How do you update existing data in a table using the UPDATE statement?  </b><br>
+		 
+		The SQL UPDATE statement is used to modify existing data in a table. It will allow one or more columns for certain rows to be changed based upon an optional condition as specified in the 'WHERE' clause. Without specifying  a WHERE clause then all rows in the table will be updated which can be a dangerous  if it wasn't meant. Example: You have a table named Employees with columns EmpID, Name, Department and Salary. You would like to raise the salary of IT department employees by 10%. The Query Would Be:<br>
+
+		UPDATE Employees<br>
+		SET Salary = Salary * 1.1<br>
+		WHERE Department = 'IT';<br>
+
+		In this example the SET clause specifies which column to update ('Salary') and calculates what that new value would be 10% more than the current salary ('Salary * 1.1'). The WHERE clause will limit the update to only those rows whose Department = 'IT'. Without the WHERE clause everyone's salaries would be updated and you likely do not intend this.<br>
+		Proper use of the UPDATE statement requires a good deal of planning when dealing with huge volumes of data or the critical table. It is normally always quite safe to run such queries over an experimental set of records or use a transaction so that changes can be rolled back in case things go wrong.
+
+
+
+
+
+
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/managing-tables-dml-sql-faq.jpg" width="430" height="340" alt="Illustration of SQL DML operations including insert, update, and delete, for managing tables effectively.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.How do you update multiple rows in a table in a single UPDATE statement? </b><br>
+									Example 1: Using WHERE clause with several conditions.<br>
+				UPDATE Employees<br>
+				SET Salary = Salary + 5000<br>
+				WHERE Department = 'HR';<br>
+
+				In this case an UPDATE statement is issued along with the WHERE clause to update selected rows based on some conditions. The query increases the Salary by 5000 for all employees who belong to the 'HR' department. Applying the condition WHERE Department = 'HR' only those rows that will meet the condition will be updated while others will not. This technique enables you to run batch updates where records are updated based on certain conditions, such as department or position or any other column value. This is a very simple, straightforward procedure when there is a need to update a number of records that meet the same condition.<br>
+
+
+				 <br>Example 2: Using CASE expression to update multiple rows with different values.<br>
+				UPDATE Employees<br>
+				SET Salary = CASE<br>
+				    WHEN Department = 'HR' THEN Salary + 5000<br>
+				    WHEN Department = 'IT' THEN Salary + 7000<br>
+				    ELSE Salary<br>
+				END;<br>
+				Using a CASE expression within the UPDATE statement enables you to apply different values to different rows in a single query. In the example the `Salary` is updated based on the ‘Department’ value but each department gets a different salary increase. The ‘CASE’ expression checks the ‘Department’ for each employee and applies the corresponding salary increase. Employees in the 'HR' department get an increase of 5000 while employees in the 'IT' department receive a 7000 increase. This method is powerful because it allows you to update multiple rows with different values in a single query ensuring more complex updates are handled efficiently.
+
+
+
+
+
+							     	
+								</p><hr>
+								<p>
+								<b >7.How do you use the WHERE clause with UPDATE to specify which rows to update?</b><br>
+								The WHERE clause in an UPDATE statement is required to identify which rows in a table should be updated. If the WHERE clause is omitted, then all rows in the table would update and this will certainly have some very undesirable consequences. Here WHERE clause will determine and apply the update operation in rows matching some conditions or in a group of conditions.<br>
+						For example, if one wants to rise the Salary of all employees working in the 'HR' department then the WHERE clause can be applied upon that table to fetch only those rows. Here is an example:<br>
+
+						UPDATE Employees<br>
+						SET Salary = Salary + 3000<br>
+						WHERE Department = 'HR';<br>
+						In this question, it will only increase the Salary of those rows whose Department is 'HR' to 3000. Thus, the rest of the employees in other departments must not be affected. A WHERE clause may also contain more complex conditions for instance, it might check multiple values or combine different conditions using logical operators like 'AND' and 'OR'. By the use of WHERE you can ensure that the UPDATE statement updates the correct rows.
+
+
+
+						<hr>
+						<p>
+						<b >8.How do you delete rows from a table using the DELETE statement?</b><br>
+						   The DELETE statement in SQL is used to delete rows from a table. If there is no WHERE clause, all rows in the table will be deleted. For example, if you want to delete all records from the employees table, you can write<br>
+						DELETE FROM employees;<br>
+						This operation will clean up the table but still holds the structure for later use. One must use a WHERE statement and condition to delete specified rows. For example, deleting employees with salaries below 5000.<br>
+						DELETE FROM employees WHERE salary < 5000;<br>
+						A condition is very necessary because it will help a person delete only targeted rows thus ensuring other data are intact. Always double-check your DELETE statement to avoid unwanted removal of data.
+
+
+
+
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.How do you delete all rows in a table without dropping its structure?</b><br>
+						It is possible to delete all rows from a table that does not impact its structure through either the DELETE statement or the TRUNCATE statement, depending upon your needs<br>
+				1. Using DELETE: <br>The DELETE statement deletes rows from a table but doesn't drop the table structure itself, indexes and constraints still exist. <br>
+				Example:<br>
+				DELETE FROM employees;<br>
+				This one logs each row being deleted, so it might be slower for large tables but gives you the ability to add conditions if needed.<br>
+				2.Using TRUNCATE:<br> TRUNCATE is much faster since it doesn't log individual deletions, for example:
+				TRUNCATE TABLE employees;<br>
+				it instantaneously deletes all rows. It resets auto-increment counters and doesn't even trigger any table events, yet it does not support adding conditions.<br>
+				Both these methods retain the table structure prepared for re-use.
+
+
+			
+			</p>
+			<hr>
+			<p>
+				<b >10.How do you use WHERE with DELETE to delete specific rows?</b><br>
+				DELETE in SQL is used to remove rows from a table. However, if you want to delete only specific rows then you have to make use of the WHERE clause defining a condition. In its absence, all the rows from the table would get deleted which is bound to lead to losing unintended data. The WHERE clause is often considered as a intermediate filtering thus ensuring that the rows to be deleted satisfy the condition.<br>
+				Suppose one wants to delete all employees belonging to "HR" department. To remove one employee or record the WHERE clause is used to specify the above kind of condition.<br>
+				<br>Example:<br>
+				DELETE FROM employees WHERE department = 'HR';<br>
+				This statement deletes only the employees whose department is "HR."<br>
+				If you wish to delete even more specific rows for example, employees belonging to the "HR" department and also with salary less than 50,000 you can use several conditions in the WHERE clause:<br>
+				<br>DELETE FROM employees WHERE department = 'HR' AND salary < 50000;<br>
+				This query will delete only those employees who belong to the "HR" department and also satisfy the salary condition.
+				The key takeaway is that the WHERE clause lets you target certain data to delete, so it will protect other records from being deleted accidentally. Ensure that the condition in the WHERE clause is correct so that valuable data will not be lost.
+
+
+
+										
+			</p>
+			<hr>
+			<p>
+				<b >11.How can I use INSERT ALL to perform batch inserts?</b><br>
+				The INSERT ALL SQL statement allows you to insert multiple rows into a single table in one command. <br>Even though it would seem slightly cumbersome to insert rows of a table by calling separate INSERT statements on each record, inserting in this way would still benefit from improved performance because it could allow for many such inserts in one call to a SQL query.<br>
+			INSERT ALL<br>
+			INTO table_name (column1, column2, column3) VALUES (value1, value2, value3)<br>
+			INTO table_name (column1, column2, column3) VALUES (value4, value5, value6)<br>
+			INTO table_name (column1, column2, column3) VALUES (value7, value8, value9)<br>
+			SELECT * FROM dual;<br>
+			There you can enter multiple rows in table_name by making multiple INTO clauses which define the values of one row.<br> The part SELECT * FROM dual; is necessary for Oracle SQL for the purpose of terminating the statement.<br>
+			Suppose you have an employees table and wish to insert multiple rows in a single query. Here's how you can do this:<br>
+			INSERT ALL<br>
+			INTO employees (id, name, salary) VALUES (1, 'John Doe', 50000)<br>
+			INTO employees (id, name, salary) VALUES (2, 'Jane Smith', 60000)<br>
+			INTO employees (id, name, salary) VALUES (3, 'Alice Brown', 55000)<br>
+			SELECT * FROM dual;<br>
+			In this case, three rows are inserted at once into the employees table. The INSERT ALL statement runs all these inserts as a single transaction, thus making it more efficient. This reduces the overhead of multiple INSERT statements and it becomes faster when you need to insert a large number of rows.<br>
+			This approach is really helpful with batch inserts, data migration or where the values are static where they don't come from another table.
+
+
+
+
+
+				<br>
+				</p>
+				
+					<hr>
+
+					<p>
+					<b >12.How do you insert data from one table into another table using INSERT INTO SELECT?</b><br>
+					The use of the INSERT INTO SELECT statement in Oracle lets you easily copy data from one table to another. This may be useful for data transfer, archiving of records or even data transformation for a report. The SELECT queries retrieve data from the source table and the inserted data is entered into the destination table. The source and destination table structures have to be identical as far as column data type and order is concerned, except if column mapping is defined explicitly.<br>
+				Syntax:<br>
+				INSERT INTO destination_table (column1, column2,.)<br>
+				SELECT column1, column2,.<br>
+				FROM source_table<br>
+				WHERE condition;<br>
+				<br>Example:<br>
+				Assume that you have two tables: employees and employees_backup. The employees_backup table has the same structure as the employees table. To copy all records of employees whose salary is more than 50,000 from employees to employees_backup use the following statement:<br>
+				INSERT INTO employees_backup (employee_id, name, salary)<br>
+				SELECT employee_id, name, salary<br>
+				FROM employees<br>
+				WHERE salary > 50000;<br>
+				In this case:
+				1.The SELECT statement fetches records from the employees table that have salaries greater than 50,000.<br>
+				2.The INSERT INTO statement copies those records into the employees_backup table.<br>
+				This is one way of transferring data. The advantage is that the user controls which rows are being inserted with the WHERE clause, especially when dealing with massive datasets.<br>
+
+
+
+
+
+			
+					</p>
+					<hr>
+
+					<p>
+					<b >13.How do you roll back changes after a DML operation using ROLLBACK?</b><br>
+					In Oracle, the ROLLBACK command is used in the reversal of uncommitted changes done by DML operations, which are insert, update or delete. It maintains consistency with the data by turning back the database to what it was before errors were detected or modifications occurred unintentionally.<br> Example:<br>
+				DELETE FROM employees WHERE department_id = 10;<br>
+				ROLLBACK;<br>
+				In this case, the ROLLBACK command rolls back the deleted records since the changes were not committed. It is especially useful when a series of DML operations must succeed together, if any operation fails, you can roll back the entire transaction to ensure data integrity. However, once changes are committed they cannot be rolled back.
+
+
+
+
+					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										<p>	
+										<b >14.How do you commit changes after a DML operation using COMMIT? </b><br>
+									In Oracle, COMMIT command is used to make permanent the changes done by DML operations like INSERT, UPDATE or DELETE in the database. Once a COMMIT is issued, then changes can never be undone and are now visible to other users. It is typically used at the end of a successful transaction to ensure data consistency.<br>
+								<br>For example:<br>
+
+								UPDATE employees SET salary = salary + 500 WHERE department_id = 10;<br>
+								COMMIT;<br>
+								In this case, changes for the employee, to update salary in department 10 will stay after the COMMIT. But if the COMMIT does not occur, changes exist in the current session not visible to the users.<br>
+								It is very necessary to use COMMIT especially wherever several related operations have to be successful together. Where all the operations are successful, you can commit the changes and finalize the transaction, but where there is an error before committing you can simply revert all the changes using the command ROLLBACK. Therefore proper use of COMMIT will ensure the reliability of the data due to its avoidance of letting partial or incomplete transactions affecting the database.
+
+
+
+
+
+							<br>
+							 </p><hr>
+						 <p>
+
+					<b >15.How do you manage transaction control in SQL using SAVEPOINT?  </b><br>
+					In Oracle, the SAVEPOINT command marks a point in a transaction to which you can roll back if needed. This feature allows partial undoing of changes without affecting the entire transaction. <br>For example:<br> SAVEPOINT savepoint1;<br> UPDATE employees SET salary = 65000 WHERE employee_id = 1; <br>ROLLBACK TO SAVEPOINT savepoint1;<br>
+
+					Here, the SAVEPOINT represents the transaction point before UPDATE operation. In case you realize this update was incorrect, just the ROLLBACK TO SAVEPOINT savepoint1 statement undoes those changes only after the saving point; it does leave prior changes intact. You have a much better control in transactions with this kind of process as well, especially when the processes will be complicated.<br>
+					SQL Server: SAVE TRANSACTION and ROLLBACK TRANSACTION are available for savepoints.<br>
+					PostgreSQL: Supports SAVEPOINT and ROLLBACK TO SAVEPOINT fully.   
+
+
+
+
+
+					
+				</p><hr>
+				<p>
+					<b >16.How would you update a record using a join in the UPDATE statement?</b><br>
+					
+					 Update data that is matched on the corresponding records in the table by using an UPDATE statement with a JOIN.<br>
+					UPDATE employees e JOIN departments d ON e.department_id = d.department_id SET e.salary = 60000 WHERE d.department_name = 'Sales';<br>
+
+					This SQL query updates the salary of employees who work in the "Sales" department. It is a join operation between the employees table e and the departments table d using their common department_id. When the department name is 'Sales', it updates their salary to 60,000. The JOIN clause only lets employees from the concerned department be updated while the WHERE condition filters for employees in the "Sales" department.<br>
+
+					Notes:<br>
+					MySQL: This works as it is.<br>
+					SQL Server: You need a subquery or MERGE since JOIN in UPDATE is not supported<br>
+					PostgreSQL: Use FROM to join tables in an UPDATE<br>
+					Oracle: Requires a MERGE statement.
+
+
+
+
+					
+				</p>
+			</article>
+			<article>
+				<p>
+				</p>
+			</article>
+			<hr>
+			<article>
+				<p>
+
+				<b>17.How do you delete duplicate rows from a table?</b><br>
+
+				
+				To delete duplicate rows, you can use a CTE command table expression or subquery to identify and remove duplicates:<br>
+				WITH cte AS (<br>
+				SELECT employee_id, ROW_NUMBER() OVER (PARTITION BY employee_id ORDER BY employee_id) AS rn<br>
+				FROM employees<br>
+				)<br>
+				DELETE FROM cte WHERE rn > 1;
+
+
+
+
+
+					
+					
+				</p>
+				<hr>
+				<p>
+
+
+
+					<b  >18.What's the use of MERGE for an INSERT or an UPDATE based on condition?</b><br>
+					
+					The MERGE statement lets you specify that a record be either INSERTed or updated based upon whether or not it has been found:<br>
+				MERGE INTO employees e<br>
+				USING temp_employees t<br>
+				ON (e.employee_id = t.employee_id)<br>
+				WHEN MATCHED THEN UPDATE SET e.salary = t.salary<br> WHEN NOT MATCHED<br> THEN INSERT (employee_id, name, salary) <br>VALUES (t.employee_id, t.name, t.salary);   
+
+
+
+
+					
+				</p>
+				<hr>
+				<p>    
+					<b  >19.How do you use a subquery in the DELETE statement?  </b><br><br>
+				
+				
+					A subquery in a DELETE statement lets you delete from a table where conditions you are using for deletion you derive from another table. For example,<br>
+
+					DELETE FROM employees<br>
+					WHERE department_id IN (SELECT department_id FROM departments WHERE department_name = 'Sales');<br>
+
+					This would delete all the employees whose department is "Sales."<br>
+
+					Notes:<br>
+
+					MySQL: subqueries in DELETE are supported as described above.<br>
+					SQL Server: the same syntax as shown above works in SQL Server but for complex deletes, you may also be able to use JOIN.<br>
+					PostgreSQL: It also supports subqueries in DELETE statements as MySQL does.
+
+
+
+				</p>
+				<hr>
+				<p>  
+					<b >20.How do you insert data into a table with default values?  </b><br>
+					
+ 					
+						You can simply leave out the columns that have default values defined in a table's schema. The DB fills in the default values themselves. Here is how it is done:<br>
+						INSERT INTO employees (name, department_id)<br>
+						VALUES ('John Doe', 3);<br>
+						In this example, suppose the salary column has set a default value. Again, the DB will be able to fill in the respective value without your having to include an explicit mention of it in an INSERT statement.<br>
+						Notes:<br>
+						MySQL: Allows inserting rows with default values if columns are not specified.<br>
+						SQL Server: Same case as MySQL, but this time uses default values for columns not mentioned.<br>
+						PostgreSQL: Allows inserting data using default values by excluding columns with defaults from the INSERT statement.
+
+
+
+
+					
+				</p>
+			<hr>
+				<p>
+					<b >21.How do you update values in a table using conditional logic (e.g., CASE)?  </b><br>				
+				
+					   To apply conditional logic to updating the values in a table, the CASE expression is applied in an UPDATE statement. The CASE expression provides you with setting up values for different conditions.<br> Now let's have an example here below:<br>
+					UPDATE employees<br>
+					SET salary = CASE<br>
+					WHEN department_id = 1 THEN salary * 1.1<br>
+					WHEN department_id = 2 THEN salary * 1.05<br>
+					ELSE salary<br>
+
+					In this case, employees in department 1 get a 10% salary raise and those in department 2 get a 5% raise. The rest of the departments do not get any raise.<br>
+
+					Notes:<br>
+					MySQL: It supports CASE expressions in UPDATE statements as illustrated above.<br>
+					SQL Server: It works like MySQL; it supports using CASE in an UPDATE statement.<br>
+					PostgreSQL: It also supports using CASE in an UPDATE query for conditional logic on column values.
+
+
+
+
+
+
+					
+				</p>
+				
+			<hr>
+			</article>								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			<article>
+				<p>
+					<b >22.How do you bulk delete records from a table with conditions?</b><br>
+					
+					 To delete multiple records from a table based on conditions you can use a DELETE statement with a WHERE clause that defines the conditions for the rows to be deleted.<br>Here is an example where multiple records are deleted based on certain conditions:<br>
+
+				DELETE FROM employees<br>
+				WHERE department_id = 3 AND hire_date < '01-
+				JAN-2020';<br>
+
+				All employees in department 3 that were hired before January 1, 2020, will be deleted in a mass operation.<br>
+
+				Notes:<br>
+				MySQL Supports bulk deletions as illustrated. You can have any number of conditions in the WHERE clause.<br>
+				SQL Server The same case as MySQL. You can perform a batch delete using conditional logic in the WHERE clause.<br>
+				PostgreSQL: Also allows this method of bulk deleting records based on some specific conditions. A number of conditions can be combined together by using the AND or OR operators within the WHERE clause.
+
+
+						
+
+
+
+
+
+					</p>
+									
+			</article>
+			<hr>
+			<article>
+				<p>
+					</p>
+			</article>
+			<hr>
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="subqueries-solve-queries-sql-faq.html">Subqueries FAQ.</a> ||&emsp;Next Topic==>
+											<a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms,Sequences FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr><p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+									<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

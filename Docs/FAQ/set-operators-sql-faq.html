@@ -1,0 +1,603 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>Complete Guide to SQL Set Operators: UNION, UNION ALL, INTERSECT, MINUS, and EXCEPT FAQs</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL set operators, SQL UNION vs UNION ALL, SQL INTERSECT examples, MINUS in SQL explained, SQL EXCEPT tutorial, SQL set operators for beginners, SQL set operations FAQ, SQL UNION interview questions, SQL EXCEPT vs MINUS, SQL set operators examples">
+		
+		<meta name="description" content="Unlock the secrets of SQL set operators with this in-depth FAQ. Learn how to use UNION, UNION ALL, INTERSECT, MINUS, and EXCEPT with clear explanations, examples, and practical tips to write better SQL queries. Ideal for beginners and advanced users."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/set-operators-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Set Operators in  SQL FAQ. </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >SQL Set Operators Made Simple: UNION, UNION ALL, INTERSECT, MINUS and EXCEPT FAQs</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What are set operators in SQL and how they work? </b><br>	
+				SQL uses set operators in order to combine results coming from two or more SELECT queries. They are set theory based and are explicitly designed to work on whole result sets, not columns. Here are the most important SQL set operators: UNION, INTERSECT, UNION ALL, EXCEPT and MINUS. These operators enable you to combine, subtract or find common data between multiple result sets. For set operators to be used, the queries involved should return the same number of columns and the columns should have compatible data types.<br>
+				For instance, the UNION operator combines results from two SELECT queries, removing duplicates and UNION ALL retains duplicates. INTERSECT operator returns common rows in both result sets and EXCEPT returns rows that exist in the first result set and do not exist in the second.<br>
+				Example:<br>
+				SELECT name FROM employees<br>
+				UNION<br>
+				SELECT name FROM contractors;<br>
+				This combines names from the employees and the contractors table without duplicates. 
+
+
+				
+
+						<br>
+										
+
+				
+					</p>
+					<hr>
+					<p>
+					<b >2.What's the difference between UNION and UNION ALL?</b></br>
+					The critical difference between UNION and UNION ALL is based on its treatment of duplicate records. UNION removes duplicate records as it combines two or more SELECT queries into results.
+					it, therefore eliminates duplicated records in the final data set.<br>
+					Instead, UNION ALL merges two or more SELECT queries into one, without eliminating any duplicate values. It carries all rows but can include a row more than once.<br>
+					Performance is greatly varied.<br>
+					UNION requires overhead in order to eliminate the duplicate. It could therefore slow up the execution of a query in a database system for a very large set of data. For its part, UNION ALL is faster as it merely combines the result of the two queries, with no overhead to remove duplicates.<br>
+					Illustration<br>
+					SELECT product_name FROM products1<br>
+					UNION ALL<br>
+					SELECT product_name FROM products2;<br>
+					This returns a list of product names from both tables, repeating duplicates.
+
+
+
+
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >3.How does the INTERSECT operator work in SQL?</b><br>	
+
+				The INTERSECT operator compares two result sets by performing set-intersection. It produces an output of only rows unique to the two selected expressions. It compares results obtained from two SELECT statements to return the rows present in both. INTERSECT is very useful where the retrieval of records that also happen in both tables or data sheets is needed. Unlike UNION, the INTERSECT operator must also ensure both queries are returning the same number of columns all compatible in data type. The operation removes duplicates automatically so you do not get duplicate rows for each matching row in the result.<br>
+				INTERSECT is a valuable operator when you want to obtain a dataset showing overlaps from more than one sources or datasets. It works kind of like an intersection on a Venn diagram - only the common elements will be returned.<br>
+				Example<br>
+				SELECT customer_id FROM orders1<br>
+				INTERSECT<br>
+				SELECT customer_id FROM orders2;<br>
+				This query will return customer IDs that are in both orders1 and orders2.
+
+
+
+
+			
+				 </p>
+			    <hr>
+			    <p>4.What is the EXCEPT operator in SQL? </b><br>
+				
+			    	The EXCEPT operator is used to return rows from the first SELECT statement that are not found in the second SELECT statement. In other words, it subtracts one result set from another. It works like INTERSECT, but instead of returning common records, it returns the difference between the two datasets. Like INTERSECT the queries involved must return the same number of columns with compatible data types and duplicates are automatically removed.<br>
+						The EXCEPT operator is one of the most useful operators, it helps in finding the records that exist in one table but not in the otherwhich makes it quite useful for comparison or exclusion operations in data.<br>
+						SELECT employee_id FROM employees<br>
+						EXCEPT<br>
+						SELECT employee_id FROM contractors;<br>
+						This returns all the employee IDs available in the employees table and are not present in the contractors table.
+
+
+
+
+
+				
+		</p>
+		<hr>
+		<p>
+		<b >5.What does UNION do to duplicate values?
+		</b><br>
+		 
+		UNION removes duplicate rows automatically as it eliminates duplicates from the result set obtained by combining two or more SELECT statements. The procedure to remove duplicate rows is applying the DISTINCT operation on the results combined together. It removes one if it is identical in both the SELECT statements. This operation ensures that the result set contains only unique rows, hence it is used very much for generating a consolidated list of distinct records from multiple queries.<br>
+		However, removing duplicates can be very expensive in terms of performance. The database needs to sort and compare all the rows from both queries; this makes the process more time-consuming than when one uses UNION ALL as it does not remove the duplicates.<br>
+		Example:<br>
+		SELECT name FROM employees<br>
+		UNION<br>
+		SELECT name FROM contractors;<br>
+		This query returns unique names from the employees and contractors tables.
+
+
+
+
+
+
+
+
+
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+							<p> <img src="images/sql-set-operators-union-unionall-intersect-minus-except-guide.jpg" width="430" height="340" alt="Comprehensive guide to SQL set operators: UNION, UNION ALL, INTERSECT, MINUS and EXCEPT with easy-to-follow examples">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.How do you use the INTERSECT operator to identify common records?</b><br>
+									The INTERSECT operator can be used to determine which records are common to both datasets. It takes two result sets from two different queries and returns only those rows that exist in both data sets. The INTERSECT operator is handy for determining overlapping data among several tables, such as a customer who has made an order in two separate time periods or items found under multiple categories.<br>
+								This operator results in distinct common rows that would come out therefore appropriate if you want to display overlapping records between two sets of results.<br>
+								Example;<br>
+								SELECT customer_id FROM orders<br>
+								INTERSECT<br>
+								SELECT customer_id FROM returns ;<br>
+								customer ids who have had a placement of orders and returns are given because these are the overlapping customer lists of the orders vs the returns datasets.
+
+
+
+
+
+
+
+
+
+							     	
+								</p><hr>
+								<p>
+								<b >7.What is the difference between set operators and joins in SQL?</b><br>
+								UNION, INTERSECT, EXCEPT and MINUS set operators in SQL differ from joins on how data is combined. Set operators combine all rows from one or more result sets using set theory, while joins combine data based on common columns between tables. Joins are based on row-by-row matching based on some specified conditions, while set operators combine all rows from a result set using union, intersection or difference. Joining is also more flexible since it will allow you to define a complex relationship between the tables, while set operators are more for combining or subtracting result sets.<br>
+								Another difference is that set operators automatically eliminate duplicates (except for UNION ALL), while joins can return duplicate rows if the join conditions match multiple rows.
+
+								   
+
+
+
+
+
+
+						<hr>
+						<p>
+						<b>8.Can we use different numbers of columns in set operators?</b><br>
+						No, set operators require that all the SELECT statements involved return the same number of columns with compatible data types. That means that the operator will perform the appropriate set operation-union, intersection or difference-correctly. If the number of columns in the SELECT statements do not match SQL will raise an error. This is one of the major restrictions working with set operators places on your type of queries you can join together.<br>
+						For instance, you cannot union a SELECT query with two columns with a query that returns only one column because the set operator won't know how to align the results.<br>
+						Example:<br>
+						SELECT name, age FROM employees<br>
+						UNION<br>
+						SELECT name FROM contractors; -- This will raise an error due to mismatched columns.
+
+						 
+				
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.What is the MINUS operator in SQL? How does it work? </b><br>
+						Oracle SQL's MINUS operator returns rows from the first SELECT statement that are not present in the second SELECT statement. The Oracle SQL MINUS is much like the SQL Server and PostgreSQL EXCEPT operators. MINUS lets one result set be subtracted from another. If it is not explicitly mentioned in a query, the query returns only distinct rows by automatically eliminating duplicates. MINUS basically helps to find the difference between two datasets.<br>
+						Example:<br>
+						SELECT employee_id FROM employees<br>
+						MINUS<br>
+						SELECT employee_id FROM contractors;<br>
+						This returns the employee IDs from the employees table that are not found in the contractors table.
+
+
+
+
+			
+			</p>
+			<hr>
+			<p>
+				<b >10.How would you deal with NULLs with set operators?</b><br>
+				The NULL values are considered equal in comparison of rows of two result sets by the set operators. For example, if the result sets present NULL in both of them then it would be considered as a match for INTERSECT, EXCEPT and UNION. In other words NULL is treated just like every other value in SQL set operations and it is compared as equal to another NULL in another result set. This can sometimes result in unexpected outcomes, particularly when you are not explicitly accounting for NULL values.<br>
+				If NULLs require special treatment you may wish to make use of a replacement functions like COALESCE or IFNULL for assigning some specific value for NULL values so that set operators will be able to perform desired operations on such NULLs.
+
+
+
+
+
+										
+			</p>
+			<hr>
+			<p>
+				<b >11.Are there any subqueries to set operators? </b><br>
+				Yes, subqueries can be used along with set operators. Subquery can be any result of any SELECT statement and it can be used in conjunction with the set operators, UNION, INTERSECT, EXCEPT or MINUS. It's very helpful in situations when one wants to compare or combine some results of complex queries, avoiding temporary tables or views. The subqueries also have to adhere to set operators rules meaning they will return the same number of columns and compatible data type.<br>
+				for example.<br>
+				SELECT employee_id FROM department1<br>
+				UNION<br>
+				SELECT employee_id FROM (SELECT employee_id FROM department2 WHERE status = 'active');<br>
+				This combines employees from department1 with those from a subquery that retrieves active employees from department2.
+
+				
+
+				<br>
+				</p>
+				
+					<hr>
+
+					<p>
+					<b >12.What is the performance difference between UNION and UNION ALL? </b><br>
+					The performance difference while using UNION versus UNION ALL can be pretty dramatic, of course, depending on really large data sets. UNION basically performs a DISTINCT operation on a result set to remove duplicates which takes extra processing, involving sorting data and comparing rows to find the duplicate. And that makes UNION slower as UNION ALL does not perform this step.
+					Remove duplicates and only merges the result sets as it is.<br>
+					If you're sure there are no duplicates in the result sets or you don't mind having them, UNION ALL will be much faster because it doesn't have to incur the extra overhead of removing duplicates.
+
+
+					
+			
+					</p>
+					<hr>
+
+					<p>
+					<b >13.How do you combine ORDER BY with set operators?</b><br>
+					You can still use ORDER BY in any queries with set operators. Though, the ORDER BY should be positioned at the final SELECT query. It comes into play on the result set as a whole after it has performed all set operations not on individual SELECT queries. This means that there will be an ORDER BY of the collective results after performing all the set operations.<br>
+					Use an example<br>
+					SELECT product_name FROM products1<br>
+					UNION<br>
+					SELECT product_name FROM products2<br>
+					ORDER BY product_name;<br>
+					This query joins records from products1 and products2 and sorts the product_name.
+
+					   
+
+
+
+
+
+
+					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										<p>	
+										<b >14.What are the disadvantages of using set operators in SQL? </b><br>
+										There are limitations for set operators. They need queries involved to return the same number of columns and those columns have compatible data types. Furthermore by default, the set operators eliminate duplicates except in UNION ALL which creates overhead if large datasets exist. The last limitation for set operators is that it is impossible to compare or join tables on conditions as JOIN operations may allow it. Finally, since set operations compare entire rows, they will not be suitable for even more complex queries that require detailed row matching based on specific columns.
+
+
+
+								
+							<br>
+							 </p><hr>
+						 <p>
+
+					<b >15.Can aggregate functions be used using set operators? </b><br>
+					Yes. You can use aggregate functions such as SUM, COUNT, AVG, MIN, and MAX with set operators too, but you must know how they actually work together. Set operators interact with aggregate functions when used with aggregate functions; aggregation occurs for every query first, and the set operator then acts after aggregating. You will apply GROUP BY along with aggregate functions so that the result sets are of the same structure before you can apply set operators to them.<br>
+					For example,<br>
+					SELECT department, SUM(salary) FROM employees1<br>
+					GROUP BY department<br>
+					UNION<br>
+					SELECT department, SUM(salary) FROM employees2<br>
+					GROUP BY department;<br>
+					This query adds up the salary for each department from two tables and gives the results.results.
+
+					
+
+
+
+
+				</p><hr>
+				<p>
+					<b >16.What happens when columns do not match when using set operators?</b><br>
+					When using set operators in SQL, the number of columns and their data types must match between all SELECT queries. If columns do not match, SQL will throw an error. This can happen if one SELECT query returns more columns than another or if columns have incompatible data types. In this cases, you need to be sure that each of your queries returns an equal amount of columns that are convertible. To this, some techniques may help, which include:<br>
+					NULL values use for missing columns in a query.<br>
+					Castings of your columns explicitly to the possible data types; e.g. using CAST() or CONVERT(). As a variant of the preceding example use the following <br>SELECT employee_id, name FROM employees<br>
+					UNION<br>
+					SELECT employee_id, CAST(age AS VARCHAR(50)) FROM contractors;<br>
+					This ensures that the columns returned by both queries are compatible by casting age as VARCHAR in the second query.
+
+
+
+
+
+
+
+					
+				</p>
+			</article>
+			<article>
+				<p>
+				</p>
+			</article>
+			<hr>
+			<article>
+				<p>
+
+				<b>17.How do set operators work between different data types?</b><br>
+				Set operations require the data types on corresponding columns to be exactly the same in all select statements. If they aren't the same an SQL error is generated. Over this, you can cast them or rewrite the select statement to return the same types. This has the implication that SQL might implicitly convert them to some common type when the types are implicitly compatible, like INTEGER and FLOAT. Where they are not implicitly compatible, explicit casting will need to be done.<br>
+				Example: <br>when VARCHAR and INTEGER are used in the same column position, it is erroneous unless one is cast to match the other.<br>
+				SELECT product_id, product_name FROM products<br>
+				UNION<br>
+				SELECT product_id, CAST(description AS VARCHAR(100)) FROM products2; <br>
+				here, description is cast to VARCHAR to match column type of the first query.
+
+
+				
+				
+					
+					
+				</p>
+				<hr>
+				<p>
+
+
+
+					<b  >18.How does DISTINCT affect the outcome of set operations?</b><br>
+					DISTINCT is applied automatically in a UNION and INTERSECT operations so that duplicate rows are eliminated by default. However, you must be aware that DISTINCT introduces extra processing time for your query because SQL has to check each row for its uniqueness. If you still want to keep all those duplicate records in the overall result, you should opt for UNION ALL instead of UNION. When using the set operators, DISTINCT is already a part of the operation, so adding it explicitly does not change the result but may cause performance problems.<br>
+					Example:<br>
+					SELECT customer_id FROM orders<br>
+					UNION<br>
+					SELECT customer_id FROM returns;<br>
+					This query automatically removes duplicates between the orders and returns tables.
+
+
+
+
+					
+				</p>
+				<hr>
+				<p>    
+					<b>19.What are the uses of set operators with aggregate functions?</b><br><br>
+				You can use set operators along with aggregation functions like SUM(), COUNT(), AVG(), etc., but you should apply them in proper usage. When you employ set operators the aggregated function will first calculate within each query and after that the set operator will be applied on it. If you're using an aggregate then GROUP BY should accompany each query to ensure the groups match between the result sets.<br>
+				SELECT department, SUM(salary) FROM employees1<br>
+				GROUP BY department<br>
+				UNION<br>
+				SELECT department, SUM(salary) FROM employees2<br>
+				GROUP BY department;<br>
+				This SQL query computes sum of salaries by department for both the tables and brings together all those results, filtering out just one unique set of department-salary pairs.
+
+
+				
+					
+
+
+
+
+				</p>
+				<hr>
+				<p>  
+					<b >20.Is UNION applicable to other types of non-select statements such as INSERT or UPDATE?</b><br>
+					Though the operators of the UNION set are primarily applied for combining result sets returned from the SELECT statements, it cannot be directly applied on the INSERT or UPDATE statement. However, you can apply the UNION in the SELECT query to get the data to use it later in the INSERT or UPDATE statement. For example, you may have a UNION of two SELECT statements, where the two queries will prepare a combined result set. The prepared combined result set will be used and inserted into a table.<br>
+					Example:<br>
+					INSERT INTO all_employees (employee_id, name)<br>
+					SELECT employee_id, name FROM employees1<br>
+					UNION<br>
+					SELECT employee_id, name FROM employees2;<br>
+					This SQL statement combines two SELECT queries and inserts the result into the all_employees table.
+
+
+			</p>
+			<hr>
+				
+			</article>								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			
+			
+			
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="managing-views-sql-faq.html">Managing Views FAQ.</a> ||&emsp;Next Topic==>
+											<a href="indexing-best-practices-sql-faq.html">Indexes SQL FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+												<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

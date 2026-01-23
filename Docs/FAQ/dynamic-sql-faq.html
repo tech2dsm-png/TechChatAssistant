@@ -1,0 +1,428 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>Dynamic SQL FAQ: Understanding and Using Dynamic Queries in SQL</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="dynamic SQL, SQL dynamic queries, SQL query generation, dynamic SQL execution, SQL stored procedures">
+		
+		<meta name="description" content="Learn about dynamic SQL and how to use it effectively in this FAQ guide. Understand how to generate and execute dynamic queries in SQL, including best practices and examples."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/dynamic-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Dynamic SQL FAQ. </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >Dynamic SQL: FAQs and Best Practices for Generating SQL Queries</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What is Dynamic SQL and when is it used?</b><br>	
+				Dynamic SQL in Oracle is SQL statements that are built and executed at runtime by using constructs like EXECUTE IMMEDIATE. It is primarily used for tasks where the query depends on runtime conditions, like dynamic table or column selection.<br>
+				Example (Oracle)<br>
+				BEGIN<br>
+				EXECUTE IMMEDIATE 'SELECT * FROM employees WHERE department_id = 101';<br>
+				•Creating dynamic WHERE clauses.<br>
+				•Using runtime determined table or column names.<br>
+				•Executing database administration tasks automatically.
+
+
+
+				<br>
+					</p>
+					<hr>
+					<p>
+					<b >2.What are the benefits of using Dynamic SQL in Oracle?</b></br>
+					Dynamic SQL can be very helpful when building queries that will need to be flexible based on runtime conditions. Some benefits are:<br>
+					•Dynamic table or column names<br>
+					•Reduce complexity in conditional logic for a query<br>
+					•Can do things not possible with static SQL such as DDL:<br> CREATE TABLE<br>
+					EXECUTE IMMEDIATE 'CREATE TABLE temp_table (id NUMBER, name VARCHAR2(50))';<br>
+					END;<br>
+					This feature helps automate database tasks and manage complex requirements.
+
+				</p>
+				<hr>
+				<p>
+				<b >3.How is Dynamic SQL implemented in Oracle?</b><br>	
+
+				Oracle uses EXECUTE IMMEDIATE for single-statement execution and DBMS_SQL for more complex scenarios, like processing multiple statements.<br>
+				Example with EXECUTE IMMEDIATE:<br>
+				DECLARE<br>
+				v_query VARCHAR2(200);<br>
+				BEGIN<br>
+				v_query := 'UPDATE employees SET salary = salary * 1.10 WHERE department_id = :dept_id';<br>
+				EXECUTE IMMEDIATE v_query USING 101;<br>
+				END;<br>
+				Here, :dept_id is a bind variable passed to the dynamic SQL statement.
+
+				 </p>
+			    <hr>
+			    <p>4.How do you prevent SQL injection in Oracle's Dynamic SQL?</b><br>
+				
+			    	To prevent SQL injection, use bind variables with EXECUTE IMMEDIATE. Avoid concatenating user inputs directly into SQL strings.<br>
+					Safe Example:<br>
+					DECLARE<br>
+					v_query VARCHAR2(200);<br>
+					BEGIN<br>
+					v_query := 'SELECT * FROM employees WHERE name = :name';<br>
+					EXECUTE IMMEDIATE v_query USING 'John';<br>
+					END;<br>
+					This method also ensures user inputs are sanitized and eliminates injection vulnerabilities.
+
+			
+		</p>
+		<hr>
+		<p>
+		<b >5.What are the limitations of Dynamic SQL in Oracle?
+		</b><br>
+		 	Dynamic SQL has limitations like:<br>
+			•Increased complexity and harder debugging.<br>
+			•Performance can be affected because execution plan is not reused.<br>
+			•Explicit handling of permissions for the accessed objects is required.<br>
+			Example Limitation: Dynamic SQL cannot use bind variables for certain DDL operations:<br>
+			BEGIN<br>
+			EXECUTE IMMEDIATE 'CREATE TABLE ' || :table_name || ' (id NUMBER)';<br>
+			END;<br>
+			Oracle requires concatenation for object names, which can complicate code.
+
+
+
+		
+
+		</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+							<p> <img src="images/dynamic-sql-faq.jpg" width="430" height="340" alt="Illustration of dynamic SQL query generation and execution with examples and best practices">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.What is the difference between EXECUTE IMMEDIATE and DBMS_SQL?</b><br>
+									•EXECUTE IMMEDIATE: Used for simple, single-statement Dynamic SQL.<br>
+								•DBMS_SQL: Supports more complex use cases, such as dynamically binding arrays or handling multiple statements.<br>
+								Example with DBMS_SQL:<br>
+								DECLARE<br>
+								v_cursor INTEGER;<br>
+								v_query VARCHAR2(200);<br>
+								BEGIN<br>
+								v_query := 'SELECT COUNT(*) FROM employees WHERE department_id = :dept_id';<br>
+								v_cursor := DBMS_SQL.OPEN_CURSOR;<br>
+								DBMS_SQL.PARSE(v_cursor, v_query, DBMS_SQL.NATIVE);<br>
+								DBMS_SQL.BIND_VARIABLE(v_cursor, ':dept_id', 101);<br>
+								DBMS_SQL.CLOSE_CURSOR(v_cursor);<br>
+								END;
+
+
+						     	
+								</p><hr>
+								<p>
+								<b >7.How can you execute DDL statements using Dynamic SQL in Oracle?</b><br>
+								DDL statements, such as CREATE, DROP and ALTER, must be executed using EXECUTE IMMEDIATE.<br>
+							Example:<br>
+							BEGIN<br>
+							EXECUTE IMMEDIATE 'ALTER TABLE employees ADD (bonus NUMBER)';<br>
+							END;<br>
+							Dynamic SQL is necessary to run DDL because static SQL does not support such operations.
+
+
+
+
+						<hr>
+						<p>
+						<b>8.How would you handle multiple dynamic conditions in Oracle's Dynamic SQL?</b><br>
+						Dynamic SQL can form queries with multiple conditions dynamically, based on runtime inputs.<br> Use conditional statements to build the query string.<br>
+						Declaration:<br>
+						DECLARE<br>
+						v_query VARCHAR2(200) := 'SELECT * FROM employees WHERE 1=1';<br>
+						v_dept_id NUMBER := 101;<br>
+						v_min_salary NUMBER := 50000;<br>
+						BEGIN<br>
+						IF v_dept_id IS NOT NULL THEN<br>
+						v_query := v_query || ' AND department_id = ' || v_dept_id;<br>
+						END IF;<br>
+
+						IF v_min_salary IS NOT NULL THEN<br>
+						v_query := v_query || ' AND salary >= ' || v_min_salary;<br>
+						END IF;<br>
+						EXECUTE IMMEDIATE v_query;<br>
+						END;
+
+
+
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.How do you debug Dynamic SQL in Oracle?</b><br>
+						To debug Dynamic SQL, use DBMS_OUTPUT.PUT_LINE to print the constructed query before executing it. This would help in syntax errors or logic issues.<br>
+					Example Debugging:<br>
+					DECLARE<br>
+					v_query VARCHAR2(200);<br>
+					BEGIN<br>
+					v_query := 'SELECT * FROM employees WHERE department_id = 101';<br>
+					DBMS_OUTPUT.PUT_LINE(v_query); -- Outputs the query for debugging<br>
+					EXECUTE IMMEDIATE v_query;
+
+								
+			</p>
+			<hr>
+			<p>
+				<b >10.What are some practical applications of Dynamic SQL in Oracle?</b><br>
+				Dynamic SQL is applied to the following types of situations:<br>
+				•Dynamic report generation.<br>
+				•Automating DDL operations, such as table creation.<br>
+				•Dynamic table or column names.<br>
+				Example: Dynamic column selection:<br>
+				DECLARE<br>
+				v_query VARCHAR2(200);<br>
+				v_column VARCHAR2(50) := 'salary';<br>
+				BEGIN<br>
+				v_query := 'SELECT ' || v_column || ' FROM employees';<br>
+				EXECUTE IMMEDIATE v_query;.
+
+										
+			</p>
+			<hr>
+         						</article> 
+         						
+         						 
+			<article>
+				<p>
+				</p>
+			</article>
+			
+								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			
+			
+			
+			<article>
+										
+											<!-- <div>   commented by me -->
+											<hr>					
+											<p>
+									Previous Topic==>&emsp;<a href="performance-optimization-sql-faq.html">Performance Optimization FAQ.</a> ||&emsp;Next Topic==>
+											<a href="normalization-faq.html">Normalization FAQ</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+											<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

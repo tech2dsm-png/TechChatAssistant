@@ -1,0 +1,403 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>FAQs on SQL Window Functions and Analytic Functions: Simplified Guide</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL window functions, SQL analytic functions, SQL partition by, SQL row number, SQL over clause">
+		
+		<meta name="description" content="Understand SQL window and analytic functions with this detailed FAQ. Learn how to use ROW_NUMBER, PARTITION BY, and the OVER clause to write advanced SQL queries with ease."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/window-functions-analytic-functions-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Windowing and analytics function in SQL FAQ. </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >SQL Window Functions and Analytic Functions: Your FAQ Guide</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What are window functions in SQL and how do they differ from regular aggregate functions?</b><br>	
+				Window functions compute across a set of table rows that are related to the current row. In contrast to aggregate functions which return a single value for a group of rows, window functions allow you to preserve the individual row details while performing calculations like running totals or ranking. A window function operates within a defined "window" of rows.<br>
+				Example Query:<br>
+				SELECT employee_id, salary,<br>
+				SUM(salary) OVER (ORDER BY salary) AS running_total<br>
+				FROM employees;<br>
+				This statement calculates a running total of salaries in ascending order not collapsing the rows like an aggregate function such as SUM() would do and group all the rows.
+
+				<br>
+					</p>
+					<hr>
+					<p>
+					<b >2.What does the OVER clause of a window function do?</b></br>
+					The OVER clause decides which window of rows on which a window function actually operates. The OVER clause can contain an ORDER BY that defines how rows will be sorted and a PARTITION BY that partitions rows into groups. Without an OVER clause, applying any window function to a particular set of rows is meaningless because all the row-specific data is lost.<br>
+					Query to Show this Concept:<br>
+					SELECT employee_id, salary,<br>
+					RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rank FROM employees; <br>
+					Here, RANK() ranks all employees within departments according to salary. Again, with the use of the PARTITION BY clause, we are able to separate each ranking per department. 
+
+
+
+
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >3.What is ROW_NUMBER()? How do you apply this function in SQL, and what are its applications?</b><br>	
+
+				ROW_NUMBER() returns a unique number for each row in the result set, starting with 1. It can be applied to row number results to find duplicate records or provide ranks for rows in a sorted result set.<br>
+				Example Query<br>
+				SELECT employee_id, salary,<br>
+				ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num
+				FROM employees;<br>
+				This assigns a sequential number to every employee based on their salary in descending order. It can be helpful when you require a unique identifier for every row or if you limit the results to a particular row number.
+
+
+
+
+			
+				 </p>
+			    <hr>
+			    <p>4.What is the RANK() function and how is it different from DENSE_RANK() in SQL?</b><br>
+				
+			    	Both RANK() and DENSE_RANK() provide rankings to rows based on an ordering specified. However, in case of ties, RANK() leaves gaps in the ranking, while DENSE_RANK() does not leave gaps and provides the same rank to tied rows.<br>
+					Sample Query:<br>
+					SELECT employee_id, salary,<br>
+					RANK() OVER (ORDER BY salary DESC) AS rank,<br>
+					DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rank<br>
+					FROM employees;<br>
+					If two employees have the same salary, RANK() will assign them the same rank but leave a gap in the next rank, while DENSE_RANK() will assign the next rank without gaps.
+			
+		</p>
+		<hr>
+		<p>
+		<b >5.What are the LEAD() and LAG() functions in SQL and how do they work?
+		</b><br>
+		 The LEAD() and LAG() functions enable you to access data from a subsequent or preceding row, respectively without having to use a self-join. These functions are helpful for comparing values between rows such as calculating differences between consecutive rows.<br>
+		Example Query:<br>
+		SELECT employee_id, salary,<br>
+		LEAD(salary) OVER (ORDER BY salary) AS next_salary<br>
+		FROM employees;<br>
+		This query returns the salary of the employee and the salary of the next employee in the ordered list. LAG() would return the previous row's salary.
+
+		
+
+		</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+							<p> <img src="images/sql-window-analytic-functions-faq.jpg" width="430" height="340" alt="Detailed guide to SQL window and analytic functions with examples of ROW_NUMBER, PARTITION BY and OVER clause">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.What is the difference between NTILE() and PERCENT_RANK()?</b><br>
+									NTILE() is to divide the result set into any number of equal-sized buckets and assigns a bucket number to each row. PERCENT_RANK() calculates the relative rank of a row within a result set expressed as a percentage ranging from 0 to 1.<br>
+									Example Query (NTILE())<br>
+									SELECT employee_id, salary,<br>
+									NTILE(4) OVER (ORDER BY salary) AS quartile<br>
+									FROM employees;<br>
+									This query divides the employees into 4 equal quartiles based on their salary.<br>
+									Example Query (PERCENT_RANK()):<br>
+									SELECT employee_id, salary,<br>
+									PERCENT_RANK() OVER (ORDER BY salary) AS percent_rank<br>
+									FROM employees;<br>
+									It returns the percentile rank for each employee's salary.
+						     	
+								</p><hr>
+								<p>
+								<b >7.How do you use SUM() and AVG() as window functions to calculate running totals and moving averages?</b><br>
+								You can use SUM() and AVG() with the OVER clause to calculate running totals or moving averages over a window of rows. The operation is performed on an order of rows and set by PARTITION BY and ORDER BY.<br>
+								Query:<br>
+								SELECT employee_id, salary,<br>
+								SUM(salary) OVER (ORDER BY hire_date) AS running_total,<br>
+								AVG(salary) OVER (ORDER BY hire_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS moving_avg
+								FROM employees;<br>
+								In this query, SUM() gives a running sum of salaries and AVG() gives a moving average of the last 3 salaries (including the current row).
+
+
+						<hr>
+						<p>
+						<b>8.What is a window frame in SQL and how might you define it?</b><br>
+						A window frame identifies the set of rows over which the window function operates and in terms of the language, may be defined either by a ROWS or RANGE clause within the OVER clause. Thus, the window frame determines the extent of the computation for the window function-by including either just the current row or a given range of rows.<br>
+						Example Query:<br>
+						SELECT employee_id, salary,<br>
+						SUM(salary) OVER (ORDER BY hire_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total
+						FROM employees;<br>
+						In this query, the window frame includes all rows from the beginning of the result set up to the current row.
+
+
+
+						 
+				
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.what are real-life use cases for window functions in SQL? </b><br>
+						Window functions are most used in ranking, running sums, moving averages, and similar comparisons of values between the rows. They find practical applications in financial computations and sales analysis and also can be used in reporting systems.<br>
+						Example Query (Ranking: Real-life usage for ranking)<br>
+						SELECT employee_id, salary,<br>
+						RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS department_rank
+						FROM employees;.			
+			</p>
+			<hr>
+			<p>
+				<b >10.How do you optimize queries with window functions in SQL?</b><br>
+				Optimization of queries with window functions goes about indexing, reducing rows processed and ensuring that window functions are applied where necessary. You may also use pre-aggregated data or subqueries to avoid using unnecessary window functions.<br>
+				Query Example (Indexing for Optimization):<br>
+				CREATE INDEX idx_employee_salary ON employees (salary);<br>
+				Indexing on frequently used columns such as salary can improve query performance of queries that use window functions, sorting or partitioning on this column.
+
+
+
+
+
+
+
+										
+			</p>
+			<hr>
+         						</article> 
+         						
+         						 
+			<article>
+				<p>
+				</p>
+			</article>
+			
+								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			
+			
+			
+			<article>
+										
+											<!-- <div>   commented by me -->
+											<hr>					
+											<p>
+										Previous Topic==>&emsp;<a href="indexing-best-practices-sql-faq.html">Indexing SQL FAQ.</a> ||&emsp;Next Topic==>
+											<a href="transactions-acid-properties-sql-faq.html">Transaction and ACID properties FAQ</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+											<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

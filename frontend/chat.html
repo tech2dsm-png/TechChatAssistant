@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tech Assistant - Sankalandtech</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <style>
+        #chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 1000; font-family: 'Segoe UI', Arial, sans-serif; }
+        #chat-button { width: 60px; height: 60px; background: #007bff; border-radius: 50%; color: white; border: none; cursor: pointer; font-size: 24px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        
+        #chat-window { 
+            display: none; width: 380px; height: 550px; background: white; 
+            border-radius: 15px; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.2); 
+            margin-bottom: 15px; overflow: hidden; 
+        }
+
+        .chat-header { background: #007bff; color: white; padding: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Clear Button Style */
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .clear-btn { font-size: 12px; background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 4px; cursor: pointer; transition: 0.2s; }
+        .clear-btn:hover { background: rgba(255,255,255,0.4); }
+
+        #messages { flex: 1; padding: 15px; overflow-y: auto; background: #f8f9fa; display: flex; flex-direction: column; gap: 10px; }
+        
+        .msg { padding: 10px 15px; border-radius: 15px; max-width: 85%; font-size: 14px; line-height: 1.5; }
+        .user-msg { background: #007bff; color: white; align-self: flex-end; }
+        .bot-msg { background: #ffffff; color: #333; align-self: flex-start; border: 1px solid #ddd; }
+
+        .bot-msg p { margin: 0 0 8px 0; }
+        .bot-msg b, .bot-msg strong { color: #007bff; font-weight: bold; }
+        .bot-msg ul, .bot-msg ol { margin: 5px 0 10px 20px; padding: 0; }
+        .bot-msg li { margin-bottom: 4px; }
+        
+        .input-area { display: flex; padding: 10px; border-top: 1px solid #eee; }
+        #user-input { flex: 1; border: 1px solid #ddd; padding: 10px; border-radius: 20px; outline: none; }
+        #send-btn { background: #007bff; color: white; border: none; padding: 0 15px; margin-left: 5px; border-radius: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div id="chat-widget">
+    <div id="chat-window">
+        <div class="chat-header">
+            <span>Sankalan Tech Assistant</span>
+            <div class="header-actions">
+                <span class="clear-btn" onclick="clearChat()">Clear</span>
+                <span style="cursor:pointer" onclick="toggleChat()">×</span>
+            </div>
+        </div>
+        <div id="messages">
+    <div class="msg bot-msg">
+        <b>Sankalan Expert:</b><br> Hello! I'm your dedicated guide. Type your Technical questions and hit <b>Enter</b> to chat.
+    </div>
+</div>
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="What is Java?" onkeydown="if(event.key==='Enter') sendMessage()">
+            <button id="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+    <button id="chat-button" onclick="toggleChat()">💬</button>
+</div>
+
+<script>
+    function toggleChat() {
+        const win = document.getElementById('chat-window');
+        win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    // --- NEW CLEAR CHAT FUNCTION ---
+    function clearChat() {
+        const msgDiv = document.getElementById('messages');
+        // Reset to initial welcome message
+        msgDiv.innerHTML = `<div class="msg bot-msg"><b>Assistant:</b><br>Chat cleared. How else can I help you today?</div>`;
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('user-input');
+        const msgDiv = document.getElementById('messages');
+        const userText = input.value.trim();
+        
+        if (!userText) return;
+
+        msgDiv.innerHTML += `<div class="msg user-msg">${userText}</div>`;
+        input.value = '';
+        msgDiv.scrollTop = msgDiv.scrollHeight;
+
+        const botBubble = document.createElement('div');
+        botBubble.className = 'msg bot-msg';
+        botBubble.innerHTML = '<b>Assistant:</b><br>Thinking...';
+        msgDiv.appendChild(botBubble);
+        msgDiv.scrollTop = msgDiv.scrollHeight;
+
+        try {
+            const response = await fetch('http://127.0.0.1:8000/api/v1/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: userText, thread_id: "portfolio-user" })
+            });
+            
+            const data = await response.json();
+            const cleanHTML = marked.parse(data.response);
+            
+            botBubble.innerHTML = `<b>Assistant:</b><br>${cleanHTML}`;
+            botBubble.querySelectorAll('pre code').forEach((el) => hljs.highlightElement(el));
+
+        } catch (e) {
+            botBubble.innerHTML = `<span style="color:red">Error: Is your FastAPI server running?</span>`;
+        }
+        
+        msgDiv.scrollTop = msgDiv.scrollHeight;
+    }
+</script>
+</body>
+</html>

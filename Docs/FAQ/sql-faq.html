@@ -1,0 +1,568 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>SQL FAQ interview questions for freshers and  working professionals  </title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	    <meta name="keywords" content="SQL FAQ,SQL Interview questions,SQL Frequently asked questions,SQL interview questions and answers,SQL interview Preparation,SQL interview tips">
+		<meta name="description" content="Complete SQL interview questions,practicle examples,detailed answers explanation and many tips that help beginers and professionals to help them in SQL job interview."/>
+		<link rel="canonical" href="https://www.sankalandtech.com/sql-faq-interview-questions/sql-faq.html" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+			
+		<style>
+		​
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Top SQL FAQ interview questions and Answers </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 class="bgc">Top SQL FAQ interview questions and Answers for freshers and experienced professionals.</h1>
+											<p>
+											<b class="bgc">	1.	What is SQL? </b><br>
+										
+							A structured query language is a powerful tool for managing and manipulating relational databases. SQL provides a standard way to interact with databases. Provides a consistent way to query and manipulate data. SQL uses specific commands.<br>
+							They were broadly classified as DDL (Data definition language), TCL (Transaction Control Language), DML (data manipulation languages) and DCL (data control languages). SQL can be used to run complex queries, check structures, schemas or models from databases and just make sure the data is consistent. Basic SQL can be a must for enterprises and data organizations if you are using Oracle,SQL Server,MySQL or PostgreSQL. Imagine a company with complete customer data, sales reports and product data. SQL enables you to extract specific data, update records, and view relationships between different statements. For example, consider an e-commerce store that places customer orders in a database. The store must create customer purchase reports, update inventory and obtain customer data.<br> SQL queries such as SELECT, INSERT, UPDATE, and DELETE help to accomplish these methods.
+
+												
+
+												</p>
+												
+																																	
+											</article>
+                                            
+
+											    
+											
+										<article>
+											<p> 
+												</p>
+								
+
+
+
+										</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/SQL-interview-questions.jpg" width="430" height="340" alt="SQL FAQ interview questions and answers for freshers and experienced professionals.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										<b class="bgc">2. What are the different types of SQL commands?</b><br>
+							
+SQL commands are similar to a table instruction. It is used to perform some operation with the database operations. It is also used to query specific function, tasks and data. SQL can perform various tasks such as creating tables, adding data to tables, removing or dropping tables, modifying tables, and specifying permissions for users.
+These SQL commands are mainly classified into five categories:<br>
+
+DDL – Data Definition Language<br>
+DQL – Data Query Language<br>
+DML – Data Manipulation Language<br>
+DCL – Data Control Language<br>
+TCL – Transaction Control Language<br>
+<b class="bgc">Data Definition Language</b> or DDL is really made up of SQL commands that are used to define the structure of a database. It simply deals with database schema descriptions and is used to create and modify the structure of database objects in a database.<br>
+DDL is a group of SQL commands mainly used to create, delete, and modify database structures and not used to change a data. These commands are not typically used by the average user who must access the database through an application.<br>
+
+DDL commands are:<br>
+CREATE<br>
+Create command is used to create the database or its objects table, function, indexes, views, triggers and stored procedures.<br>
+DROP<br>
+Delete objects from the database.<br>
+TRUNCATE<br>
+Delete or remove all records permanently from a table including all spaces allocated for the records.<br>
+ALTER<br>
+Alter the structure of the database.<br>
+RENAME<br>
+Rename an object existing in the database.<br>
+<b class="bgc">DQL (Data Query Language)</b><br>
+SELECT<br>
+A SELECT statement is used to read or select  zero or more rows from one or more tables within a database or database views. In the majority of applications, SELECT is the most frequently utilized command for data manipulation (DML). Given that SQL is a declarative programming language, SELECT queries outline a result set but do not detail the method for its computation.<br>
+
+<b class="bgc">DML(Data Manipulation Language)</b><br>
+DML Data Manipulation Language is a subset of operations used to delete, insert and update data in a database. DML is often a sublanguage of a more complex language such as SQL.<br>
+
+
+List of DML commands<br>
+Some DML commands and their syntax are:<br>
+	INSERT<br>
+	Insert data into a table.<br>
+	INSERT INTO tablename (column1, column2, ...) VALUES (value1, value2, ...);<br>
+UPDATE<br>
+	Update existing data within a table.<br>
+	UPDATE tablename SET column-1 = value-1, column-2 = value-2 WHERE condition;<br>
+DELETE<br>
+	Delete records from a database table.<br>
+	DELETE FROM table_name WHERE condition;<br>
+<b class="bgc">DCL (Data Control Language)</b><br>
+Data Control Language comprises commands such as REVOKE and GRANT which mainly deal with the permissions, rights, and other controls of the database system. <br>
+List of  DCL commands<br>
+Two important DCL commands and their syntax are:<br>
+GRANT<br>
+Assigns new privileges to a user account, providing access to specific database objects, procedures, or functions.<br>
+
+GRANT privilege_type [List_of_columns)] ON [type_of_object] object_name TO user [WITH GRANT OPTION];<br>
+REVOKE<br>
+	Removes previously granted privileges from a user account, taking away their access to certain database objects or actions.<br>
+REVOKE [GRANT OPTION FOR] privilege_type [(column_list)] ON [object_type] object_name FROM user [CASCADE];<br>
+
+<b class="bgc">TCL (Transaction Control Language)</b><br>
+
+Transactions is a group or set of tasks into a single unit of execution. Each transaction starts with a specific task and ends when all tasks in the batch are completed successfully. If any task fails, the transaction fails.
+Therefore, it has only two outcomes: success or failure. You can learn more about transactions control language command here. The following are TCL commands.<br>
+
+List of TCL Commands<br>
+Some TCL commands and their syntax are:<br>
+COMMIT<br>
+	Saves all changes permanently in database made during the transaction.<br>
+	<br>
+ROLLBACK<br>
+	Undoes all changes made during the transaction.<br>
+	<br>
+SAVEPOINT<br>
+	Creates a savepoint within the current transaction.<br>
+	SAVEPOINT savepoint_name;<br>
+Oracle, MySQL, SQL Server, and PostgreSQL all support these categories, although the specific syntax and additional features may vary between them.
+
+
+
+
+									</p>
+									<hr>	
+										</article>
+										<article>
+												<p><b class="bgc">3. What is a primary key?</b><br>
+
+											A primary key in a Database is uniquely identifying each record or row within a table. It is a special attribute that ensures data integrity and facilitates efficient data management and retrieval. It implements the relationship between two tables in a relational database providing easy and quick access to data.<br>
+											The primary key column must contain a unique value and cannot include a NULL value. <br>For example, in the Customer table, the customer ID can be the primary key ensuring that each customer record is unique.<br>
+											Primary key plays an important role in indexing which helps speed up the data retrieval process.		
+
+							
+										</p>	
+										</article>
+										
+					
+							     <article>
+							     	
+							     	<p>
+									</p>
+         						</article> 
+         						<hr>
+         						<article>	<p>
+							     	<b class="bgc"> Q4.What is a foreign key? </b><br>
+							     	A foreign key is a set of columns or characters in one table that refer to a row in another table that uniquely establishes a relationship between the two tables This key ensures that the identifier is the same using data from both tables overlapping It should be Ensure that this relationship remains consistent in both tables database, blocking orphan records and ensuring that changes to the parent table such as update) are reflected.
+
+
+
+									</p>
+         						</article>
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						<hr>
+
+         						<article>
+							     	
+							     	<p><b class="bgc">Q5.What is a unique key?</b><br>
+							     		The unique key is a constraint that ensures that all values in a column or columns are unique across the table. Unlike primary keys, unique keys can accept NULL values. It is used to control specific objects other than the primary key.<br>
+										For example in the Users table the Email column can be defined as a unique key to ensure that no user can have the same email address. Unique keys help to maintain data integrity by not allowing duplicate entries for specified columns. A table can have multiple unique keys, resulting in multiple unique constraints on the same table.<br></p>
+										<hr>
+										<p>
+										<b class="bgc">Q6.What is the difference between primary key and unique key?</b><br>
+						<b>Primary Key</b>   <br>
+						a.	The primary key is taken as a unique identifier for each record in the table.<br>
+						b.	It supports entity integrity.<br>
+						c.	In the case of a primary key, we cannot save NULL values.<br>
+						d.	The primary key tends to generate a clustered index by default.<br>
+						e.	Each table holds just one primary key.<br>
+						f.	With the primary key, we cannot modify or delete the values.<br>
+						g.	It is used to recognize specific records in the table.<br>
+						 <b>Unique Key</b><br>
+						a.	When the primary key is not present in the table, then the unique key is also used as a unique identifier for records.<br>
+						b.	It supports unique data.<br>
+						c.	Unique supports multiple NULL values because NULL values are unknown or unpredictable.<br>
+						d.	The unique key tends to generate a non-clustered index.<br>
+						e.	A table can hold more than one unique key.<br>
+						f.	With the unique key, we can modify the column values.<br>
+						g.	It store non duplicate entries in a column except for a NULL value.<br>
+
+
+						</p>
+								<hr>	
+						<p>
+								<b class="bgc">Q7. What is a candidate key?</b><br>
+						A candidate key in a database management system (DBMS) is a unique identifier for a record in a table that can be specified as a primary key. It contains the basic properties required for a primary key: uniqueness and minimum redundancy. Although there may be multiple candidate keys in the table, the selected primary key becomes the ultimate means of uniquely identifying each record. Choosing a candidate key is very important for database normalization and ensures efficient data integrity and retrival. It serves as the basis for establishing relationships between tables and maintaining the overall structure and reliability of the database.
+						</p>
+						<hr>
+         			</article>
+              			<article>
+						<p>	
+						<b class="bgc">8. What is a composite key?</b><br>
+					Two or more columns in a table are combined to form a composite key, which can be used to uniquely identify each row in the table. Row uniqueness is guaranteed whe Two or more columns in a table are combined to form a composite key, which can be used to uniquely identify each row in the table. Row uniqueness is guaranteed when columns are grouped together, but not when taken individually. It can also be known as a primary key is created by combining two or more attributes to uniquely identify each row in a table.<br>
+					Note <br>
+					A composite key can also be formed by combining multiple candidate keys.<br>
+					A composite key cannot be null.
+			
+						</p>
+						<hr>
+						<p><b class="bgc">9. What is a database?</b><br>
+					A database is information that is set up for easy management, access and updating. Computer databases naturally store sets of data files or records that cover information such as sales transactions, customer data, product information and financial information.<br>
+					Databases are needed to store large amounts of data in one place. Using a database, organizations can quickly access, organize, modify, update, manage, and retrieve their data.<br>
+
+					Databases are typically controlled using a database management system (DBMS). In any relational databases data is structured into tables containing of columns and rows. Many databases also use Structured Query Language (SQL) to record and query data. There are different types of databases, but the specific language used and the way it works depends on the type of database.
+					</p>
+					<hr>
+					<p>
+					<b class="bgc">10. What is a table in SQL?</b><br>
+					A relational database system comprises one or more objects called tables. The information or data of the database is stored in these tables. Tables are uniquely identified by name and consist of columns and rows. Columns contain the column name, data type, and any other attributes of the column. Rows contain records or data for columns. Below is an example of a table called "Weather".<br>
+					City, State, low, high are the columns. Rows contain data for this table.
+
+					</p>
+					<hr>
+					<p>
+						<b class="bgc">11. What is a view in SQL?</b><br>
+					  A view in SQL is like a virtual table that contains data from one or more tables. It does not store any data and does not physically exist in the database. The view name should not be duplicate in database similar to table in SQL. It covers a set of predefined SQL queries to fetch data from the database. It can also contain database tables from one or more databases.<br>
+					<b>Syntax to create a VIEW</b><br> 
+						CREATE VIEW  ViewName AS  <br> 
+						Select column1, Column2...Column N From tables <br>  
+						Where conditions;<br> 
+						 SQL VIEW to fetch all records of a table.<br> 
+						CREATE VIEW EmpRecords<br> 
+						AS<br> 
+						     SELECT *<br> 
+						     FROM Employees;
+					</p>
+					<hr>
+					<p>
+						<b class="bgc">12. What is an index in SQL?</b><br>
+					SQL indexes are used to quickly retrieve data from a database. Table or view indexing is undoubtedly one of the best ways to improve the performance of queries and applications.
+					The SQL index is a quick lookup table for finding records that users need to search for frequently. The index is small, fast and optimized for quick searches.<br>
+					This is very useful for joining relational tables and searching large tables.
+					SQL indexes are primarily a performance tool, so they really come into play if the database becomes large. SQL Database supports many types of indexes but one of the most common types is the clustered index.<br> This type of index is created automatically using the primary key.
+
+					</p>
+					</article>
+					<article>
+											
+						<p>	
+						<b class="bgc">13. What is normalization?</b><br>
+						Normalization in database is defined as the process of organizing data . It involves creating tables and establishing relationships between those tables based on rules designed to protect data and increase database flexibility by eliminating redundancies and incompatible dependencies.
+			
+						</p>
+						<hr>
+						<p>
+						<b class="bgc">14. What are the different normal forms?</b><br>    
+					Normal forms help reduce data duplication, improve data consistency, and improve database performance. 
+					When designing a database, it is important to find a balance between normalization and practicality while designing the database. On the other hand, advanced levels of normalization can lead to more complex database designs and queries.<br> 
+					<b>First Normal Form (1NF):</b> This is the basic level used in normalization. In 1NF, each table cell must contain only one value, and each column must have a unique name. First normal form helps eliminate duplicate data and simplify queries.<br> 
+					<b>Second Normal Form (2NF):</b> Second Normal form removes data redundancy by requiring each non-key attribute to depend on a primary key. This means that each column must be directly related to the primary key and not to other columns.<br> 
+					<b>Third Normal Form (3NF):</b> Third Normal Form 3NF builds on  Second Normal Form 2NF by requiring that all non-key attributes be independent of each other. This means that each column must relate directly to the primary key and not to other columns in the same table.<br> 
+					<b>Boyce Codd Normal Form (BCNF):</b> 
+					BCNF is a complex form of 3NF that makes each selector in the table a candidate key. In other words, BCNF ensures that each non-significant or non-key attribute is only associated with a candidate key.<br> 
+
+					<b>Fourth Normal Form (4NF): </b>4NF Fourth normal form is a further improvement to BCNF which ensures that there are no multi-valued dependencies in the table.<br> 
+					Fifth Normal Form (5NF): Fifth Normal Form 5NF is the highest level of normalization, which involves dividing a table into smaller tables to eliminate data duplication and improve data integrity.<br>
+				</p>
+				<hr>
+				<p>
+					<b class="bgc">15. What is denormalization?</b><br>
+				Denormalization is the process of merging normalized tables into larger tables to improve database read performance. This includes the deliberate introduction of redundancy by merging tables that were split during normalization. Denormalization can reduce the number of joins required in queries, thereby speeding up the data retrieval process. However, it can lead to increased storage requirements and more complex maintenance of data integrity.<br> For example, a denormalized database might combine customer and order information into a single table, which simplifies the query process but requires careful handling of additional data.
+
+
+				</p>
+				<hr>
+				<p>
+					<b class="bgc">16. What is a join in SQL?</b><br>
+			A join in SQL is an operation that joins rows from two or more tables based on a column joined between them. Join operations are used to retrieve data that spans multiple tables, allowing for more complex and meaningful queries. The most common types of joins are: inner join, left join, right join, and full join.</br>
+			An inner join returns a row when both tables have a match. <br>LEFT JOIN returns all rows from the left table and matching rows from the right table and fills in null values from unmatched rows.<br>
+			RIGHT JOIN is similar but includes all rows from the right table. FULL JOIN retrieves all rows when the rows matching a table.<br>
+			 Joins are fundamental in relational databases like Oracle, MySQL, SQL Server, and PostgreSQL for querying related data efficiently.
+
+				</p>
+				<hr>
+				<p>
+				<b class="bgc">17. What are the different types of joins?</b><br>
+				There are several types of joins in SQL:<br>
+				<b>INNER JOIN:</b>  Returns only rows with the same values in both tables.<br>
+				<b>RIGHT JOIN (RIGHT OUTER JOIN):</b>  All rows from the right table and the same rows from the left table. Null values are returned for the columns from the left table If there is no match.<br>
+				<b>LEFT JOIN (LEFT OUTER JOIN):</b>  Returns all rows from the left table and the matched rows from the right table. If there is no match, NULLs are returned for columns from the right table.<br>
+				<b>CROSS JOIN:</b>   is a type of join that returns the Cartesian product of the rows of the tables in the join. In other words, it combines every row in the first table with every row in the second table.<br>
+				<b>FULL JOIN (FULL OUTER JOIN):</b>  A full outer join is a way of joining tables so that the result contains matched and unmatched rows from both tables.  Use FULL OUTER  to join two tables when you want the result set to contain unmatched rows from both tables. The matching of records is based on the join condition.<br>
+				<b>SELF JOIN:</b> Joins a table with itself. These join types are essential for constructing queries that pull related data from multiple tables in Oracle, MySQL, SQL Server, and PostgreSQL. 
+
+				</p>
+				<hr>
+				<p>
+					<b class="bgc">18. What is a self-join?</b><br>
+				Self-join in SQL allows us to join a table with itself. This enables us to compare rows within the same table as if we were joining two different tables. Self joins are useful for comparing values in a hierarchical table, finding duplicate values, or comparing rows with other rows in the same table.
+			  </p>
+			  <hr>
+			  <p>
+			  <b class="bgc">19. What is a cross join?</b><br>
+			In SQL, CROSS JOIN is used to join each row of one table with each row of another table and to return the Cartesian product of the set of rows from the joined tables.<br>
+			CROSS JOIN query is used in SQL to produce all combinations of records in two tables. For example, let say we have two columns: colour and size, and you need a result to display all potential combinations of them - this is where cross joins come in handy.
+		 </p>
+		 <hr>
+		  <p>
+		  	<b class="bgc">20. What is an inner join?</b><br>
+ 		This method is used in SQL to connect or combine the rows of two or more tables based on the corresponding columns between them. Returns only rows that contain matching values in both tables involved in the join.
+			Syntax:<br>
+			Select column_1, column_2, <br>
+			...<br>
+			FROM table_1<br>
+			INNER JOIN table_2<br>
+			ON table_1.column = table_2.column;
+		</p>
+		<hr>
+
+         <p>
+		<b class="bgc">21. What is a left join?</b><br>
+		SQL LEFT JOIN, also known as LEFT OUTER JOIN, is a type of SQL JOIN operation that retrieves all records from the left table (Table 1) and matching records from the right table (Table 2). If there are no matching records in the valid table, null values for those columns are included.<br>
+		You can use SQL LEFT JOIN when you want to get all records from a table (left table) and match only records from a related table (right table). <br>
+		Common uses of LEFT JOIN are:<br>
+
+		Show All Items: When you want to display all items from the left table, even if there are no related items in the right table.<br>
+		 Handling Missing Data: When you need to deal with situations where data may be missing or incomplete in a table.<br>
+		Optional Relationships: In situations where relationships between tables are optional, and you still want to display data from the base table.<br>
+		Data combine: When you want to merge data from multiple tables while maintaining all the records from one of the table.<br>
+
+		Syntax<br>
+		SELECT column-list<br> 
+		FROM table1<br>
+		LEFT JOIN <br>
+		  table2<br>
+		ON table1.column=table2.column;
+	</p><hr>
+	<p>
+	<b class="bgc">22. What is a right join?</b><br>
+
+		A RIGHT OUTER JOIN  is a technique built into SQL that combines records from two separate databases tables based on a specified criterion, ensuring that every record in the corresponding table is found in the result set. The final syntax is to define the left database and specify the join requirements using the ON clause, followed by selecting the correct table, keywords for right or right outer join, etc. <br>
+		The basic requirement for a join is to specify a row match between two databases or tables. A right join in SQL returns each entry in the adjacent table and matching entries from the other side table. Null values are added to all columns in the left table as there are no results in the left table.<br>
+
+			Syntax<br>
+			SELECT *<br>
+			FROM right_table<br>
+			RIGHT JOIN left_table<br>
+			ON right_table.column_name = left_table.column_name;<br>
+			Where <br>
+			SELECT: Specifies the columns you want to return. This join example selects each column from two tables.<br>
+			 FROM right_table: Points to the correct table where all rows will be retrieved.<br>
+			 RIGHT JOIN left_table: Indicates that you want to join every row in the right field and specify the match type as right outer join to the corresponding row in the left table.<br>
+			 ON right_table.column_name = left_table.column_name: Defines join criteria by specifying which columns on either side of the data set should be applied to match rows.
+            </p>
+            <hr>
+            <p>
+            <b class="bgc">23. What is a full join?</b><br>
+			A full join also known as a full outer join, is used to ensure that no data is lost when joining two tables. In this case, all rows from both tables are returned. If there are no values for a row in the table, they will be represented as NULL values as a result of the SQL join.
+		</p>
+		<hr>
+		<p>
+		<b class="bgc">24. What is a subquery in SQL?</b><br>
+		An SQL subquery is nothing but a query within another query. We use a subquery to retrieve data from two or more tables. A subquery is also often called as an inner query, while a statement containing a subquery is also called an outer select or outer query. We can execute or implement subqueries with the INSERT, SELECT, FROM, WHERE, UPDATE and DELETE statements using operators like =, <, >=,>, <=, IN, BETWEEN, etc.
+		</p>
+		<hr>
+			<p> <b class="bgc">25. What are the types of subqueries?</b><br>
+			Subqueries can be divided into several types based on their use and structure:<br>
+
+			<b>Single-row subqueries:</b><br> 
+			Subqueries that return a single row as output from the original query or parent queryare called single row subqueries. Single-row subqueries are used in an SQL SELECT statement with a HAVING clause, a WHERE clause, or a FROM clause and a comparison operator. 
+
+			<b>Multi-row subqueries:</b> <br>
+			A multi-row subquery returns more or one  rows to outer query . Operators used in single-row subqueries =, <>, >, >=, <, <= cannot be used in multi-row subqueries. As an alternative, other operator should be used. <br>
+			<b>Multi column subqueries:</b><br> 
+				Multiple column values of an inner query compared to multiple column values of an outer query are called multicolumn subqueries in the database.<br>
+				Multi column subqueries allow you to combine repeated WHERE conditions into a single WHERE clause.<br> Column comparisons in a multi-column subquery can be pairwise or unpaired. You can use a subquery to do complex data operations.<br>
+			syntax<br>
+			SELECT * FROM table-name WHERE(COL1,COL2,…………) IN(SELECT COL1,COL2,……. FROM table-name;<br>
+
+			<b>Correlated subqueries:</b><br>
+			A correlated subquery is defined as a subquery that holds a reference to a table that also appears in the outer query.<br>
+
+
+
+			<b>Non-correlated subqueries:</b><br>   
+			A non-correlated subquery is defined as a subquery that can be executed autonomously or independently of an outer query.<br>
+			In correlate subquery a subquery does not depend on an outer query for its results.<br>
+			correlated subqueries are typically used to retrieve a value or set of values used in the WHERE clause or HAVING clause of an outer query.
+
+				
+					</article>
+					<article>
+											
+						<p>				
+						</p>
+					</article>
+					<article>
+											
+						<p>				
+						</p>
+					</article>								
+									<article>
+											
+										<p>				
+
+											</p>
+									</article>
+								
+									<hr>
+								
+											<!-- <div>   commented by me -->
+																
+											<p>
+											Previous Topic:--&gt;&gt;<a href="">.</a>&nbsp;||&nbsp;Next topic:--&gt;&gt;<a href="sql-faq2.html">Next SQL interview Questions.</a><br>||<br>
+											<a href="../account-management-case-study-sql/index.html">Account Management Case Study in SQL</a>
+											</p>
+											<hr>
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>SQL Interview Questions</h2>
+									</header>
+									<ul>
+										<li><a href="../index.html">Home</a></li>
+										<li><a href="../Tutorials/C/historyC.html">History of C</a></li>
+										<li><a href=""></a>
+										</li>
+
+							</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

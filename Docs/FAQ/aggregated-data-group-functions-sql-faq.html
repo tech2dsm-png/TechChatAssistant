@@ -1,0 +1,851 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>Advanced SQL Interview Prep: Deep Dive into Window Functions, ROLLUP, CUBE and HAVING vs WHERE	</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL Window Functions interview, SQL Analytic Functions, SQL CUBE and ROLLUP, SQL HAVING vs WHERE, SQL aggregation performance, calculating median in SQL, SQL Interview scenarios">
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/aggregated-data-group-functions-sql-faq.html" />
+
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script type="application/ld+json">
+			{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/aggregated-data-group-functions-sql-faq.html"
+  },
+  "image": "https://www.sankalandtech.com/images/sankalan1.jpg",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1. What is an aggregate function in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In SQL, an aggregate function is used to perform a calculation on a set of values and return a single result. These functions are especially useful when you want to summarize data—such as finding totals, averages or identifying the highest and lowest values in a dataset. They’re commonly used with the GROUP BY clause to group rows that share the same values in specified columns, making it easier to analyze patterns or trends. Some commonly used aggregate functions include: COUNT(), SUM(), AVG(), MAX(), MIN(). These functions help generate reports, summarize sales data, track performance metrics, and perform other types of business analysis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2. How would you use the COUNT() function to count rows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The COUNT() function in SQL counts the number of rows in a table. COUNT(*) counts all rows including NULLs, while COUNT(column_name) counts only rows where the column is not NULL. For example, COUNT() can tell you how many customers placed an order or how many users are from a specific country."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3. How would you compute the sum of a column with SUM()?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The SUM() function adds all the numbers in a column, such as total sales or salaries. For example, SELECT SUM(salary) FROM employees; returns the total salary of all employees. SUM() ignores NULL values and can be combined with WHERE or GROUP BY to sum specific rows or groups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4. How would you compute the average of a column with AVG()?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The AVG() function calculates the average (mean) value of a numeric column. For example, SELECT AVG(price) FROM products; returns the average product price. AVG() ignores NULLs and can be used with WHERE and GROUP BY to calculate averages for specific rows or groups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5. How do you find the maximum value in a column using MAX()?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MAX() function returns the highest value in a column. For example, SELECT MAX(salary) AS highest_salary FROM employees; shows the highest salary. It can also be used with WHERE and GROUP BY to find max values in subsets or groups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "6. How do you extract the minimum value in a column using MIN()?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MIN() function returns the smallest value in a column. For example, SELECT MIN(salary) FROM employees; returns the lowest salary. It skips NULLs and can be combined with GROUP BY to find minimum values per group."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "7. How do you use GROUP BY to aggregate the data by specific columns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GROUP BY groups rows sharing the same values in one or more columns, allowing aggregate functions like COUNT(), SUM(), AVG(), MAX(), and MIN() to compute values per group. For example, SELECT department_id, AVG(salary) FROM employees GROUP BY department_id; calculates average salary per department."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "8. How would you use HAVING to filter aggregated data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "HAVING filters results after aggregation with GROUP BY, unlike WHERE which filters before grouping. For example, to find departments with average salary above 50,000: SELECT department, AVG(salary) FROM employees GROUP BY department HAVING AVG(salary) > 50000;"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "9. How do you calculate the total of each group using GROUP BY?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use aggregate functions like SUM(), COUNT(), or AVG() with GROUP BY to calculate totals per group. For example, SELECT department_id, SUM(salary) FROM employees GROUP BY department_id; sums salaries per department."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "10. How do you count the number of unique values in a column using COUNT(DISTINCT column_name)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "COUNT(DISTINCT column_name) counts unique non-NULL values in a column. For example, SELECT COUNT(DISTINCT country) FROM customers; returns the number of distinct countries in customers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "11. Can aggregate functions be used with WHERE clause?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, aggregate functions cannot be used directly in WHERE clause. WHERE filters rows before aggregation. To filter aggregated data, use HAVING clause instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "12. What is the difference between WHERE and HAVING?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WHERE filters rows before aggregation happens, while HAVING filters groups after aggregation. For example, WHERE filters raw data, HAVING filters grouped data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "13. How does COUNT(*) differ from COUNT(column_name)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "COUNT(*) counts all rows, including those with NULL values, whereas COUNT(column_name) counts only rows where the column is NOT NULL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "14. Are NULL values counted in aggregate functions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aggregate functions like SUM(), AVG(), MAX(), and MIN() ignore NULL values. COUNT(*) counts all rows including NULLs, but COUNT(column_name) ignores NULLs in that column."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "15. How do you use aggregate functions with multiple columns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can apply aggregate functions on different columns in the same query. For example, SELECT department_id, COUNT(employee_id), AVG(salary) FROM employees GROUP BY department_id;"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "16. Can aggregate functions be nested?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, aggregate functions generally cannot be nested directly inside each other, but you can nest them using subqueries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "17. How do you calculate percentage contribution of a group?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calculate the group's total divided by the grand total using aggregate functions, for example using a subquery or window functions depending on SQL dialect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "18. What is the use of GROUPING SETS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GROUPING SETS allows you to specify multiple GROUP BY clauses in a single query to get aggregated results for different groupings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "19. What is the difference between ROLLUP and CUBE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ROLLUP creates subtotals that roll up from the most detailed level to a grand total. CUBE creates subtotals for all combinations of the grouped columns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "20. Can aggregate functions be used without GROUP BY?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, aggregate functions can be used without GROUP BY to aggregate over the entire result set."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "21. What is the difference between COUNT(1) and COUNT(*)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both COUNT(1) and COUNT(*) count all rows in a table and are generally equivalent, but some databases optimize them differently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "22. How do you calculate the median in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SQL does not have a built-in MEDIAN() function in most databases; you need to use window functions or custom queries to calculate the median."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "23. What are some examples of aggregate functions in PL/SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In PL/SQL, you can use SQL aggregate functions such as COUNT(), SUM(), AVG(), MAX(), MIN() inside your PL/SQL blocks and cursors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "24. Can aggregate functions be used in ORDER BY clause?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, aggregate functions can be used in ORDER BY to sort the grouped results, for example: ORDER BY AVG(salary) DESC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "25. How do you handle NULLs when using aggregate functions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aggregate functions like SUM(), AVG(), MAX(), and MIN() automatically ignore NULLs. To count NULLs, use conditional expressions or CASE statements."
+      }
+    }
+  ]
+}
+
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Aggregated Data and Group Functions in SQL FAQ </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1>SQL Interview Scenarios: Advanced Questions on Aggregation and Analytic Functions	</h1>
+											
+													
+				<hr>
+				<h3>1. What is an aggregate function in SQL?</h3>
+				<p>
+			In SQL, an <strong>aggregate function</strong> is used to perform a calculation on a set of values and return a single result. These functions are especially useful when you want to summarize data—such as finding totals, averages or identifying the highest and lowest values in a dataset.</p><p>
+			They’re commonly used with the <code>GROUP BY</code> clause to group rows that share the same values in specified columns, making it easier to analyze patterns or trends.
+
+			</p>
+			<strong>Some commonly used aggregate functions include:</strong>
+			<ul>
+			  <li><code>COUNT()</code> – Counts the number of rows in a group</li>
+			  <li><code>SUM()</code> – Adds up all the values in a column</li>
+			  <li><code>AVG()</code> – Calculates the average value</li>
+			  <li><code>MAX()</code> – Finds the highest value</li>
+			  <li><code>MIN()</code> – Finds the lowest value</li>
+			</ul>
+			<p>
+			These functions play a key role in generating reports, summarizing sales data, tracking performance metrics, and performing other types of business analysis. Whether you're working with customer orders, employee records, or sales reports, aggregate functions help you make sense of large amounts of data quickly and effectively.</p>
+								<hr>
+				
+				  <h3>2. How would you use the COUNT() function to count rows?</h3>
+				  <p>
+				  The <strong>COUNT()</strong> function in SQL is used to count the number of rows in a table. It's helpful when you want to know how many records exist in a database or how many match a certain condition.
+				  <br><br>
+				  There are two common ways to use it:
+				  
+				    <li><code>COUNT(*)</code> <p> Counts all rows in the table, including those with <code>NULL</code> values.</p></li>
+				    <li><code>COUNT(column_name)</code><p> Counts only the rows where the selected column has a non-<code>NULL</code> value.</p></li>
+				  <p>
+				  For example, you might use COUNT() to find out how many customers placed an order or how many users are from a specific country. It's a simple way to get totals without needing to look at every row manually.
+				</p>
+				<hr>
+		
+  <h3>3. How would you compute the sum of a column with SUM()?</h3>
+  <p>
+  The <strong>SUM()</strong> function in SQL adds up all the numbers in a column. It’s an easy way to find totals, like total sales, salaries or expenses.
+  <br>
+  For example:<br>
+  <code>SELECT SUM(salary) FROM employees;</code><br><br>
+  This gives the total salary of all employees.
+  <br>
+  You can also add conditions to add up only certain rows. For example:<br>
+  <code>SELECT SUM(salary) FROM employees WHERE department = 'Sales';</code><br><br>
+  This adds salaries only for employees in the Sales department.
+  <br>
+  The <strong>SUM()</strong> function ignores <code>NULL</code> values, which means it only adds the numbers that are there and skips missing values.
+  <br>
+  It’s common to use <code>SUM()</code> with <code>GROUP BY</code> to get totals for each group. For example:<br><br>
+  <code>SELECT department, SUM(salary) FROM employees GROUP BY department;</code><br><br>
+  This shows the total salary for each department separately.
+  <br>
+  Remember, <strong>SUM()</strong> only works on columns with numbers. It won’t work on text or date columns.
+  <br>
+  This function is used in reports and money summaries to help businesses understand their data over time or by groups.
+</p>
+			    <hr>
+			    
+
+  <h3>4. How would you compute the average of a column with AVG()?</h3>
+  <p>
+  The <strong>AVG()</strong> function in SQL calculates the average (or mean) value of a numeric column.
+  <br><br>
+  For example:<br>
+  <code>SELECT AVG(price) FROM products;</code><br><br>
+  This query returns the average price of all products in the table.
+  <br><br>
+  Like <strong>SUM()</strong>, the <strong>AVG()</strong> function ignores <code>NULL</code> values, so it only uses the actual numbers when calculating the average.
+  <br><br>
+  You can also use <strong>AVG()</strong> with conditions to find averages for specific groups. For example:<br>
+  <code>SELECT AVG(price) FROM products WHERE category = 'Electronics';</code><br><br>
+  This will give you the average price of only the Electronics products.
+  <br><br>
+  Additionally, <strong>AVG()</strong> works well with <code>GROUP BY</code> to calculate averages for each group. For example:<br>
+  <code>SELECT category, AVG(price) FROM products GROUP BY category;</code><br><br>
+  This shows the average price for each product category separately.
+  <br><br>
+  This function is useful in many situations, such as financial analysis, tracking performance or whenever you want to find the typical value—like the average salary of employees or average customer spending.
+</p>
+		<hr>
+		
+  <h3>5. How do you find the maximum value in a column using MAX()?</h3>
+  <p>
+  The <strong>MAX()</strong> function in SQL helps you find the highest value in a column. It looks through all rows and returns the largest value it finds.
+  <br><br>
+  For example, to get the highest salary in a table, you can write:<br>
+  <code>SELECT MAX(salary) AS highest_salary FROM employees;</code><br><br>
+  This will show the highest salary as <em>highest_salary</em>.
+  <br><br>
+  You can also use conditions to find the max value within certain groups. For instance, to get the highest salary just in job 'IT_PROG':<br>
+  <code>SELECT MAX(salary) FROM salary WHERE job_id = 'IT_PROG';</code><br><br>
+  Another common use is with <code>GROUP BY</code> to find the highest value for each group. For example, to find the highest salary in each department:<br>
+  <code>SELECT department, MAX(salary) AS highest_salary FROM salary GROUP BY department;</code><br><br>
+  You can use <strong>MAX()</strong> on dates too — like finding the most recent order:<br>
+  <code>SELECT MAX(order_date) FROM orders;</code><br><br>
+  Or on text columns, to get the alphabetically last product name:<br>
+  <code>SELECT MAX(product_name) FROM products;</code><br><br>
+  It’s a handy function for reports and data analysis when you want to find top or latest values.
+</p>
+				</article>
+                
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/sql-reporting-group-functions-interview-guide.webp" width="430" height="340" alt="SQL interview questions about aggregate data and group functions with examples">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+									<article>
+										
+  <h3>6. How do you extract the minimum value in a column using MIN()?</h3><p>
+  The <strong>MIN()</strong> function in SQL helps you find the smallest (minimum) value in a column. It's often used when you're working with numeric, date, or even text data and want to identify the lowest value based on the column type.
+  <br><br>
+  For example, to find the lowest salary in a company, you can use:
+  <br><br>
+  <code>SELECT MIN(salary) FROM employees;</code><br><br>
+  This query returns the smallest salary from the <code>employees</code> table.
+  <br><br>
+  The <strong>MIN()</strong> function is very useful in situations where you're looking for:
+  
+    <br>1.The lowest price of a product.
+    <br>2.The earliest order or registration date.
+    <br>3.The smallest quantity sold.
+    <br>4.The alphabetically first name in a list.
+</p>
+<p>
+  It skips any <code>NULL</code> values and only works on the available (non-null) data.
+  <br><br>
+  You can also combine <strong>MIN()</strong> with <code>GROUP BY</code> to find the minimum value within groups. For instance, the lowest salary in each department:
+  <br><br>
+  <code>SELECT department, MIN(salary) FROM employees GROUP BY department;</code><br><br>
+  This function is especially useful in generating business reports, comparisons and performance summaries when identifying the least(minimum) or earliest value matters.
+</p>
+							     	
+							     	<hr>
+								
+  <h3>7. How do you use GROUP BY to aggregate the data by specific columns?</h3>
+  	<p>
+  The <strong>GROUP BY</strong> clause in SQL groups rows that share the same values in one or more columns. This allows you to use aggregate functions like <code>COUNT()</code>, <code>SUM()</code>, <code>AVG()</code>, <code>MAX()</code> and <code>MIN()</code> to calculate values for each group separately.
+  <br><br>
+  For example, to find the average salary for each department, you can write:
+  <br><br>
+  <code>SELECT department_id, AVG(salary) FROM employees GROUP BY department_id;</code>
+  <br><br>
+  This query groups employees by their department and calculates the average salary for each group.
+  <br><br>
+  The <strong>GROUP BY</strong> clause is very useful when you want to create reports or summaries that show data broken down by categories, like sales by region or the total number of orders by customer.
+</p>
+
+						<hr>
+						<h3>8. How would you use HAVING to filter aggregated data?</h3>
+						<p>
+  The <strong>HAVING</strong> clause in SQL is used to filter the results of aggregate functions after the data has been grouped using <code>GROUP BY</code>. Unlike the <code>WHERE</code> clause, which filters rows before grouping, <strong>HAVING</strong> lets you set conditions on aggregated data.
+  <br><br>
+  For example, to find departments where the average salary is greater than 50,000, you can use:
+  <br><br>
+  <code>SELECT department, AVG(salary) FROM employees GROUP BY department HAVING AVG(salary) &gt; 50000;</code>
+  <br><br>
+  This query groups employees by department, calculates the average salary for each and only returns those departments where the average salary exceeds 50,000.
+  <br><br>
+  The <strong>HAVING</strong> clause is especially helpful in reports or data analysis when you want to filter grouped or summarized data based on aggregate values.
+</p>
+				<hr>
+			</article>
+			<article>
+				<h3>9. How do you calculate the total of each group using GROUP BY?</h3>
+				<p>
+  To calculate totals for each group, you use aggregate functions like <code>SUM()</code>, <code>COUNT()</code>, or <code>AVG()</code> along with the <code>GROUP BY</code> clause. First, <code>GROUP BY</code> organizes rows based on the column you choose, then the aggregate functions calculate values for each group.
+  <br><br>
+  For example, to find the total salary for each department, you can write:
+  <br><br>
+  <code>SELECT department_id, SUM(salary) FROM employees GROUP BY department_id;</code>
+  <br><br>
+  This query adds up the salaries of all employees in each department and shows the total salary for every department.
+  <br><br>
+  In this example, <code>GROUP BY</code> groups the rows by department_id and <code>SUM()</code> calculates the total salary within each group.
+  <br><br>
+  Using <code>GROUP BY</code> with aggregate functions is very helpful in generating summarized reports and understanding data trends across different categories.
+  <br>
+  You can also combine it with <code>ORDER BY</code> to sort the results based on the total or any other aggregated value.
+</p>
+			<hr>
+			<h3>10. How do you count the number of unique values in a column using COUNT(DISTINCT column_name)?</h3>
+			<p>
+  The <code>COUNT(DISTINCT column_name)</code> function in SQL counts the number of unique (different) values in a column, ignoring any duplicates. This is useful when you want to know how many distinct entries exist.
+  <br><br>
+  For example, if you want to find out how many unique countries are in the <code>customers</code> table, you can use:
+  <br><br>
+  <code>SELECT COUNT(DISTINCT country) FROM customers;</code>
+  <br><br>
+  This query returns the number of different countries listed in the table.
+  <br><br>
+  <code>COUNT(DISTINCT)</code> is helpful in data analysis to understand diversity or variety in your data, such as counting unique product categories, customer IDs or order types.
+  <br>
+  Keep in mind that NULL values are ignored and won’t be counted as unique.
+</p>
+			<hr>
+			
+  <h3>11. How do you combine aggregate functions with JOIN?</h3><p>
+  You can use aggregate functions together with <code>JOIN</code> in SQL to summarize data from multiple tables. This is helpful when you want to combine related data and then perform calculations like totals or averages.
+  <br><br>
+  For example, if you want to find the total sales made by each employee, you can join the <code>employees</code> table with the <code>sales</code> table and sum the sales amounts:
+  <br><br>
+  <code>SELECT e.name, SUM(s.amount) FROM employees e JOIN sales s ON e.id = s.employee_id GROUP BY e.name;</code>
+  <br><br>
+  This query lists each employee’s name along with their total sales amount.
+  <br><br>
+  Using aggregate functions with JOIN is powerful for creating reports that combine data from different sources to give meaningful insights.
+</p>
+				
+					<hr>
+
+					
+  <h3>12. How do you group data by multiple columns using GROUP BY?</h3><p>
+  You can group data by more than one column by listing multiple columns in the <code>GROUP BY</code> clause. This lets you get aggregated results for each unique combination of values in those columns.
+  <br><br>
+  For example, to find the average salary for each combination of department and job title, you can write:
+  <br><br>
+  <code>SELECT department, job_title, AVG(salary) FROM employees GROUP BY department, job_title;</code>
+  <br><br>
+  This query calculates the average salary for every department and job title pair.
+  <br><br>
+  Grouping by multiple columns is helpful when you want a more detailed analysis, like total sales by both region and salesperson.
+</p>
+					<hr>
+<h3>13. How do you roll aggregates like a cumulative sum or moving averages?</h3>
+<p>
+  Rolling aggregates calculate values over a moving window of rows, such as a cumulative sum or a moving average. These are useful for analyzing trends over time, like running totals or averages that update as you move through the data.
+  <br><br>
+  In SQL, you can use window functions like <code>SUM() OVER()</code> or <code>AVG() OVER()</code> to perform these calculations without grouping the data into fixed groups.
+  <br><br>
+  For example, to get the running total of sales by date, you can use:
+  <br><br>
+  <code>SELECT date, SUM(sales) OVER (ORDER BY date) AS running_total FROM sales;</code>
+  <br><br>
+  This query calculates a cumulative sum of sales ordered by date, showing how total sales grow day by day.
+  <br><br>
+  Similarly, moving averages smooth out short-term fluctuations and can be calculated by specifying a window frame in the <code>OVER()</code> clause.
+  <br><br>
+  Rolling aggregates are powerful for financial reports, time series analysis, and tracking performance trends.
+</p>
+									<hr>
+         						</article> 
+         						
+         						     																	
+									<article>
+										
+  <h3>14. How do you use GROUP BY with date columns to group by year, month, etc.?</h3><p>
+
+  When working with dates, you can group your data by parts of the date like year, month or day. The exact functions to use depend on your database system.<br><br>
+
+  <strong>Oracle:</strong> Use the <code>EXTRACT()</code> function to get parts of the date. For example, to get total sales by year:<br>
+  SELECT EXTRACT(YEAR FROM order_date) AS order_year, SUM(total_amount) FROM orders GROUP BY EXTRACT(YEAR FROM order_date);<br><br>
+  To group by year and month:<br>
+  SELECT EXTRACT(YEAR FROM order_date) AS order_year, EXTRACT(MONTH FROM order_date) AS order_month, SUM(total_amount) FROM orders GROUP BY EXTRACT(YEAR FROM order_date), EXTRACT(MONTH FROM order_date);<br><br>
+
+  <strong>SQL Server:</strong> Use the <code>YEAR()</code> and <code>MONTH()</code> functions. For example, total sales by year:<br>
+  SELECT YEAR(order_date) AS order_year, SUM(total_amount) FROM orders GROUP BY YEAR(order_date);<br><br>
+  And by year and month:<br>
+  SELECT YEAR(order_date) AS order_year, MONTH(order_date) AS order_month, SUM(total_amount) FROM orders GROUP BY YEAR(order_date), MONTH(order_date);<br><br>
+
+  Grouping by date parts lets you analyze your data over specific time frames, such as monthly sales trends or yearly growth.
+</p>
+										<hr>
+						
+
+
+<h3>15. How do I calculate percentages of group sums using aggregation functions?</h3>
+<p>
+  To calculate the percentage contribution of each group to the total, you can use aggregate functions along with simple math. For example, to find what percentage of total sales each department contributes, you can write a query like this:<br><br>
+  
+  SELECT department_id, <br>
+         SUM(sales) / (SELECT SUM(sales) FROM sales) * 100 AS percentage_sales <br>
+  FROM sales <br>
+  GROUP BY department_id;
+  <br><br>
+  This query sums sales by department, then divides each department’s total by the overall sales total and multiplies by 100 to get a percentage. It helps you understand how much each department contributes to total sales.<br><br>
+  This method is useful for reports and dashboards where you want to see the share or weight of each category within the whole dataset.
+</p><hr>
+
+  <h3>16. How can you aggregate data without using GROUP BY with DISTINCT?</h3>
+  <p>
+  The <code>DISTINCT</code> keyword lets you select unique values from a column without grouping rows. For example:<br><br>
+  <code>SELECT DISTINCT department FROM employees;</code><br><br>
+  This query returns a list of unique departments from the employees table.<br><br>
+  However, <code>DISTINCT</code> is not an aggregate function—it simply filters out duplicates. If you want to perform calculations like totals, averages or counts over groups, you generally need to use <code>GROUP BY</code>.<br><br>
+  So, while you can get unique values with <code>DISTINCT</code> to aggregate data meaningfully, it’s best to use aggregate functions combined with <code>GROUP BY</code>.
+</p>
+			</article>
+			<hr>
+			<article>
+				
+  <h3>17. How do you use COUNT() with DISTINCT to count unique values?</h3><p>
+  The <code>COUNT(DISTINCT column_name)</code> function helps you find the number of unique values in a specific column by ignoring duplicates.<br><br>
+  For example:<br>
+  <code>SELECT COUNT(DISTINCT country) FROM customers;</code><br><br>
+  This query counts how many different countries appear in the customers table.<br><br>
+  This is especially useful when you want to understand the diversity or variety in your data — like counting how many unique product categories you have or how many distinct customers made purchases.<br><br>
+  Using <code>COUNT(DISTINCT)</code> gives you a quick and easy way to get insights about uniqueness within your dataset.
+</p>
+				<hr>
+				
+  <h3>18. How to deal with NULL values?</h3><p>
+  In SQL, <code>NULL</code> represents missing or unknown data and can affect the results of aggregate functions like <code>COUNT()</code>, <code>SUM()</code>, and <code>AVG()</code>.<br><br>
+  By default, most aggregate functions ignore <code>NULL</code> values. For example, <code>SUM()</code> and <code>AVG()</code> only consider non-NULL values in their calculations. However, sometimes you may want to replace <code>NULL</code> with a specific value to avoid skewed results.<br><br>
+  You can do this using functions like <code>COALESCE()</code> or <code>IFNULL()</code>. For example:<br><br>
+  <code>SELECT COALESCE(salary, 0) FROM employees;</code><br><br>
+  This query replaces any <code>NULL</code> values in the <code>salary</code> column with 0. This way, when you use aggregate functions like <code>SUM()</code> or <code>AVG()</code> the missing values won’t affect your calculations.<br><br>
+  Handling <code>NULL</code> values properly ensures your data analysis and reports are accurate and meaningful.
+</p>
+				<hr>
+				
+  <h3>19. How do you use GROUP BY with conditional expressions to aggregate data?</h3><p>
+  You can use conditional expressions like <code>CASE</code> inside aggregate functions to apply specific conditions while grouping data.<br><br>
+  For example, if you want to calculate the total sales per region but only include sales amounts greater than 500, you can write:<br><br>
+  
+  SELECT region, <br>
+         SUM(CASE WHEN sales_amount > 500 THEN sales_amount ELSE 0 END) AS total_sales <br>
+  FROM sales <br>
+  GROUP BY region;
+  <br><br>
+  This query adds up sales amounts over 500 for each region. The <code>CASE</code> statement allows you to include only the sales that meet your condition while treating others as zero.<br><br>
+  Using conditional expressions like this gives you more control when summarizing data, making your reports and analysis more precise.
+</p>
+
+				<hr>
+				
+  <h3>20. How do you deal with NULL values when using COUNT() or SUM()?</h3><p>
+  The <code>COUNT()</code> function counts only non-NULL values by default. If you want to count the number of <code>NULL</code> values, you can use a <code>CASE</code> statement.<br><br>
+  For example:<br>
+  SELECT COUNT(CASE WHEN salary IS NULL THEN 1 END) FROM employees;<br><br>
+  This counts how many rows have a <code>NULL</code> value in the <code>salary</code> column.<br><br>
+  Similarly, <code>SUM()</code> ignores <code>NULL</code> values when adding up numbers. If you want to treat <code>NULL</code> as zero in your sum, use the <code>COALESCE()</code> function.<br><br>
+  For example:<br>
+  SELECT SUM(COALESCE(salary, 0)) FROM employees;<br><br>
+  This query adds up all salary values and treats any <code>NULL</code> as 0.<br><br>
+  Handling <code>NULL</code> values correctly ensures your counts and sums reflect the data accurately.
+</p>
+			<hr>
+				
+  <h3>21. How can you use GROUP BY with the CASE statement?</h3><p>
+  You can combine <code>GROUP BY</code> with a <code>CASE</code> statement to group data based on specific conditions.<br><br>
+  For example, if you want to categorize sales as "High" or "Low" based on the sales amount, you could write:<br><br>
+  
+  SELECT <br>
+    CASE WHEN sales_amount > 1000 THEN 'High' ELSE 'Low' END AS sales_category,<br>
+    COUNT(*)<br>
+  FROM sales<br>
+  GROUP BY sales_category;
+  <br><br>
+  This query groups sales into two categories, "High" and "Low," and counts how many sales fall into each category. The <code>CASE</code> statement lets you create custom groupings to better analyze your data.<br><br>
+  Using <code>CASE</code> with <code>GROUP BY</code> is a powerful way to segment and summarize data in meaningful ways.
+</p>
+			<hr>
+			</article>								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			<article>
+				
+  <h3>22. How do you group data by specific time intervals such as weeks or months?</h3><p>
+  To group data by time intervals like weeks or months, you extract parts of the date using date functions such as <code>YEAR()</code>, <code>MONTH()</code>, <code>WEEK()</code>, or <code>DATE_FORMAT()</code> depending on your database.<br><br>
+  For example, to see total sales grouped by year and month, you can use:<br><br>
+  
+    SELECT YEAR(order_date) AS year, MONTH(order_date) AS month, SUM(sales_amount)<br>
+    FROM orders<br>
+    GROUP BY YEAR(order_date), MONTH(order_date);
+ <br><br>
+  This groups your data by year and month, then sums the sales for each group.<br><br>
+  You can apply similar logic to group by weeks or other time periods, depending on what date functions your database supports.
+</p><hr>
+
+  <h3>23. How to calculate the median using SQL aggregate functions?</h3><p>
+  Unlike functions like MIN(), MAX(), or AVG(), SQL doesn’t have a built-in MEDIAN() function in many databases. To calculate the median, you often need to use window functions like <code>ROW_NUMBER()</code> or <code>RANK()</code> to order your data and find the middle value.<br><br>
+  For example, here’s how you can calculate the median salary:<br><br>
+ 
+  WITH ordered_salaries AS (<br>
+  &nbsp;&nbsp;SELECT salary,<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;ROW_NUMBER() OVER (ORDER BY salary) AS row_num,<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;COUNT(*) OVER () AS total_rows<br>
+  &nbsp;&nbsp;FROM employees<br>
+  )<br>
+  SELECT AVG(salary) AS median_salary<br>
+  FROM ordered_salaries<br>
+  WHERE row_num IN (FLOOR((total_rows + 1) / 2), CEIL((total_rows + 1) / 2));
+  <br><br>
+  This query orders the salaries, counts total rows, and then calculates the median by averaging the middle one or two values depending on whether the total count is odd or even.<br><br>
+  Using window functions like these is a common way to get median values in SQL since it’s not directly supported by many database systems.
+</p>
+									
+			</article>
+			<hr>
+			<article>
+				<h3>24. How would you aggregate and summarize data for a hierarchical relationship (like parent/child)?</h3><p>
+  Hierarchical data often appears in parent-child relationships, such as employees and their managers. To summarize this kind of data, you usually use <code>JOIN</code> operations or recursive queries to walk through the hierarchy.<br><br>
+  For example, if you have an <code>employees</code> table with a <code>manager_id</code> column showing who each employee reports to, you can group employees by their managers:<br><br>
+  
+  SELECT manager_id, COUNT(*) AS num_employees<br>
+  FROM employees<br>
+  GROUP BY manager_id;
+  <br><br>
+  This query counts how many employees report to each manager.<br><br>
+  For more complex hierarchies, some databases support recursive queries using <code>WITH RECURSIVE</code> (like PostgreSQL and newer versions of MySQL and SQL Server). These queries allow you to walk through multiple levels of the hierarchy to aggregate data across the entire tree.<br><br>
+  Understanding how to work with hierarchical data is important for reporting structures, bill of materials, or any dataset where items have parent-child relationships.
+</p>
+			</article>
+			<hr>
+			<article>
+				<h3>25. What happens in case of empty groups while summarizing data?</h3>
+				<p>
+  Sometimes, when summarizing data by groups, you might have groups with no matching records. For example, if you want to count employees in each department, some departments might have zero employees.<br><br>
+  To make sure those empty groups still appear in your results (instead of being left out), you can use a <code>LEFT JOIN</code> and replace <code>NULL</code> counts with zero using <code>COALESCE()</code> or <code>IFNULL()</code>.<br><br>
+  For example:<br>
+
+  SELECT departments.department_name, COALESCE(COUNT(employees.employee_id), 0) AS employee_count<br>
+  FROM departments<br>
+  LEFT JOIN employees ON departments.department_id = employees.department_id<br>
+  GROUP BY departments.department_name;
+  <br><br>
+  This query shows all departments, including those with no employees, and displays their employee count as zero.<br><br>
+  Handling empty groups like this ensures your reports accurately reflect all categories, even those without data.
+</p>
+			</article>
+			<hr>
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="conversion-functions-conditional-expressions-sql-faq.html">Conversion Function Conditional Expression FAQ</a> ||&emsp;Next Topic==>
+											<a href="displaying-data-multiple-tables-sql-faq.html">Display Data From Multiple Tables Joins FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="https://www.sankalandtech.com/sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/employee-salary-management-sql/salary-queries-for-interviews-employee-table.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+												</p><hr><p>
+											<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/joins-with-group-by-having.html">Joins With Group by Having</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="https://www.sankalandtech.com/Tutorials/Python/interview-questions/python-tuples-sets-guide.html">Python Topics wise Interview Questions</a>&emsp;
+		<a href="https://www.sankalandtech.com/Tutorials/java-interview-questions/advanced-threads-and-concurrency-in-java-interview-questions-faqs.html"> Java Topics wise Interview Questions</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Inteerview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

@@ -1,0 +1,884 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>Top 24 SQL Interview Questions on Conversion and Conditional Logic</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL conversion functions, SQL FAQ, TO_CHAR SQL, TO_DATE SQL, TO_NUMBER SQL, TO_DATE,TO_NUMBER,CASE statement SQL, DECODE SQL, SQL interview questions, SQL for beginners, SQL functions examples">
+		
+		<meta name="description" content="Master SQL conversion and conditional logic with 24 essential FAQs, Cover CAST,CONVERT,CASE,COALESCE and with more examples"/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/conversion-functions-conditional-expressions-sql-faq.html"/>
+
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "name": "Comprehensive FAQ on SQL Conversion Functions and Conditional Expressions",
+  "description": "Discover the power of single-row functions in SQL to customize output. Learn FAQs on UPPER(), LOWER(), ROUND(), TO_DATE(), and other essential SQL functions. Perfect for interview prep and practical use.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/conversion-functions-conditional-expressions-sql-faq.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "SankalanTech"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SankalanTech",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.sankalandtech.com/images/sankalan1.jpg"
+    }
+  },
+  "datePublished": "2024-07-29T00:00:00+00:00",
+  "dateModified": "2024-07-29T00:00:00+00:00",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1. What is SQL's TO_CHAR() function? How do you use it to format dates and numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SQL's TO_CHAR() function is primarily used in Oracle to take a date, number or timestamp and return it as a formatted string. You use this function when you want to present dates or numeric values in a specific format. You can clearly define the format b for example, the year-month-day format while usingYYYY-MM-DD. Numbers are converted to_char() with decimal places and commas at thousands place even after the addition of currency symbols. Very good to use when using in reports or where number must be stored or printed out in specific string format. It is often used for formatting the appearance of dates or numeric values in reports or output.<br><b>Oracle example:</b><br>SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD') AS formatted_date FROM dual; The query will return the current date in the formatYYYY-MM-DD. The function can also be used to format numbers with specific decimal places or rounding.<br>Note for MySQL/PostgreSQL/SQL Server:<br>• MySQL uses DATE_FORMAT() for date formatting.<br>• PostgreSQL uses TO_CHAR() too, and supports similar date formatting functions.<br>• SQL Server uses formatting for date and numbers with either format() or convert()."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2. How do you use the TO_NUMBER() function in SQL? Provide an example.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The TO_NUMBER() function in Oracle is used to convert a string, date or other data types into a numeric value. It is helpful when you want to perform mathematical operations on data that may not be stored in a numeric format. For instance, if you have a column that stores numerical values in text format, like '1234' stored as a string you might use TO_NUMBER() for converting that value into an actual numeric type for calculations. You would use it in the situation where data is presented as strings but needs to be treated as numbers when doing addition, subtraction, multiplication or division operations.<br><b>Example (Oracle)</b><br>SELECT TO_NUMBER('1234') AS converted_number FROM dual;<br>This query takes the string '1234' and converts it to a number 1234 to be used in any kind of mathematical operations.<br>For MySQL/PostgreSQL/SQL Server:<br>• In MySQL and PostgreSQL, one may use CAST() or CONVERT() for this same effect.<br>• For SQL Server, the type conversions are done by the CAST() or CONVERT() functions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3. What is the purpose of the TO_DATE() function and how does it convert a string into a date format?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The TO_DATE() function in Oracle is used to convert a string or character value into a date format. It's especially useful when dealing with date values stored as strings in non-standard formats. This function requires a date format mask, which defines the expected structure of the date string. For instance, the date '15-08-2024' can be input as an actual DATE with the format 'DD-MM-YYYY'. This helps SQL in making a query while dealing with dates without confusions. Otherwise, using date-specific functions such as sorting or filtering is quite impossible if these kinds of strings are not converted to appropriate date formats.<br>Oracle example:<br>SELECT TO_DATE('15-08-2024', 'DD-MM-YYYY') AS formatted_date FROM dual<br>;That will convert the string '15-08-2024' to the actual date 15-Aug-2024.<br>Note for MySQL/PostgreSQL/SQL Server:<br>In MySQL, the equivalent is STR_TO_DATE().<br>In PostgreSQL, use TO_DATE(). It works similarly.<br>SQL Server CONVERT() can also be used for similar functionality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4. What is the function REGEXP_LIKE() used in Oracle? How do you implement it to validate data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The REGEXP_LIKE() function performs pattern matching against a character string using regular expressions. Given a character string, it returns a binary value (TRUE or FALSE) indicating whether the input matches the pattern. This is one of the most efficient means to validate data especially in those situations when you require confirmation of the input with the expected format of such items as a telephone number, an email or zip code. It proves quite handy in more complicated verification processes which cannot be compared or searched using mere strings or LIKE operators.<br><b>Oracle:</b><br>SELECT employee_id<br>FROM employees<br>WHERE REGEXP_LIKE(phone_number, '^\\d{3}-\\d{3}-\\d{4}');<br>This is a check to see whether the phone_number column matches a U.S. phone number pattern (such as 123-456-7890).<br>Note for MySQL/PostgreSQL/SQL Server:<br>•MySQL uses REGEXP.<br>•PostgreSQL uses ~ or SIMILAR TO.<br>•SQL Server uses PATINDEX() for regular expression-like pattern matching."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5. How does the LISTAGG() function work in SQL? Give an example of its use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Oracle LISTAGG() is a function that aggregates several values from multiple rows in one string. It puts values from a specified column into one string which is separated by a defined delimiter. This function may be used when you would like to combine data from some rows into one readable value. For example, it can be used to combine employee names from the same department into a comma-separated list. The LISTAGG() allows representing aggregated data in the text form without complicated joins or subqueries.<br><b>Oracle:</b><br>SELECT department_id, LISTAGG(employee_name, ', ') WITHIN GROUP (ORDER BY employee_name) AS employees<br>FROM employees<br>GROUP BY department_id;<br>In this query, employees will be grouped by their departments and their names will appear separated by commas.<br>MySQL/PostgreSQL/SQL Server:<br>•MySQL uses GROUP_CONCAT().<br>•PostgreSQL uses STRING_AGG().<br>•SQL Server uses STRING_AGG() from SQL Server 2017 onward."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "6. How does CAST() function work in SQL? Give an example of how to use it.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CAST() function in SQL is used to convert one data type into another. This function is mostly used to ensure that data is in the right format for comparison, calculation or storage. For instance, you may want to convert a string of numeric characters into an integer to do arithmetic operations. CAST() is part of the ANSI SQL standard so it is supported in all major database systems and is therefore a portable solution for data type conversions.<br><b>Oracle</b><br>SELECT CAST('2024-08-15' AS DATE) AS converted_date FROM dual;<br>The above statement converts the string '2024-08-15' into DATE format and allows date-related operations.<br>MySQL/PostgreSQL/SQL Server<br>• MySQL/PostgreSQL/SQL Server all support CAST() for type conversion.<br>• SQL Server also has CONVERT() which provides additional formatting options for date conversions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "7. How would you use the TO_CHAR() and TO_NUMBER() functions together to convert a date to a number format in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oracle provides you with TO_CHAR() and TO_NUMBER() functions that you could use in combination with one another to convert a date into a string first and then the string into a numeric value. It's very useful when you would like to represent a date as a number to some calculation or comparison. You may want to have the date converted intoYYYY-MM-DD format and treated afterwards as a number to do sorting or arithmetic operations on it.<br>Oracle example:<br>SELECT TO_NUMBER(TO_CHAR(SYSDATE, 'YYYY-MM-DD')) AS numeric_date FROM dual;<br>This will format the current date into a string in the format ofYYYY-MM-DD, which can then be cast back to a number.<br>MySQL/PostgreSQL/SQL Server notes<br>• MySQL and PostgreSQL: Use DATE_FORMAT() and CAST().<br>• SQL Server: Use CONVERT() and CAST()."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "8. What is the purpose of the DECODE() function in SQL? How can it be used for conditional logic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The DECODE() function in SQL (particularly in Oracle) is applied to implement conditional logic in queries, like the IF or CASE statements in other programming languages. It compares an expression with a set of values and returns a corresponding result for the matched value. If no match is found, it defaults to a given value. This is widely used to form 'if-then' conditions in SQL queries. The function serves to ease the complexity of queries in that one will not be required to make use of complex CASE statements or nested IF conditions. For instance, DECODE() is used to make status codes more readable descriptions.<br><b>Example (Oracle):</b><br>SELECT employee_id, DECODE(department_id, 10, 'HR', 20, 'IT', 'Other') AS department_name FROM employees;<br>This query checks department_id and returns a custom value ('HR', 'IT', or 'Other') depending on the department.<br>MySQL/PostgreSQL/SQL Server Note:<br>• In MySQL/PostgreSQL, one uses CASE expressions for this sort of conditional logic<br>• SQL Server also supports CASE expressions, delivering similar functionality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "9. What is JSON_ARRAYAGG() in SQL and how to use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JSON_ARRAYAGG() is an aggregate function in SQL for the newer versions of Oracle, MySQL, and PostgreSQL. It takes multiple rows of data and returns them as a JSON array. This function is mainly applied whenever you need to convert results from a query to a JSON array format. This is very helpful when using RESTful APIs and applications and where data needs to be returned as a single JSON object that can be processed. As part of SQL's overall support for working with JSON data types, it returns results in a structured JSON.<br>Oracle Example:<br>SELECT department_id, JSON_ARRAYAGG(employee_name) AS employee_names FROM employees<br>GROUP BY department_id;<br>It groups employee names into an array of JSON sorted by department.<br>MySQL/PostgreSQL/SQL Server Notes<br>• MySQL uses JSON_ARRAYAGG().<br>• PostgreSQL uses JSON_AGG().<br>• SQL Server uses FOR JSON PATH to return results as JSON.<br>"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "10. How do you think the EXTRACT() function in SQL works? Provide an example of how you could use it to extract a certain part of a date.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SQL uses the EXTRACT() function to fetch a particular part of a date or time. It lets you extract year, month, day, hour, minute or even seconds from a date-time value. This is particularly handy when you need to extract or perform some operations where you are filtering or looking for specific parts of the date like all records by a certain year or by a certain month. This function can be used with either DATE, TIME or even TIMESTAMP columns.<br>Oracle example:<br>SELECT EXTRACT(YEAR FROM SYSDATE) AS current_year FROM dual;<br>Note: This would return all the year parts of the actual system date from SYSDATE.<br>Note for MySQL/PostgreSQL/SQL Server:<br>• The MySQL equivalent function is YEAR(), MONTH(), or DAY().<br>• Both PostgreSQL and SQL Server support EXTRACT()."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "11. What is SQL COLLECT() function? How do you use it to collect data into a collection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oracle's SQL COLLECT() function collects multiple rows of data into a collection or nested table. It's extremely useful if you have a need to group related rows into a structured collection that can then be used further for manipulation or other types of processing. It returns a collection type, thus it allows holding multiple values within a single variable. It's very frequently used whenever dealing with Oracle collections or any operation requiring nested data.<br>Oracle Example:<br>SELECT department_id, COLLECT(employee_name) AS employee_names FROM employees<br>GROUP BY department_id;<br>This query groups employee names by department and returns the results as a collection of names for each department.<br>Note for MySQL/PostgreSQL/SQL Server:<br>• MySQL and PostgreSQL do not directly support COLLECT(). In those systems, similar results can be achieved using ARRAY_AGG() or GROUP_CONCAT().<br>• SQL Server has no COLLECT() function but provides FOR XML PATH and STRING_AGG() for collecting data to a collection-like format."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "12. Describe the REPLACE() function in SQL. Provide an example where you replace part of the string.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The REPLACE() function in SQL is used to search for a substring within a string and replace it with a new substring. It is a very versatile function commonly used to clean data, modify strings or even format text by replacing specific characters or words. This function is case-sensitive so the exact match of characters is replaced. It's especially useful in data transformation and string manipulation tasks.<br>Example (Oracle):<br>SELECT REPLACE('Hello, World!', 'World', 'Oracle') AS new_string FROM dual;<br>This will replace 'World' with 'Oracle': Hello, Oracle!<br>This is specific for MySQL/PostgreSQL/SQL Server:<br>• All systems support the function: there is no change in the way it works in syntax neither."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "13. How CAST() function used in SQL to change the data type?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CAST() function of SQL is used to change from one data type to another. A common use of the function, because you may need to alter it for comparison, calculation or a variety of operations that you can run on the data. This could be converting string into number so that a math operation can be done or number into string in order to be output or displayed in a specific fashion.<br>Example (Oracle):<br>SELECT CAST('1234' AS NUMBER) AS cast_number FROM dual;<br>This will cast the string '1234' into a number.<br>Note for MySQL/PostgreSQL/SQL Server:<br>• The CAST() works similarly in MySQL and PostgreSQL.<br>•SQL Server also supports CAST() and CONVERT() for type conversions, with CONVERT() offering more format control for date and time conversions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "14. How would you use XMLAGG() in SQL to aggregate XML data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SQL aggregation function that aggregates multiple XML rows to a single document is referred to as the XMLAGG() function. When you need to integrate several single XML fragments to a very large single document, which is mostly essential in your work when applying XML in databases, XMLAGG() functions perform this for you based on the used delimiter or the specified structure. It also helps preserve the format for the purpose of integrating those pieces to form the one single XML document.<br>Example (Oracle):<br>SELECT department_id, XMLAGG(XMLELEMENT(NAME employee, employee_name)).getClobVal() AS employees_xml FROM employees<br>GROUP BY department_id;<br>This query groups employee names into an XML format.<br>Note for MySQL/PostgreSQL/SQL Server:<br>•MySQL doesn't have XMLAGG(), but XML functions like GROUP_CONCAT() or CONCAT() can be used in similar scenarios.<br>•PostgreSQL supports XMLAGG(), which works similarly.<br>•SQL Server uses FOR XML PATH to achieve similar XML aggregation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "15. What is the purpose of the TO_CHAR() function in SQL and how can it be used to format numbers or dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The TO_CHAR() function in SQL is used to convert a value (such as a date, number or timestamp) into a formatted string. This function is useful especially when you want to print numbers or dates in a certain format, for example, dates in the DD-MM-YYYY format or conversion of numbers with certain decimal places. You can set up your output format as needed. You can output dates as the year only or the month only. You can output numbers as currency or as a percentage.<br>Example (Oracle):<br>SELECT TO_CHAR(SYSDATE, 'DD-MM-YYYY') AS formatted_date FROM dual;<br>This statement converts the system date to the format DD-MM-YYYY.<br>Note for MySQL/PostgreSQL/SQL Server:<br>•MySQL uses DATE_FORMAT() function for the same purpose.<br>•PostgreSQL uses TO_CHAR() as in Oracle.<br>•SQL Server uses FORMAT() for formatting dates and numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "16. What does SQL's TO_NUMBER() function do and how does it work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SQL TO_NUMBER() function is applied when a character or any other type of data needs to be converted to a numeric number. For example, in some computations you have a variable represented as text but would still like to execute certain computations with such data while sometimes your data comes in as a mixture of different types. This function can further format the string, dealing with decimal, currency symbols or commas in the input string to ensure that the string value was correctly converted into a number to perform mathematical operations on it.<br>Example (Oracle):<br>SELECT TO_NUMBER('1234.56', '9999.99') AS converted_number FROM dual;<br>This statement converts the string '1234.56' into a numeric value.<br>Notice for MySQL/PostgreSQL/SQL Server:<br>•CAST() or CONVERT() could be used for numeric casting in MySQL.<br>• PostgreSQL supports CAST() to convert strings to numbers.<br>• SQL Server uses CAST() or CONVERT() for the same purpose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "17. What is the SQL TO_DATE() function and how does it convert a character string into a date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The SQL TO_DATE() function converts a string into a date format. It can be very helpful when the data is stored as text but needs to be treated as a date for further processing, like comparing or calculating dates. You can specify the format of an input string to ensure that the string is read and turned into the desired date format. The TO_DATE() function is often used when bringing in or cleaning data that has been imported from a source outside of your program where date formats may vary.<br>Oracle<br>SELECT TO_DATE('2024-11-01', 'YYYY-MM-DD') AS converted_date FROM dual;<br>In this query, the string '2024-11-01' is transformed into a date format.<br>Note for MySQL/PostgreSQL/SQL Server:<br>STR_TO_DATE() is available in MySQL.<br>•PostgreSQL uses TO_DATE() with similar syntax.<br>•SQL Server uses CONVERT() for date conversions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "18. How do you make use of the LISTAGG() function in SQL and when is it valuable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The function LISTAGG() SQL aggregates multiple rows of information into a single string and it is separated by using a specified delimiter. Especially when you want to accumulate values from different rows for individual outputs. For instance, when you want to list all the names of employees in a department or all product names in a category, LISTAGG() comes in handy as it will help you do this aggregation in an efficient manner. It is also widely used in reporting and generating comma-separated lists.<br>Oracle<br>SELECT department_id, LISTAGG(employee_name, ', ') WITHIN GROUP (ORDER BY employee_name) AS employees_list FROM employees<br>GROUP BY department_id; <br>This statement groups employee names by department in a comma-separated list.<br>MySQL/PostgreSQL/SQL Server<br>•MySQL achieves the same functionality with GROUP_CONCAT().<br>•PostgreSQL uses STRING_AGG().<br>•SQL Server achieves similar string aggregation with STRING_AGG()."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "19. What is the SQL REGEXP_REPLACE() function and how does it work with pattern-based replacements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The REGEXP_REPLACE() function in SQL is used for pattern-based string replacement using regular expressions. It allows you to search for a specific pattern in a string and replace it with a new value. It may be used for text-data cleaning or transformation. Its function can be used for deletion of unwanted characters, replace certain words and formatting according to complex patterns in a string and thus is very powerful when a series of data manipulation needs to be done.<br>Example(Oracle):<br>SELECT REGEXP_REPLACE('abc123xyz', '\\d', '#') AS replaced_string FROM dual;<br>This statement replaced all digits in the character string 'abc123xyz' with # so it returns 'abc###xyz'.<br>Note for MySQL/PostgreSQL/SQL Server:<br>•MySQL supports pattern-based replacement using REGEXP_REPLACE().<br>•PostgreSQL supports REGEXP_REPLACE() with similar functionality.<br>•SQL Server supports TRANSLATE() and PATINDEX() for pattern-based replacements, though it does not natively support REGEXP_REPLACE()."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "20. What is SQL CAST() function? How is it different from the CONVERT() function?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CAST() function in SQL takes one data type and gives another data type. That is why it is quite often used for converting some data type in order to conduct operations such as mathematic calculations, concatenation or comparison. The main distinction between CAST() and CONVERT() functions is found primarily in specific implementations by separate databases. While CAST() is an ANSI SQL standard and has the same syntax everywhere, CONVERT() is specific to SQL Server and offers more flexibility in formatting especially in date/time conversions.<br>Example (Oracle):<br>SELECT CAST('2024' AS NUMBER) AS converted_number FROM dual;<br>This statement converts the string '2024' into a number.<br>Note for MySQL/PostgreSQL/SQL Server:<br>•MySQL and PostgreSQL use CAST() for type conversions.<br>•SQL Server supports both CAST() and CONVERT(), but CONVERT() has more flexibility in date formats."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "21. How would you use the TO_CHAR() function to print a numeric value with commas for thousands?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SQL TO_CHAR() function is used to format numeric values in a specific way. You can include adding commas for thousands, for example. It's very helpful when numbers need to be presented in an understandable manner like reports or user interfaces. The format mask you want can be included in the TO_CHAR() function to determine the look of the number. It's more presentable and clear, especially when the numbers are large.<br>Example (Oracle):<br>SELECT TO_CHAR(1234567.89, '9,999,999.99') AS formatted_number FROM dual;<br>The query formats numbers 1234567.89 as 1,234,567.89.<br>MySQL/PostgreSQL/SQL Server Note:<br>•MySQL uses FORMAT() for the same formatting.<br>•PostgreSQL uses TO_CHAR() with the same syntax as Oracle.<br>•SQL Server uses FORMAT() to apply formatting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "22. Explain the SQL DECODE() function and how it can be used in conditional statements.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The SQL DECODE() function performs IF-ELSE logic of a query in a neat and tidy format. This function compares an expression against a list of values and it returns the matched value for the first matched value. It will return the default value if no value is matched. The DECODE() function can be very useful to convert numeric codes into meaningful text labels or even to perform conditional logic straight within SQL queries thus avoiding the need to fallback to CASE statements or added logic layers.<br>Oracle Syntax<br>SELECT employee_id, DECODE(department_id, 10, 'HR', 20, 'IT', 'Other') AS department_name FROM employees;<br>This statement will return 'HR' when department_id is 10 and 'IT' when it is 20 and will return 'Other' otherwise for all other department_ids.<br>Note for MySQL/PostgreSQL/SQL Server<br>•MySQL and PostgreSQL do not support DECODE() but can use CASE WHEN for similar functionality.<br>•SQL Server supports CASE as the primary method for conditional logic.<br>"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "23. What is the EXTRACT() function in SQL and how does it extract parts of a date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The EXTRACT() function in SQL extracts specific components of a date such as year, month, day, hour, minute or second. This is useful when you want to analyze or compare specific parts of a date. Perhaps you might want to get all orders that were made in some certain month or determine the ages of people based on a date of birth. In this case, the date components can be accessed in a query directly with help of the EXTRACT() function.<br>Example (Oracle):<br>SELECT EXTRACT(YEAR FROM hire_date) AS hire_year FROM employees;<br>This query fetches the year from hire_date column.<br>Note for MySQL/PostgreSQL/SQL Server:<br>•MySQL utilizes YEAR(), MONTH() and DAY() to extract date's portion.<br>•PostgreSQL does support EXTRACT() too with very much similarity to Oracle<br>• SQL Server uses DATEPART() to extract any of date's components."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "24. How does CAST() differ from CONVERT() in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CAST() and CONVERT() functions are used to change the data type of any field to another. CAST() is an ANSI SQL standard which most database systems have the same implementation for while CONVERT() is SQL Server specific that gives extra functionality like date time formatting in its output. CAST() is generally for simple type conversions and CONVERT() is more versatile especially with date and string conversions in SQL Server.<br>Use Case (SQL Server):<br>SELECT CAST('2024-11-01' AS DATETIME) AS converted_datetime FROM dual;<br>This is how you convert a string to DATETIME.<br>Note for MySQL/PostgreSQL/SQL Server<br>• In MySQL you should use CAST() or CONVERT() depending on the function to be used.<br>•PostgreSQL uses CAST() however does not support CONVERT()<br>• SQL Server supports both, and CONVERT() offers many more formatting options."
+      }
+    }
+  ]
+}
+</script>
+		
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> SQL Conversion Functions  Interview questions SQL </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 class="bgc">24 Most Asked SQL Qquestions on Conversion Function and Conditional Expression</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What is SQL's TO_CHAR() function? How do you use it to format dates and numbers?</b><br>			 
+				SQL's TO_CHAR() function is primarily used in Oracle to take a date, number or timestamp and return it as a formatted string. You use this function when you want to present dates or numeric values in a specific format. You can clearly define the format b for example, the year-month-day format while using YYYY-MM-DD. Numbers are converted to_char() with decimal places and commas at thousands place even after the addition of currency symbols. Very good to use when using in reports or where number must be stored or printed out in specific string format. It is often used for formatting the appearance of dates or numeric values in reports or output.<br>
+				<b>Oracle example:</b><br><br>
+				SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD') AS formatted_date FROM dual;<br>
+				The query will return the current date in the format YYYY-MM-DD. The function can also be used to format numbers with specific decimal places or rounding.<br>
+				Note for MySQL/PostgreSQL/SQL Server:<br>
+				• MySQL uses DATE_FORMAT() for date formatting.<br>
+				• PostgreSQL uses TO_CHAR() too, and supports similar date formatting functions.<br>
+				• SQL Server uses formatting for date and numbers with either format() or convert().
+			
+
+				
+					</p>
+					<hr>
+					<p>
+					<b >2.How do you use the TO_NUMBER() function in SQL? Provide an example.</b></br>
+					 
+				The TO_NUMBER() function in Oracle is used to convert a string, date or other data types into a numeric value. It is helpful when you want to perform mathematical operations on data that may not be stored in a numeric format. For instance, if you have a column that stores numerical values in text format, like '1234' stored as a string you might use TO_NUMBER() for converting that value into an actual numeric type for calculations. You would use it in the situation where data is presented as strings but needs to be treated as numbers when doing addition, subtraction, multiplication or division operations.<br>
+				<b>Example (Oracle)</b><br><br>
+				SELECT TO_NUMBER('1234') AS converted_number FROM dual;<br><br>
+				This query takes the string '1234' and converts it to a number 1234 to be used in any kind of mathematical operations.<br>
+				For MySQL/PostgreSQL/SQL Server:<br>
+				• In MySQL and PostgreSQL, one may use CAST() or CONVERT() for this same effect.<br>
+				• For SQL Server, the type conversions are done by the CAST() or CONVERT() functions.
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >3.What is the purpose of the TO_DATE() function and how does it convert a string into a date format?</b><br>				
+				The TO_DATE() function in Oracle is used to convert a string or character value into a date format. It's especially useful when dealing with date values stored as strings in non-standard formats. This function requires a date format mask, which defines the expected structure of the date string. For instance, the date '15-08-2024' can be input as an actual DATE with the format 'DD-MM-YYYY'. This helps SQL in making a query while dealing with dates without confusions. Otherwise, using date-specific functions such as sorting or filtering is quite impossible if these kinds of strings are not converted to appropriate date formats.<br>
+				Oracle example:</p><p>
+				SELECT TO_DATE('15-08-2024', 'DD-MM-YYYY') AS formatted_date FROM dual;</p><p>
+				That will convert the string '15-08-2024' to the actual date 15-Aug-2024.<br>
+				Note for MySQL/PostgreSQL/SQL Server:<br>
+				In MySQL, the equivalent is STR_TO_DATE().<br>
+				In PostgreSQL, use TO_DATE(). It works similarly.<br>
+				SQL Server CONVERT() can also be used for similar functionality.
+
+
+				   </p>
+			    <hr>
+			    <p>
+			    <b >4.What is the function REGEXP_LIKE() used in Oracle? How do you implement it to validate data?</b><br>
+
+				The REGEXP_LIKE() function performs pattern matching against a character string using regular expressions. Given a character string, it returns a binary value (TRUE or FALSE) indicating whether the input matches the pattern. This is one of the most efficient means to validate data especially in those situations when you require confirmation of the input with the expected format of such items as a telephone number, an email or zip code. It proves quite handy in more complicated verification processes which cannot be compared or searched using mere strings or LIKE operators.<br><br>
+				<b>Oracle:</b><br>
+				SELECT employee_id<br>
+				FROM employees<br>
+				WHERE REGEXP_LIKE(phone_number, '^\\d{3}-\\d{3}-\\d{4}');<br><br>
+				This is a check to see whether the phone_number column matches a U.S. phone number pattern (such as 123-456-7890).<br>
+				Note for MySQL/PostgreSQL/SQL Server:<br>
+				•MySQL uses REGEXP.<br>
+				•PostgreSQL uses ~ or SIMILAR TO.<br>
+				•SQL Server uses PATINDEX() for regular expression-like pattern matching.
+
+				
+		</p>
+		<hr>
+		<p>
+		<b >5.How does the LISTAGG() function work in SQL? Give an example of its use?</b><br>
+		
+			The Oracle LISTAGG() is a function that aggregates several values from multiple rows in one string. It puts values from a specified column into one string which is separated by a defined delimiter. This function may be used when you would like to combine data from some rows into one readable value. For example, it can be used to combine employee names from the same department into a comma-separated list. The LISTAGG() allows representing aggregated data in the text form without complicated joins or subqueries.<br>
+			<br><b>Oracle:</b><br>
+			SELECT department_id, LISTAGG(employee_name, ', ') WITHIN GROUP (ORDER BY employee_name) AS employees
+			FROM employees<br>
+			GROUP BY department_id;<br><br>
+			In this query, employees will be grouped by their departments and their names will appear separated by commas.<br>
+			MySQL/PostgreSQL/SQL Server:<br>
+			•MySQL uses GROUP_CONCAT().<br>
+			•PostgreSQL uses STRING_AGG().<br>
+			•SQL Server uses STRING_AGG() from SQL Server 2017 onward.
+
+
+
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/sql-conversion-functions-conditional-expressions.jpg" width="430" height="340" alt="SQL interview questions on conversions and conditional expre with 24 FAQs">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.How does CAST() function work in SQL? Give an example of how to use it.</b><br>
+
+									The CAST() function in SQL is used to convert one data type into another. This function is mostly used to ensure that data is in the right format for comparison, calculation or storage. For instance, you may want to convert a string of numeric characters into an integer to do arithmetic operations. CAST() is part of the ANSI SQL standard so it is supported in all major database systems and is therefore a portable solution for data type conversions.<br>
+									<br><b>Oracle</b><br>
+									SELECT CAST('2024-08-15' AS DATE) AS converted_date FROM dual;<br><br>
+									The above statement converts the string '2024-08-15' into DATE format and allows date-related operations.<br>
+									MySQL/PostgreSQL/SQL Server<br>
+									• MySQL/PostgreSQL/SQL Server all support CAST() for type conversion.<br>
+									• SQL Server also has CONVERT() which provides additional formatting options for date conversions.
+
+
+
+							     	
+								</p><hr>
+								<p>
+								<b >7.How would you use the TO_CHAR() and TO_NUMBER() functions together to convert a date to a number format in SQL?</b><br>
+								Oracle provides you with TO_CHAR() and TO_NUMBER() functions that you could use in combination with one another to convert a date into a string first and then the string into a numeric value. It's very useful when you would like to represent a date as a number to some calculation or comparison. You may want to have the date converted into YYYY-MM-DD format and treated afterwards as a number to do sorting or arithmetic operations on it.<br>
+								<br>Oracle example:<br>
+								SELECT TO_NUMBER(TO_CHAR(SYSDATE, 'YYYY-MM-DD')) AS numeric_date
+								FROM dual;<br><br>
+								This will format the current date into a string in the format of YYYY-MM-DD, which can then be cast back to a number.<br>
+								MySQL/PostgreSQL/SQL Server notes<br>
+								• MySQL and PostgreSQL: Use DATE_FORMAT() and CAST().<br>
+								• SQL Server: Use CONVERT() and CAST().
+
+
+								
+
+
+						<hr>
+						<p>
+						<b >8.What is the purpose of the DECODE() function in SQL? How can it be used for conditional logic?</b><br>
+
+							The DECODE() function in SQL (particularly in Oracle) is applied to implement conditional logic in queries, like the IF or CASE statements in other programming languages. It compares an expression with a set of values and returns a corresponding result for the matched value. If no match is found, it defaults to a given value. This is widely used to form "if-then" conditions in SQL queries. The function serves to ease the complexity of queries in that one will not be required to make use of complex CASE statements or nested IF conditions. For instance, DECODE() is used to make status codes more readable descriptions.<br>
+							<br><b>Example (Oracle):</b><br>
+							SELECT employee_id, DECODE(department_id, 10, 'HR', 20, 'IT', 'Other') AS department_name
+							FROM employees;<br><br>
+							This query checks department_id and returns a custom value ('HR', 'IT', or 'Other') depending on the department.<br>
+							MySQL/PostgreSQL/SQL Server Note:<br>
+							• In MySQL/PostgreSQL, one uses CASE expressions for this sort of conditional logic<br>
+							• SQL Server also supports CASE expressions, delivering similar functionality.
+
+
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.What is JSON_ARRAYAGG() in SQL and how to use it?</b><br>
+						
+					JSON_ARRAYAGG() is an aggregate function in SQL for the newer versions of Oracle, MySQL, and PostgreSQL. It takes multiple rows of data and returns them as a JSON array. This function is mainly applied whenever you need to convert results from a query to a JSON array format. This is very helpful when using RESTful APIs and applications and where data needs to be returned as a single JSON object that can be processed. As part of SQL's overall support for working with JSON data types, it returns results in a structured JSON.<br>
+					<br>Oracle Example:<br>
+					SELECT department_id, JSON_ARRAYAGG(employee_name) AS employee_names
+					FROM employees<br>
+					GROUP BY department_id;<br><br>
+					It groups employee names into an array of JSON sorted by department.<br>
+					MySQL/PostgreSQL/SQL Server Notes<br>
+					• MySQL uses JSON_ARRAYAGG().<br>
+					• PostgreSQL uses JSON_AGG().<br>
+					• SQL Server uses FOR JSON PATH to return results as JSON.<br>
+
+
+					
+				
+			</p>
+			<hr>
+			<p>
+				<b >10.How do you think the EXTRACT() function in SQL works? Provide an example of how you could use it to extract a certain part of a date.</b><br>
+				SQL uses the EXTRACT() function to fetch a particular part of a date or time. It lets you extract year, month, day, hour, minute or even seconds from a date-time value. This is particularly handy when you need to extract or perform some operations where you are filtering or looking for specific parts of the date like all records by a certain year or by a certain month. This function can be used with either DATE, TIME or even TIMESTAMP columns.<br>
+				<br>Oracle example:<br>
+				SELECT EXTRACT(YEAR FROM SYSDATE) AS current_year
+				FROM dual;<br><br>
+				Note: This would return all the year parts of the actual system date from SYSDATE.<br>
+				Note for MySQL/PostgreSQL/SQL Server:<br>
+				• The MySQL equivalent function is YEAR(), MONTH(), or DAY().<br>
+				• Both PostgreSQL and SQL Server support EXTRACT().										
+			</p>
+			<hr>
+			<p>
+				<b >11.What is SQL COLLECT() function? How do you use it to collect data into a collection?</b><br>
+
+				Oracle's SQL COLLECT() function collects multiple rows of data into a collection or nested table. It's extremely useful if you have a need to group related rows into a structured collection that can then be used further for manipulation or other types of processing. It returns a collection type, thus it allows holding multiple values within a single variable. It's very frequently used whenever dealing with Oracle collections or any operation requiring nested data.<br>
+				<br>Oracle Example:<br>
+				SELECT department_id, COLLECT(employee_name) AS employee_names
+				FROM employees<br>
+				GROUP BY department_id;<br><br>
+				This query groups employee names by department and returns the results as a collection of names for each department.<br>
+				Note for MySQL/PostgreSQL/SQL Server:<br>
+				• MySQL and PostgreSQL do not directly support COLLECT(). In those systems, similar results can be achieved using ARRAY_AGG() or GROUP_CONCAT().<br>
+				• SQL Server has no COLLECT() function but provides FOR XML PATH and STRING_AGG() for collecting data to a collection-like format.
+
+
+
+				<br>
+				</p>
+				
+					<hr>
+
+					<p>
+					<b >12.Describe the REPLACE() function in SQL. Provide an example where you replace part of the string.</b><br>
+					The REPLACE() function in SQL is used to search for a substring within a string and replace it with a new substring. It is a very versatile function commonly used to clean data, modify strings or even format text by replacing specific characters or words. This function is case-sensitive so the exact match of characters is replaced. It's especially useful in data transformation and string manipulation tasks.<br>
+					<br>Example (Oracle):<br>
+					SELECT REPLACE('Hello, World!', 'World', 'Oracle') AS new_string
+					FROM dual;<br><br>
+					This will replace 'World' with 'Oracle': Hello, Oracle!<br>
+					This is specific for MySQL/PostgreSQL/SQL Server:<br>
+					• All systems support the function: there is no change in the way it works in syntax neither.
+
+
+			
+					</p>
+					<hr>
+
+					<p>
+					<b >13.How CAST() function used in SQL to change the data type?</b><br>
+
+					The CAST() function of SQL is used to change from one data type to another. A common use of the function, because you may need to alter it for comparison, calculation or a variety of operations that you can run on the data. This could be converting string into number so that a math operation can be done or number into string in order to be output or displayed in a specific fashion.<br>
+						<br>Example (Oracle):<br>
+						SELECT CAST('1234' AS NUMBER) AS cast_number
+						FROM dual;<br><br>
+						This will cast the string '1234' into a number.<br>
+						Note for MySQL/PostgreSQL/SQL Server:<br>
+						• The CAST() works similarly in MySQL and PostgreSQL.<br>
+						•SQL Server also supports CAST() and CONVERT() for type conversions, with CONVERT() offering more format control for date and time conversions.					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										<p>	
+										<b >14.How would you use XMLAGG() in SQL to aggregate XML data?</b><br>SQL aggregation function that aggregates multiple XML rows to a single document is referred to as the XMLAGG() function. When you need to integrate several single XML fragments to a very large single document, which is mostly essential in your work when applying XML in databases, XMLAGG() functions perform this for you based on the used delimiter or the specified structure. It also helps preserve the format for the purpose of integrating those pieces to form the one single XML document.<br>
+								<br>Example (Oracle):<br>
+								SELECT department_id, XMLAGG(XMLELEMENT(NAME employee, employee_name)).getClobVal() AS employees_xml
+								FROM employees<br>
+								GROUP BY department_id;<br><br>
+								This query groups employee names into an XML format.<br>
+								Note for MySQL/PostgreSQL/SQL Server:<br>
+								•MySQL doesn't have XMLAGG(), but XML functions like GROUP_CONCAT() or CONCAT() can be used in similar scenarios.<br>
+								•PostgreSQL supports XMLAGG(), which works similarly.<br>
+								•SQL Server uses FOR XML PATH to achieve similar XML aggregation.
+
+
+
+
+							<br>
+							 </p><hr>
+						 <p>
+
+					<b >15.What is the purpose of the TO_CHAR() function in SQL and how can it be used to format numbers or dates?</b><br>
+
+				The TO_CHAR() function in SQL is used to convert a value (such as a date, number or timestamp) into a formatted string. This function is useful especially when you want to print numbers or dates in a certain format, for example, dates in the DD-MM-YYYY format or conversion of numbers with certain decimal places. You can set up your output format as needed. You can output dates as the year only or the month only. You can output numbers as currency or as a percentage.<br>
+						<br>Example (Oracle):<br>
+						SELECT TO_CHAR(SYSDATE, 'DD-MM-YYYY') AS formatted_date
+						FROM dual;<br><br>
+						This statement converts the system date to the format DD-MM-YYYY.<br>
+						Note for MySQL/PostgreSQL/SQL Server:<br>
+						•MySQL uses DATE_FORMAT() function for the same purpose.<br>
+						•PostgreSQL uses TO_CHAR() as in Oracle.<br>
+						•SQL Server uses FORMAT() for formatting dates and numbers.
+
+
+
+					
+				</p><hr>
+				<p>
+					<b >16.What does SQL's TO_NUMBER() function do and how does it work?</b><br>
+						SQL TO_NUMBER() function is applied when a character or any other type of data needs to be converted to a numeric number. For example, in some computations you have a variable represented as text but would still like to execute certain computations with such data while sometimes your data comes in as a mixture of different types. This function can further format the string, dealing with decimal, currency symbols or commas in the input string to ensure that the string value was correctly converted into a number to perform mathematical operations on it.<br>
+						<br>Example (Oracle):<br>
+						SELECT TO_NUMBER('1234.56', '9999.99') AS converted_number
+						FROM dual;<br><br>
+						This statement converts the string '1234.56' into a numeric value.<br>
+						Notice for MySQL/PostgreSQL/SQL Server:<br>
+						•CAST() or CONVERT() could be used for numeric casting in MySQL.<br>
+						• PostgreSQL supports CAST() to convert strings to numbers.<br>
+						• SQL Server uses CAST() or CONVERT() for the same purpose.
+
+					 
+
+
+					
+				</p>
+			</article>
+			<article>
+				<p>
+				</p>
+			</article>
+			<hr>
+			<article>
+				<p>
+
+				<b>17.What is the SQL TO_DATE() function and how does it convert a character string into a date?</b><br>				
+				The SQL TO_DATE() function converts a string into a date format. It can be very helpful when the data is stored as text but needs to be treated as a date for further processing, like comparing or calculating dates. You can specify the format of an input string to ensure that the string is read and turned into the desired date format. The TO_DATE() function is often used when bringing in or cleaning data that has been imported from a source outside of your program where date formats may vary.<br>
+				<br>Oracle<br>
+				SELECT TO_DATE('2024-11-01', 'YYYY-MM-DD') AS converted_date
+				FROM dual;<br><br>
+				In this query, the string '2024-11-01' is transformed into a date format.<br>
+				Note for MySQL/PostgreSQL/SQL Server:<br>
+				STR_TO_DATE() is available in MySQL.<br>
+				•PostgreSQL uses TO_DATE() with similar syntax.<br>
+				•SQL Server uses CONVERT() for date conversions.
+
+
+					
+					
+				</p>
+				<hr>
+				<p>
+
+
+
+					<b  >18.How do you make use of the LISTAGG() function in SQL and when is it valuable?</b><br>
+					
+					The function LISTAGG() SQL aggregates multiple rows of information into a single string and it is separated by using a specified delimiter. Especially when you want to accumulate values from different rows for individual outputs. For instance, when you want to list all the names of employees in a department or all product names in a category, LISTAGG() comes in handy as it will help you do this aggregation in an efficient manner. It is also widely used in reporting and generating comma-separated lists.<br>
+					<br>Oracle<br>
+					SELECT department_id, LISTAGG(employee_name, ', ') WITHIN GROUP (ORDER BY employee_name) AS employees_list
+					FROM employees<br>
+					GROUP BY department_id; <br><br>					This statement groups employee names by department in a comma-separated list.<br>
+					MySQL/PostgreSQL/SQL Server<br>
+					•MySQL achieves the same functionality with GROUP_CONCAT().<br>
+					•PostgreSQL uses STRING_AGG().<br>
+					•SQL Server achieves similar string aggregation with STRING_AGG().
+
+
+					
+				</p>
+				<hr>
+				<p>    
+					<b  >19.What is the SQL REGEXP_REPLACE() function and how does it work with pattern-based replacements?</b><br><br>
+				The REGEXP_REPLACE() function in SQL is used for pattern-based string replacement using regular expressions. It allows you to search for a specific pattern in a string and replace it with a new value. It may be used for text-data cleaning or transformation. Its function can be used for deletion of unwanted characters, replace certain words and formatting according to complex patterns in a string and thus is very powerful when a series of data manipulation needs to be done.<br>
+				<br>Example(Oracle):<br>
+
+				SELECT REGEXP_REPLACE('abc123xyz', '\d', '#') AS replaced_string FROM dual;<br><br>
+				This statement replaced all digits in the character string 'abc123xyz' with # so it returns 'abc###xyz'.<br>
+				Note for MySQL/PostgreSQL/SQL Server:<br>
+				•MySQL supports pattern-based replacement using REGEXP_REPLACE().<br>
+				•PostgreSQL supports REGEXP_REPLACE() with similar functionality.<br>
+				•SQL Server supports TRANSLATE() and PATINDEX() for pattern-based replacements, though it does not natively support REGEXP_REPLACE().
+
+
+				</p>
+				<hr>
+				<p>  
+					<b >20.What is SQL CAST() function?How is it different from the CONVERT() function?</b><br>
+					A CAST() function in SQL takes one data type and gives another data type. That is why it is quite often used for converting some data type in order to conduct operations such as mathematic calculations, concatenation or comparison. The main distinction between CAST() and CONVERT() functions is found primarily in specific implementations by separate databases. While CAST() is an ANSI SQL standard and has the same syntax everywhere, CONVERT() is specific to SQL Server and offers more flexibility in formatting especially in date/time conversions.<br>
+					<br>Example (Oracle):<br>
+					SELECT CAST('2024' AS NUMBER) AS converted_number
+					FROM dual;<br><br>
+					This statement converts the string '2024' into a number.<br>
+					Note for MySQL/PostgreSQL/SQL Server:<br>
+					•MySQL and PostgreSQL use CAST() for type conversions.<br>
+					•SQL Server supports both CAST() and CONVERT(), but CONVERT() has more flexibility in date formats.
+
+
+					
+				</p>
+			<hr>
+				<p>
+					<b >21.How would you use the TO_CHAR() function to print a numeric value with commas for thousands?</b><br>				
+				
+					SQL TO_CHAR() function is used to format numeric values in a specific way. You can include adding commas for thousands, for example. It's very helpful when numbers need to be presented in an understandable manner like reports or user interfaces. The format mask you want can be included in the TO_CHAR() function to determine the look of the number. It's more presentable and clear, especially when the numbers are large.<br>
+					<br>Example (Oracle):<br>
+					SELECT TO_CHAR(1234567.89, '9,999,999.99') AS formatted_number
+					FROM dual;<br><br>
+					The query formats numbers 1234567.89 as 1,234,567.89.<br>
+					MySQL/PostgreSQL/SQL Server Note:<br>
+					•MySQL uses FORMAT() for the same formatting.<br>
+					•PostgreSQL uses TO_CHAR() with the same syntax as Oracle.<br>
+					•SQL Server uses FORMAT() to apply formatting.
+
+
+
+					
+				</p>
+				
+			<hr>
+			</article>								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			<article>
+				<p>
+					<b >22.Explain the SQL DECODE() function and how it can be used in conditional statements.</b><br>
+					The SQL DECODE() function performs IF-ELSE logic of a query in a neat and tidy format. This function compares an expression against a list of values and it returns the matched value for the first matched value. It will return the default value if no value is matched. The DECODE() function can be very useful to convert numeric codes into meaningful text labels or even to perform conditional logic straight within SQL queries thus avoiding the need to fallback to CASE statements or added logic layers.<br>
+					<br>Oracle Syntax<br>
+					SELECT employee_id, DECODE(department_id, 10, 'HR', 20, 'IT', 'Other') AS department_name FROM employees;<br><br>
+					This statement will return 'HR' when department_id is 10 and 'IT' when it is 20 and will return 'Other' otherwise for all other department_ids.<br>
+					Note for MySQL/PostgreSQL/SQL Server<br>
+					•MySQL and PostgreSQL do not support DECODE() but can use CASE WHEN for similar functionality.<br>
+					•SQL Server supports CASE as the primary method for conditional logic.<br>
+
+
+
+
+					</p><hr><p>
+					<b >23.What is the EXTRACT() function in SQL and how does it extract parts of a date?</b><br>
+					 The EXTRACT() function in SQL extracts specific components of a date such as year, month, day, hour, minute or second. This is useful when you want to analyze or compare specific parts of a date. Perhaps you might want to get all orders that were made in some certain month or determine the ages of people based on a date of birth. In this case, the date components can be accessed in a query directly with help of the EXTRACT() function.<br>
+					<br>Example (Oracle):<br>
+					SELECT EXTRACT(YEAR FROM hire_date) AS hire_year
+					FROM employees;<br><br>
+					This query fetches the year from hire_date column.<br>
+					Note for MySQL/PostgreSQL/SQL Server:<br>
+					•MySQL utilizes YEAR(), MONTH() and DAY() to extract date's portion.<br>
+					•PostgreSQL does support EXTRACT() too with very much similarity to Oracle<br>
+					• SQL Server uses DATEPART() to extract any of date's components.
+
+					
+
+
+
+					</p>
+									
+			</article>
+			<hr>
+			<article>
+				<p>
+					<b >24.How does CAST() differ from CONVERT() in SQL?</b><br>
+					The CAST() and CONVERT() functions are used to change the data type of any field to another. CAST() is an ANSI SQL standard which most database systems have the same implementation for while CONVERT() is SQL Server specific that gives extra functionality like date time formatting in its output. CAST() is generally for simple type conversions and CONVERT() is more versatile especially with date and string conversions in SQL Server.<br>
+					<br>Use Case (SQL Server):<br>
+					SELECT CAST('2024-11-01' AS DATETIME) AS converted_datetime FROM dual;<br><br>
+					This is how you convert a string to DATETIME.<br>
+					Note for MySQL/PostgreSQL/SQL Server<br>
+					• In MySQL you should use CAST() or CONVERT() depending on the function to be used.<br>
+					•PostgreSQL uses CAST() however does not support CONVERT()<br>
+					• SQL Server supports both, and CONVERT() offers many more formatting options.
+
+
+
+
+
+
+
+
+				</p>
+			</article>
+			<hr>
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="single-row-functions-customize-output-sql-faq.html">Single Row Function to Customize output  FAQ</a> ||&emsp;Next Topic==>
+											<a href="aggregated-data-group-functions-sql-faq.html">Reporting and aggregating Data Group Function FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="https://www.sankalandtech.com/sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/employee-salary-management-sql/salary-queries-for-interviews-employee-table.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+												</p><hr><p>
+											
+											<b>  Other Topics</b><br>
+											
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/joins-with-group-by-having.html">Joins With Group by Having</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="https://www.sankalandtech.com/Tutorials/Python/interview-questions/python-tuples-sets-guide.html">Python Topics wise Interview Questions</a>&emsp;
+		<a href="https://www.sankalandtech.com/Tutorials/java-interview-questions/advanced-threads-and-concurrency-in-java-interview-questions-faqs.html"> Java Topics wise Interview Questions</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Inteerview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

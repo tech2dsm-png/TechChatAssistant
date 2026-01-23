@@ -1,0 +1,392 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>SQL Performance Optimization FAQ: Tips to Speed Up Queries</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL performance optimization, SQL query tuning, optimize SQL queries, database performance tips, SQL execution plans">
+		
+		<meta name="description" content="Explore essential tips for SQL performance optimization in this FAQ guide. Learn how to speed up queries, use execution plans, and avoid common pitfalls for better database performance."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/performance-optimization-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Performance Optimization in SQL FAQ. </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >SQL Performance Optimization: FAQs to Enhance Query Speed</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What are SQL performance optimizations? Why are they important?</b><br>	
+				Performance optimization in SQL includes several strategies that enhance the speed and efficiency of queries and reduces the execution time for completing the query. Minimize resource usage is also necessary because large datasets are handled to meet fast query responses and scalable database.<br> Key Techniques<br>
+				•Indexing<br>
+				•Query rewriting<br>
+				•AVOID SELECT *<br>
+				•Normalization/denormalization<br>
+				•Partitioning and caching<br>
+				Example: Instead of<br>
+				SELECT * FROM employees;<br>
+				USE<br>
+				SELECT employee_id, name, department FROM employees;<br>
+				This minimizes the amount of data that must be retrieved, making it perform better.
+
+
+				<br>
+					</p>
+					<hr>
+					<p>
+					<b >2.Explain how indexing can help with SQL query performance</b></br>
+					Indexes generate a structure that facilitates retrieval by minimizing the necessity to perform full table scans. With proper indexing, queries such as WHERE, ORDER BY or JOIN conditions will execute more rapidly.<br>
+					Sample Query:<br>
+					CREATE INDEX idx_employee_name ON employees (name);<br>
+					SELECT * FROM employees WHERE name = 'John';<br>
+					Here, the index on the name column allows the database to locate matching rows in a very efficient manner.
+				</p>
+				<hr>
+				<p>
+				<b >3.Why should SELECT * be avoided in queries?</b><br>	
+
+				SELECT * fetches all columns which is resource-intensive and increases the time taken for query execution. It is always a good practice to specify only the columns needed.<br>
+				Example Comparison:<br>
+				Inefficient:<br>
+				SELECT * FROM orders WHERE order_id = 101;<br>
+				Optimized:<br>
+				SELECT order_date, total_amount FROM orders WHERE order_id = 101;<br>
+				This reduces the amount of data fetched unnecessarily.
+		
+				 </p>
+			    <hr>
+			    <p>4.What is query execution plan and how does it help optimize performance?</b><br>
+				
+			    	A query execution plan shows how the database executes a query detailing operations like scans, joins, and sorts. Reviewing the plan helps identify bottlenecks and inefficiencies.<br>
+					Example Command (MySQL):<br>
+					EXPLAIN SELECT * FROM orders WHERE order_id = 101;<br>
+					The output reveals whether the query uses indexes or performs a full table scan, guiding optimization efforts.
+
+			
+		</p>
+		<hr>
+		<p>
+		<b >5.What's the difference between HAVING and WHERE and which one is quicker?
+		</b><br>
+		 	•WHERE rows are filtered before group operations<br>
+			•HAVING filter grouped data<br>
+			WHERE processes raw data so it's quicker and more efficient.<br>
+			Use Case: Inefficient<br>
+			SELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 10;<br>
+			Optimized<br>
+			SELECT department, COUNT(*) FROM employees WHERE department IS NOT NULL GROUP BY department;
+
+
+		
+
+		</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+							<p> <img src="images/sql-performance-optimization-faq.jpg" width="430" height="340" alt="Guide to SQL performance optimization with tips on query tuning, execution plans and improving database performance">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.How does denormalization enhance query performance?</b><br>
+									Denormalization reduces the number of joins since it combines related tables in order to improve read performance at a cost of increased storage and maintenance.<br>
+									Instead of separate employees and departments tables:<br>
+									SELECT employees.name, departments.name<br>
+									FROM employees JOIN departments ON employees.department_id = departments.department_id;<br>
+									A denormalized table combines both data, reducing join complexity:<br>
+									SELECT employee_name, department_name FROM employee_data;
+
+						     	
+								</p><hr>
+								<p>
+								<b >7.SQL query hints are what and how do they help optimize performance?</b><br>
+								Query hints are instructions to the SQL optimizer, telling it how queries must be executed. They bypass the default execution plan to give better performance.<br>
+								Example: SQL Server<br>
+								SELECT *<br>
+								FROM orders WITH (INDEX(idx_order_date))<br>
+								WHERE order_date > '2023-01-01';<br>
+								This will force the use of the idx_order_date index, so that it optimizes the performance
+
+
+
+						<hr>
+						<p>
+						<b>8.Explain how query partitioning helps improve the performance.</b><br>
+						Partitioning divides large tables into smaller, easier-to-handle pieces. The target queries are specific to certain partitions, reducing the scanned amount of data and increasing performance.<br>
+						CREATE TABLE orders_partitioned (<br>
+						order_id INT,<br>
+						order_date DATE,<br>
+						total_amount DECIMAL<br>
+						)<br>
+						PARTITION BY RANGE (order_date) (<br>
+						PARTITION p1 VALUES LESS THAN ('2023-01-01'),<br>
+						PARTITION p2 VALUES LESS THAN ('2024-01-01')<br>
+						);<br>
+						Queries based on certain date ranges only read relevant partitions.
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.Why is it so important to avoid correlated subqueries in optimization?</b><br>
+						Correlated subqueries are executed for every row of the outer query, thus causing performance degradation. Instead, use joins or common table expressions.<br>
+						Example Comparison: Bad:<br>
+						SELECT name FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);<br>
+						Optimized :<br>
+						WITH avg_salary AS (SELECT AVG(salary) AS avg_sal FROM employees)<br>
+						SELECT name FROM employees WHERE salary > (SELECT avg_sal FROM avg_salary);
+								
+			</p>
+			<hr>
+			<p>
+				<b >10.How do good type choices impact SQL performance?</b><br>
+				Correct type choices have a reduced storage requirement and result in improved query performance.<br> For example, using INT instead of VARCHAR for ID reduces the storage and speeds up comparisons.<br>
+				Example Comparison: Bad<br>
+				CREATE TABLE users (user_id VARCHAR(10), name VARCHAR(100));<br>
+				Optimized<br>
+				CREATE TABLE users (user_id INT, name VARCHAR(100));<br>
+				Optimized table using INT for user_id which improves indexing and query speed.
+										
+			</p>
+			<hr>
+         						</article> 
+         						
+         						 
+			<article>
+				<p>
+				</p>
+			</article>
+			
+								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			
+			
+			
+			<article>
+										
+											<!-- <div>   commented by me -->
+											<hr>					
+											<p>
+									Previous Topic==>&emsp;<a href="transactions-acid-properties-sql-faq.html">Transaction and ACID properties FAQ.</a> ||&emsp;Next Topic==>
+											<a href="dynamic-sql-faq.html">Dynamic SQL FAQ</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+											<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

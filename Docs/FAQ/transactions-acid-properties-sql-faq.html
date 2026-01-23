@@ -1,0 +1,421 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>Understanding Transactions and ACID Properties in SQL: FAQ Guide</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL transactions, ACID properties, SQL commit and rollback, database consistency, SQL transaction examples">
+		
+		<meta name="description" content="Learn the fundamentals of SQL transactions and ACID properties in this FAQ guide. Discover how to maintain database consistency with examples of COMMIT, ROLLBACK and more."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/transactions-acid-properties-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Transaction and ACID properties in SQL FAQ. </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >Transactions and ACID Properties in SQL: FAQs Simplified</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What are SQL transactions and why are they important?</b><br>	
+				A SQL transaction is a sequence of one or more SQL operations taken together to represent one single unit of work. Any group of transactions executed either will be fully committed or rolled back in their entirety to maintain database integrity. This is important because it becomes possible to aggregate a number of operations so that all of them succeed or none at all, ensuring the consistency of the system even when failures or errors occur.<br>
+				Example Query:<br>
+				BEGIN TRANSACTION;<br>
+				UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;<br>
+				UPDATE accounts SET balance = balance + 500 WHERE account_id = 2;<br>
+				COMMIT;<br>
+				This transaction guarantees that the two updates are executed together. In case one of the operations fails, the transaction can be rolled back in order to maintain consistency.
+
+
+				<br>
+					</p>
+					<hr>
+					<p>
+					<b >2.What are the ACID properties in SQL and why are they important?</b></br>
+					ACID properties ensure reliable database transaction processing. ACID is an acronym for the following properties:<br>
+					Atomicity: The transaction is either done completely or not at all. If part of the transaction fails, then the whole transaction fails.<br>
+					Consistency: The database should be in a valid state before and after the transaction.<br>
+					Isolation: The transactions are isolated from one another, the intermediate state of one transaction is not visible to others.<br>
+					Durability: After committing a transaction changes made are written to permanent media, even if the system crashes.
+					It all contributes to the reliability and integrity of the database.
+
+
+
+
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >3.What does the BEGIN TRANSACTION command statement in SQL do?</b><br>	
+
+				BEGIN TRANSACTION;<br>
+				It begins a transaction. It is the first statement before executing any operations like INSERT, UPDATE or DELETE. <br>Once the operations are done a COMMIT is used to make the changes permanent or a ROLLBACK to undo all changes if an error occurs.<br>
+				Example Query:<br>
+				BEGIN TRANSACTION;<br>
+				INSERT INTO orders (order_id, product_id, quantity) VALUES (1, 101, 5);<br>
+				COMMIT;<br>
+				This would have the following effect in terms of transactions: BEGIN TRANSACTION, insertion of an order, and then commit all of these changes.
+
+
+
+
+
+			
+				 </p>
+			    <hr>
+			    <p><b>4.What is the COMMIT statement?</b><br>
+				
+			    	COMMIT statement writes all the modifications of a current transaction to the database. None of the modifications are ever rolled back once a transaction is committed.<br>
+					Example Query:<br>
+					BEGIN TRANSACTION;<br>
+					UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;<br>
+					COMMIT;<br>
+					Here, COMMIT ensures that the $500 withdrawal from account 1 is permanently applied to the database.
+
+			
+		</p>
+		<hr>
+		<p>
+		<b >5.What is an SQL ROLLBACK?
+		</b><br>
+		 The ROLLBACK is a statement that undoes all the modifications done in a transaction. Whenever an error appears, or when a transaction fails to execute, ROLLBACK is given so that the DB returns to its state right before starting the transaction.<br>
+			Example Query:<br>
+			BEGIN TRANSACTION;<br>
+			UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;<br>
+			UPDATE accounts SET balance = balance + 500 WHERE account_id = 2;<br>
+			ROLLBACK;<br>
+			For instance, if the update transactions do not succeed and produce some kind of error, this will ensure the transaction is rolled back and nothing will be committed into the database.
+
+
+		
+
+		</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+							<p> <img src="images/sql-transactions-acid-properties-faq.jpg" width="430" height="340" alt="Explanation of SQL transactions and ACID properties with examples of COMMIT and ROLLBACK for database consistency">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.What is SAVEPOINT in SQL and how does it work?</b><br>
+									A SAVEPOINT is a point created within a transaction that you may roll back to later without rolling back the entire transaction. It supports partial rollbacks and therefore makes transactions more flexible.<br>
+								Example Query:<br>
+								BEGIN TRANSACTION;<br>
+								UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;<br>
+								SAVEPOINT after_first_update;<br>
+								UPDATE accounts SET balance = balance + 500 WHERE account_id = 2;<br>
+								ROLLBACK TO after_first_update;<br>
+								COMMIT;<br>
+								In this case, if the third update of the transaction fails, you can roll back to the SAVEPOINT and retain the first update.
+
+						     	
+								</p><hr>
+								<p>
+								<b >7.What is the concept of an isolation level in SQL transactions? Why is this relevant?</b><br>
+								Isolation level means the integrity of the transactions if they are running in a multi-processing environment. It means visibility of the data modifications carried out by one transaction to the others. Common Isolation Levels:<br>
+								•Read Uncommitted: Allows dirty reads.<br>
+								•Read Committed: Prevents dirty reads but allows non-repeatable reads.<br>
+								•Repeatable Read: Prevents dirty and non-repeatable reads but allows phantom reads.<br>
+								•Serializable: Provides the highest isolation, ensuring transactions are executed serially.<br>
+								Example Query:<br>
+								SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;<br>
+								BEGIN TRANSACTION;<br>
+								-- SQL statements here<br>
+								COMMIT;<br>
+								The choice of isolation level impacts performance and concurrency in multi-user environments.
+
+
+
+						<hr>
+						<p>
+						<b>8.What is the difference between LOCK and ISOLATION in SQL transactions?</b><br>
+						Both LOCK and ISOLATION pertain to how data is accessed and modified as transactions occur concurrently though on two different concepts:<br>
+					LOCK : Ensures that a row or table is locked up to the point when a current transaction is committed against some other transaction from updating it.<br>
+					ISOLATION: Determines whether the data accessed by concurrent transactions should be seen by the other, how the modifications of one transaction should be visible to another.<br> The following is an example query with locking:<br> BEGIN <br>TRANSACTION;<br>
+					SELECT * FROM accounts WHERE account_id = 1 FOR UPDATE;<br>
+					-- Update or other operations<br>
+					COMMIT;<br>
+					In the example above, the statement FOR UPDATE locks the selected rows so that no other transactions can change them.
+
+
+
+
+						 
+				
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.How does the Durability ACID property work in SQL? </b><br>
+						Durability guarantees that once a transaction has been committed, the modifications are persisted even in case of system failure or crash. This is usually implemented through transaction logs and database backups so that no data committed will be lost.<br>
+						Example Scenario: In case a system crashes immediately after a COMMIT operation, the database ensures that the committed data is still available upon recovery by using transaction logs to replay the committed changes.
+			
+			</p>
+			<hr>
+			<p>
+				<b >10.What are good practices for ensuring transactional consistency and reliability in SQL?</b><br>
+				To achieve consistency and reliability, the following can be used:<br>
+					1.Use proper isolation levels of transaction depending on the scenario.<br>
+					2.Implement error handling mechanism, where any errors occurring in a transaction are caught and rolled back appropriately.<br>
+					3.Use COMMIT and ROLLBACK properly and do not leave transactions open for extended periods to avoid lock conditions.<br>
+					4.Consider using SAVEPOINT for partial rollbacks of large transactions.<br>
+					Example Query (Error Handling):<br>
+					BEGIN TRANSACTION;<br>
+					BEGIN TRY<br>
+					UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;<br>
+					UPDATE accounts SET balance = balance + 500 WHERE account_id = 2;<br>
+					COMMIT;<br>
+					END TRY<br>
+					BEGIN CATCH<br>
+					ROLLBACK;<br>
+					-- Handle error<br>
+					END CATCH;<br>
+					This ensures that any errors during the transaction result in a rollback, preserving data integrity.
+
+						
+			</p>
+			<hr>
+         						</article> 
+         						
+         						 
+			<article>
+				<p>
+				</p>
+			</article>
+			
+								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			
+			
+			
+			<article>
+										
+											<!-- <div>   commented by me -->
+											<hr>					
+											<p>
+									Previous Topic==>&emsp;<a href="window-functions-analytic-functions-sql-faq.html">Windowing analytics Functions SQL FAQ.</a> ||&emsp;Next Topic==>
+											<a href="performance-optimization-sql-faq.html">Performance Optimization FAQ</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+											<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

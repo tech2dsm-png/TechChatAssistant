@@ -1,0 +1,556 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title> More sql  FAQ interview questions  </title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	    <meta name="keywords" content="SQL FAQ,SQL Interview questions">
+		<meta name="description" content="SQL practicle examples,interview questions,detailed answers explanation and many tips that help learner to help them in SQL job interview."/>
+		<link rel="canonical" href="https://www.sankalandtech.com/sql-faq-interview-questions/sql-faq2.html" />
+				<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+			
+		<style>
+		​
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> SQL FAQ  questions and Answers </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 class="bgc">SQL FAQ interview questions and Answers </h1>
+											<p>
+											<b class="bgc">	26. What is a correlated subquery? </b><br>
+										In an SQL database query, a correlated subquery also known as a concurrent subquery is a subquery a query nested within another query that contains query values and use the value from the outer query. Because the subquery can be evaluated once for each row processed by the outer query.<br>
+										 For example: <br>
+										SELECT * FROM table1 WHERE column1 = ANY (SELECT column1 FROM table2 WHERE table2.column2 = table1.column2.
+										</p>
+												
+																																	
+											</article>
+                                            
+
+											    
+											
+										<article>
+											<p> 
+												</p>
+								
+
+
+
+										</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/SQL-FAQ-interview-questions.jpg" width="430" height="340" alt="SQL FAQ  for freshers and experienced professionals.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										<b class="bgc">27. What is an alias in SQL?</b><br>
+										Aliases in SQL are used to temporarily name a table or column within a table. Aliases are used to make column names more readable. The alias exists only for the duration of this query. An alias is created using the AS keyword.
+
+
+
+									</p>
+									<hr>	
+										</article>
+										<article>
+												<p><b class="bgc">28. What is a transaction in SQL?</b><br>
+									A transaction in SQL is a series of one or more operations, such as insert, update, or delete operations, performed on the database as a single  unit. It ensures data integrity  and consistency by following the ACID property, which stands for atomicity, consistency, isolation, and durability.
+	
+								</p>	
+										</article>
+										
+					
+							     <article>
+							     	
+							     	<p>
+									</p>
+         						</article> 
+         						
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						<hr>
+
+         						<article>
+							     	
+							     	<p><b class="bgc">29.What is ACID property in SQL?</b><br>
+
+		ACID properties are transactions properties which stands for Atomicity, Consistency, Isolation and durability. These features ensure consistent processing of database transactions:<br>
+		<b>Atomicity:</b> Ensures that all operations are completed in a single transaction. If one part fails the entire transaction fails and the database state remains unchanged.<br>
+		<b>Consistency:</b> Ensures that a database transaction changes from one valid state to another and maintains data integrity.<br>
+		<b>Isolation:</b> Guarantees that transactions are executed independently and without interruption meaning that the intermediary state of one transaction is not visible to other transactions.<br>
+		<b>Durability:</b> Guarantees that once a transaction is committed it lasts even if the system fails. These features are essential for transaction management in Oracle, MySQL, SQL Server and PostgreSQL and ensure robustness and reliability.
+
+
+
+
+
+							     	</p>
+										<hr>
+										<p>
+										<b class="bgc">30. What is a constraint in SQL?</b><br>
+										
+								A constraint in SQL is a rule that is applied to a column or table to enforce data integrity. Constraints ensure that the data in the database follow certain rules and improve the accuracy and reliability of the data. 
+								</p>
+								<hr>	
+								<p>
+								<b class="bgc">31.What are the types of constraints?</b><br>
+						
+							Common types of constraints are:<br>
+							<b>Primary key:</b> Ensures a unique identity for each row.<br>
+							<b>Foreign key:</b> Maintains referential integrity between tables.<br>
+							<b>Unique:</b> Ensures that all values in the column are unique.<br>
+							<b>Not Null:</b> Ensures that the column cannot contain a null value.<br>
+							<b>Check:</b> Ensure that the values in the column match the specified conditions. Constraints are necessary to maintain data quality and reliability in databases such as Oracle, MySQL, SQL Server, and PostgreSQL.
+
+						</p>
+						<hr>
+         			</article>
+              			<article>
+						<p>	
+						<b class="bgc">32. What is a default constraint?</b><br>
+					A default constraint in SQL specifies a default value for a column such that no value is provided during an insert operation. This ensures that the column has a meaningful value even if the user has not specified one. For example, if the Salary column has a default value of 5000, entering a new row without selecting Salary will automatically set it to 5000. Default constraints help maintain data consistency and simplify data entry. It is supported in Oracle, MySQL, SQL Server and PostgreSQL and allows seamless management of default values in database tables.
+
+			
+						</p>
+						<hr>
+						<p><b class="bgc">33. What is a check constraint?</b><br>
+
+						A check constraint in SQL ensures that all values in a column meet certain conditions. Used to enforce domain integrity by limiting the values that can be stored in a column.<br> For example, a check constraint on the age column might ensure that all values are greater than 18. If a value is entered that does not meet the criteria the database will reject it. Constraints checking is a powerful tool to maintain data quality and prevent bad data from entering the database. It supports Oracle, MySQL, SQL Server and PostgreSQL.
+
+					</p>
+					<hr>
+					<p>
+					<b class="bgc">34. What is a foreign key constraint?</b><br>
+					
+					A foreign key is a field (or group of fields) in one table that refers to a primary key in another table. A table with a foreign key is called a child table and a table with a primary key is called a parent table.<br>
+					The purpose of foreign keys in a database management system (DBMS) is to ensure the integrity of the data in the database by preventing unauthorized changes. To maintain relationships between multiple tables and create useful links between them. To retrieve information from the database quicker and more proficiently.
+
+
+					</p>
+					<hr>
+					<p>
+						<b class="bgc">35. What is a unique constraint?</b><br>
+					A unique key, as the name suggests, enforces the uniqueness of values within a column or group of columns in a table. This do not allow duplicate value within a given key attribute(s) across all records in the table. A unique key in SQL can contain null values except in cases where the column has the additional constraint that it cannot be empty.<br>
+					Syntax<br>
+					Create table table_name(<br>
+					Column_name2 datatype UNIQUE,<br>
+					Column_name2 datatype);
+
+					  
+					  <br>
+					
+					</p>
+					<hr>
+					<p>
+						<b class="bgc">36.What is a primary key constraint?</b><br>
+					A primary key is a unique identifier that uniquely identify each rows in a table, such that no two records or row in the table are identical. The primary key does not allow NULL values  and must be unique. The reason for this is that the primary key does not allow duplicate values and NULL.<br>
+					A primary key can have one or more columns because you can use a concatenation of values as identifiers, as long as they are all unique.<br> 
+					A table can have only one primary key, which can contain of one or more columns or fields. When multiple columns are used as a primary key, then it is called a composite primary  key. If a table has a primary key specified on any field(s), you cannot have two records with the same value for that field(s).
+
+					</p>
+					</article>
+					<article>
+											
+						<p>	
+						<b class="bgc">37. What is DDL?</b><br>
+					DDL or Data Definition Language actually consists of SQL statements that can be used to define the database objects or schema. It simply deals with database schema descriptions and is used to create and modify the structure of database objects in the database.<br>
+					DDL is a set of SQL statements used to create, modify, and delete database structures, but not data. These commands are not typically used by a general user who needs to access the database through an application.<br>
+				<b>CREATE:</b> Create database or its objects (table, index, function, views, store procedure, and triggers)<br>
+				<b>ALTER:</b> Alter the structure of the database existing database object, such as adding a column to a table.<br>
+				<b>DROP:</b> Delete objects from the database.<br>
+				<b>TRUNCATE:</b> Delete complete data or records permanently from a table without deleting the table structure.
+
+			
+						</p>
+						<hr>
+						
+				<p>
+					<b class="bgc">38. What is DML?</b><br>
+				
+
+				DML Data Manipulation Language is   Database language that allows you to insert, delete  and update data in a database. DML is usually the language of a main database language such as SQL and DML contains some language operators. Data Manipulation Languageis a group of computer languages that provide instructions for manipulating data in databases.<br>
+				Following are the some  DML commands<br>
+				<b>INSERT:</b> 
+				This command is used to insert row or data into the table. INSERT INTO inserts the values listed in a table .<br>
+
+				Syntax<br>
+				INSERT INTO NAME_OF_TABLE (column-1, column-2, column-3, …. Column-N)<br>
+				VALUES (value1, value2, value3, …. Value-N);<br>
+				<b>UPDATE:</b> 
+				This statement is used in SQL to update data in a table in the database. The UPDATE statement can be used to update one or more values in columns based on our specific requirements.<br>
+				Syntax<br>
+				UPDATE name_of_table SET coumn-1 = value-1, coumn-2 = value-2, coumn-3 = value-3,<br>
+				 … ,<br>
+				  coumn-N = value-N<br>
+				WHERE condition;<br>
+				And here,<br>
+				name_of_table: name of the table<br>
+				column-1, column-2, column-3, …. Column-N: name of the first, second, third, …. nth column.<br>
+				value-1, value-2, value-3, …. value-N: the new value for the first, second, third, …. nth column.
+				condition: This condition is used to specify the rows whose column values should be updated.<br>
+
+				<b>DELETE:</b><br> 
+				The DELETE command can be used in SQL to delete different records from a table. Single or multiple records can be deleted based on the condition specified in the WHERE clause.<br>
+				Syntax<br>
+				DELETE FROM name-table WHERE condition;
+
+
+
+				</p>
+				<hr>
+				<p>
+					<b class="BGC">39. What is DCL?</b><br>
+			
+				DCL stands for Data Control Language. this commands are used to control access to data in a database.<br>
+				 The basic DCL commands are:<br>
+				<b>GRANT</b> - It is used to provide the user with access rights or other privileges to the database.<br>
+				<b>REVOKE</b>- Used to take permissions back from the user.
+
+
+				</p>
+				<hr>
+				<p>
+				<b class="bgc">40. What is TCL?</b><br>
+				
+			<b>TCL:</b> stands for Transaction Control Language. A subset of SQL used to manage transactions in a database. The basic commands of TCL are:<br>
+			&emsp;<b>COMMIT:</b> Saves all changes made to the current transaction to the database.</p>
+			&emsp;ROLLBACK: Roll back or undoes all changes made in the current transaction and return the database to its previous state.<br>
+			<b>Save point:</b> Defines a point in the transaction that you can return to later. TCL data is important to maintain the consistency and integrity of data and allows users to confirm whether a series of operations have been successfully performed or not.
+
+
+				</p>
+				<hr>
+				<p>
+					<b class="bgc">41. What is a schema in SQL?</b><br>
+				A schema in SQL is a logical container for database objects such as tables, views, indexes and stored procedures. It helps organize and manage these elements in the database and provides a way to group them logically. Schemas can be used to manage permissions and access control and to simplify and manage user privileges.<br> For example in a university database different schemas may be used for student, course and faculty tables. The plans are supported by almost all databases like Oracle, MySQL, PostgreSQL and SQL Server and provide a systematic approach to database organization and security.
+
+			  </p>
+			  <hr>
+			  <p>
+			  <b class="bgc">42. What is the difference between DELETE and TRUNCATE commands? </b><br>
+			
+				<b>DELETE</b><br>
+				DELETE is a command within the Data Manipulation Language (DML) category that is utilized to eliminate one or multiple rows or records from a table. <br>
+				The DELETE statement contains a WHERE clause that specifies the condition for deleting only specific rows from the target table.<br>
+				 
+				Upon executing a DELETE query a log file is generated in the transaction log to preserve the records before deletion, enabling the retrieval of crucial rows using the ROLLBACK command.<br> 
+
+				Since the DELETE statement is classified under the DML category, any modifications made must be manually made permanent.<br>
+
+				It is essential to remember to execute a COMMIT before concluding a work session.<br>
+
+				Syntax<br>
+				DELETE FROM table-name WHERE condition;<br>
+
+				<b>TRUNCATE</b><br>
+				TRUNCATE is a DDL (Data Definition Language) statement that is employed to delete all records from a table simultaneously and permanently.<br>
+
+				In contrast to the DELETE command, the TRUNCATE command does not require any condition, such as the WHERE clause to specify the records to be deleted.<br>
+				 It should only be utilized when all the data in the target table is no longer necessary.<br> 
+				When utilizing the TRUNCATE command table locks and page locks are utilized instead of row locks for truncation operations.<br>
+
+				This implies that it only logs the deallocation of the pages that store the records, resulting in significantly faster performance compared to the DELETE command.<br> 
+
+				Since the TRUNCATE statement is a DDL statement the commit is automatically executed<br>.
+				 
+				Additionally the TRUNCATE command resets the identity to its initial or seed value, or resets the high water mark.<br>
+
+
+				Syntax<br>
+				TRUNCATE TABLE table-name;
+
+		 </p>
+		 <hr>
+		  <p>
+		  	<b class="bgc">43.What is the difference between DROP and TRUNCATE commands?</b><br>
+
+ 			Let's learn more about the difference between DROP and TRUNCATE commands.<br>
+
+			<b>DROP</b><br>
+			In SQL, the DROP command is used to delete an entire database or index, data, and more. An important part of this command is the ability to permanently delete the table and its contents or rows.<br>
+
+			<b>TRUNCATE</b><br>
+			The TRUNCATE command is used to delete all rows from the table. However, the structure of the table remains. This is faster than the DROP command.<br>
+
+			Difference between DROP and TRUNCATE in SQL<br>
+			<b>DROP</b><br>
+			1. It is used to delete or remove database or database objects such as Tables, Views, procedures, functions etc. permanently.<br>
+			2. Drop table command also delete integrity constraints on associated table.<br>
+			3. Drop command deletes data or row as well as structure of table.<br>
+			4.  It is slow as compared to the TRUNCATE command.<br>
+			<b>TRUNCATE</b><br>
+			1. It is used to eliminate the tuples from the table.<br>
+			2. Integrity constraint doesn’t get removed in the Truncate command.<br>
+			3. Truncate delete all rows only.<br>
+			4. It is fast as compared to the DROP command.
+
+		</p>
+		<hr>
+
+         <p>
+		<b class="bgc">44. What is the difference between WHERE and HAVING clauses?</b><br>
+
+		The difference between WHERE and HAVING clauses in SQL is that WHERE clause is used to specify a condition to filter records before doing any combination, while HAVING clause is used to specify a condition to filter values in a group. WHERE and HAVING clauses are two clauses in an SQL query that are used to filter records.<br>
+		<b>Where Clause</b><br>
+		1. The WHERE Clause filters the records from the given table based On the specified condition.<br>
+		2. The WHERE clause can be used without considering the GROUP BY Clause.<br>
+		3. This Clause is implemented in row operations.<br>
+		4. Where clause cannot contain aggregate function.<br>
+		5. WHERE clause can be used in SELECT, UPDATE, DELETE statements.<br>
+		6. This Clause is used before the GROUP BY Clause.<br>
+		7. With the single-row function like UPPER, LOWER etc WHERE Clause is used.<br>
+		<b>Having Clause</b><br>
+		1.The HAVING Clause filters the record from the given groups based On the specified condition.<br>
+		2. The HAVING Clause cannot be used without considering the GROUP BY Clause.<br>
+		3. This Clause is implemented in Grouping operation.<br>
+		4. It can contain aggregate functions.<br>
+		5. The HAVING Clause can be used with HAVING SQL.<br>
+		6. This Clause is used after the GROUP BY Clause.<br>
+		7. HAVING Clause is used with multiple row functions like SUM, COUNT etc.
+
+	</p><hr>
+	<p>
+	<b class="bgc">45. What is the difference between UNION and UNION ALL?</b><br>
+
+		<b>UNION</b><br>
+		The UNION operator is used to combine data from the results of two or more SELECT statements into a single result set. This operator removes any duplicates in the merged result.<br>
+		1. It has the ability to eliminate duplicate rows from the table.<br>
+		2. Here, the performance is slow because it also eliminates the duplicate rows.<br>
+		3. Most of the people used Union operators.<br>
+		4. Syntax:<br>
+		SELECT column_1,column_2,column_n FROM table1<br>
+		UNION<br>
+		SELECT column_1,column_2,column_n FROM table2;<br>
+
+		<b>UNION ALL</b><br>
+		The UNION ALL command helps us combine the results of two or more SELECT statements from different tables. UNION ALL statement contains duplicate records from SELECT statements while UNION statement does not include duplicate records otherwise both statements are same.<br>
+		1. It cannot remove duplicate rows from the table.<br>
+		2. Here, the performance is fast because it does not eliminate the duplicate values.<br>
+		3. Hardly users use this operator.<br>
+		4. Syntax:<br>
+		SELECT column_list FROM table1<br>
+		UNION ALL<br>
+		SELECT column_list FROM table2;
+
+          </p>
+		<hr>
+		<p>
+		<b class="bgc">46. What is the difference between COUNT(*),COUNT(1) and COUNT(column_name)?</b><br>
+
+
+			<b>COUNT(*)</b><br>
+			The COUNT(*)returns the total number of rows in a table, including the NULLs. Let Say employees table have total 5 records in it. When count(*) applied it returns result 5 that shows the total records in that table.<br> 
+			Select Count(*) as CountRecords from employees;<br>
+			<b>COUNT(1)</b><br>
+			The COUNT(1) function replaces all records in the query result with 1. If you have NULL values, they will also be replaced with 1. Therefore, COUNT(1) also returns the total number of records (including NULLs) in the given table.<br>
+
+			Select Count(1) as CountRecords from Employees;<br>
+			<b>COUNT(column_name)</b><br>
+			if a column name is specified in the SQL COUNT function argument, it counts the total number of rows in the table and do not count NULLs from the specified column.<br>
+			Because NULL values can not be counted as these values are unknown.<br>
+
+
+			For example, let’s use COUNT() function with ename and lname column.<br>
+			If we provide a column name in the SQL COUNT function argument, it counts the total number of rows in the table and do not include NULLs in the specified column.<br> 
+			For example, let's use the COUNT() function with the ename and lname columns.<br>
+
+
+			Select Count(ename) as NamewithoutNULL from employees;<br>
+			NamewithoutNULL<br>
+			5<br>
+			Select Count(lname) as NamewithNULL from employees;<br>
+			NamewithNULL<br>
+			4<br>
+
+			As shown above query result  the first count function returns 5 while second returns 4 because it eliminated NULL value present in lname column. 
+
+
+		</p>
+		<hr>
+						
+					</article>
+					<article>
+											
+						<p>				
+						</p>
+					</article>
+					<article>
+											
+						<p>				
+						</p>
+					</article>								
+									<article>
+											
+										<p>				
+
+											</p>
+									</article>
+								
+									<hr>
+								
+											<!-- <div>   commented by me -->
+																
+											<p>
+											<a href="sql-faq.html">Previous SQL FAQ.</a>&nbsp;||&nbsp;Next topic:--&gt;&gt;<a href="sql-faq2.html">Next SQL interview Questions.</a><br><a href="../index.html">Home</a>&emsp;||&emsp;<a href="../Tutorials/C/index.html">C Tutorials</a><br>
+											<a href="../account-management-case-study-sql/index.html">Account Management Case Study in SQL</a>
+											</p>
+											<hr>
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>SQL Interview Questions</h2>
+									</header>
+									<ul>
+										<li><a href="../index.html">Home</a></li>
+										<li><a href="../Tutorials/C/historyC.html">History of C</a></li>
+										<li><a href=""></a>
+										</li>
+
+							</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

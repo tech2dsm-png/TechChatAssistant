@@ -1,0 +1,610 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>SQL Subqueries FAQ: Simple Solutions for Complex Queries</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL subqueries FAQ,How to use subqueries in SQL,SQL subquery examples,
+		Solving queries with subqueries,Nested SQL queries guide,Subqueries in SQL best practices">
+		
+		<meta name="description" content="Learn how to solve complex SQL queries with subqueries. This FAQ covers everything from basic to advanced subqueries, including examples, tips, and common use cases."/>
+	<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/subqueries-solve-queries-sql-faq.html" />
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Using Subqueries in SQL FAQ </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 >Frequently Asked Questions About SQL Subqueries with Easy-to-Understand Examples</h1>
+											
+													
+				<hr>
+				<p>
+				<b >1.What is SQL subquery? In what way does it differ from a simple query?</b><br>			 
+				A subquery is an SQL query whose use involves embedding one SQL select inside another. It should always appear within the SELECT, WHERE or FROM clauses and performs operations that rely upon the results of another query. Unlike other kinds of queries, the execution of a subquery does not make any standalone data selection, it merely serves as a feed to the outer query for performing further operations. <br>
+			Example with subquery in the WHERE clause.<br>
+			SELECT name FROM employees WHERE department_id = (SELECT department_id FROM departments WHERE department_name = 'HR');<br>
+			The query uses a subquery to get the department_id for the HR department and then uses it in the outer query to retrieve all employees belonging to that department.
+			<br>
+										
+
+				
+					</p>
+					<hr>
+					<p>
+					<b >2.How does a subquery in the SELECT statement used? </b></br>
+					A subquery in the SELECT statement returns one single value (or an expression) for each row in the result set. <br>Example: <br>SELECT name, (SELECT MAX(salary) FROM employees WHERE department_id = d.department_id) AS max_salary FROM departments d;<br>
+					Here, a subquery computes the maximum salary for each department and lists it with the department name.
+
+
+				
+				</p>
+				<hr>
+				<p>
+				<b >3.How do you use a subquery in the WHERE clause? </b><br>	
+
+				A subquery within the WHERE clause is used frequently for filtering rows by the result returned from another query. <br>
+				Example:<br>
+				SELECT name FROM employees WHERE department_id = (SELECT department_id FROM departments WHERE department_name = 'Sales');<br>
+				That is the subquery returning the department_id of the 'Sales' department and filters the employees from that department.
+
+
+			
+				 </p>
+			    <hr>
+			    <p>
+			    <b >4.How do you apply a subquery in the FROM clause?</b><br>
+				It can be applied in the FROM clause in order to have the result of a subquery considered a temporary table for additional joins or other operations.<br>
+				Here's an example<br>
+				SELECT avg_salary.department_id, avg_salary.avg_salary<br>
+				FROM (<br>
+				SELECT department_id, AVG(salary) AS avg_salary<br>
+				FROM employees<br>
+				GROUP BY department_id) as avg_salary;<br>
+				This query uses a subquery in the FROM clause to compute the average salary for each department and then selects from that result.
+
+
+				
+		</p>
+		<hr>
+		<p>
+		<b >5.How do you use a subquery in the HAVING clause?</b><br>
+		 
+		A subquery in the HAVING clause is used to filter groups after aggregation.<br>
+			Example:<br>
+			SELECT department_id, COUNT(*) AS num_employees<br>
+			FROM employees<br>
+			GROUP BY department_id<br>
+			HAVING COUNT(*) > (SELECT AVG(employee_count) <br>FROM <br>(SELECT COUNT(*) AS employee_count FROM employees GROUP BY department_id) AS dept_count);<br>
+			This SQL query uses a subquery in the HAVING clause to retrieve departments with more employees than the average size of a department.
+
+
+
+
+
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/sql-subqueries-guide-faq.jpg" width="430" height="340" alt="A step-by-step guide to SQL subqueries with examples for solving complex queries effectively.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	<p>
+							     	<b >6.How do you write a subquery to get a single value?</b><br>
+									A single value can be returned using a subquery in a place where a scalar result is expected. <br>for example.<br>
+									SELECT name FROM employees WHERE salary = (SELECT MAX(salary) FROM employees);<br>
+									The query above will return the employee's name with the maximum salary because the subquery is determining the maximum salary.
+
+
+
+
+
+							     	
+								</p><hr>
+								<p>
+								<b >7.How would you return multiple values in a subquery?</b><br>
+								You can return more than one value with a subquery if you make use of operators like IN or EXISTS.<br>
+							Example.<br>
+							SELECT name FROM employees WHERE department_id IN (SELECT department_id FROM departments WHERE location = 'New York');<br>
+							This will use a subquery returning a list of department IDs and then return the employees working in those departments using an outer query.
+
+
+						<hr>
+						<p>
+						<b >8.How do you handle subqueries that return multiple rows? </b><br>
+						   If a subquery returns multiple rows, you must use an operator like IN, ANY or EXISTS in the outer query to handle the results.<br>
+					 Example.<br>
+					   SELECT name FROM employees WHERE department_id IN (SELECT department_id FROM departments WHERE location = ‘New York’);<br>
+					   This is the query used to find the names of employees who work in departments located in New York.<br>
+					This would start with a subquery using a check in the departments table to identify all department_id where the location is "New York." Then it would feed those department IDs into the main query, which looks at the employees table and selects names of those employees who have a department_id corresponding to one of those found by the subquery.<br>
+					This will bring to the result only those employees who are associated with departments based in New York.
+
+
+
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				<p>
+				<b >9.How do you use correlated subqueries?</b><br>
+						A correlated subquery is a subquery that depends on the outer query for its values. It is executed repeatedly, once for each row processed by the outer query. The subquery uses values from the current row of the outer query, thus linking the two.<br>
+					Example.<br>
+					SELECT e.name<br>
+					FROM employees e<br>
+					WHERE e.salary > (SELECT AVG(salary) FROM employees WHERE department_id = e.department_id);<br> This query selects all the employees who have higher salary than the average of all the employees of his respective department. First it determines the average salary for every department. It does this by checking the employees table. It then compares the salary of every employee to the average of that employee's department. If an employee's salary is higher than the average, then their name will be included in the results. In other words, the query will give a list of names of employees who are the top earners in their own departments.
+
+			
+			</p>
+			<hr>
+			<p>
+				<b >10.How do you use a subquery with IN to filter results?</b><br>
+				You can use a subquery with IN to filter results based on the column's match with the values returned by the subquery.<br>
+			Example.<br>
+			SELECT name FROM employees WHERE department_id <br>IN<br> (SELECT department_id FROM departments WHERE location = 'California');<br>
+			This query seeks to find the names of employees working in departments based in California. First, it looks for departments in California and retrieves the department_id. Then it fetches the names of employees whose department matches any of the department_id values from the first step.
+
+
+
+										
+			</p>
+			<hr>
+			<p>
+				<b >11.How do you use a subquery with EXISTS to test for the existence of rows?</b><br>
+				The EXISTS operator checks if a subquery returns at least one row. It returns TRUE if the subquery finds at least one row. Otherwise, it returns FALSE. <br>
+			Example:<br>
+			SELECT name FROM employees e WHERE EXISTS (SELECT 1 FROM departments d WHERE d.department_id = e.department_id);<br>
+			It calls up the names of those employees who have a valid department. This checks to ensure if the employee's department_id appears within the departments table so if he is a valid department, the list will be added in this result. In short words, it makes sure only those employees who have some real department will appear.
+
+
+
+
+
+				<br>
+				</p>
+				
+					<hr>
+
+					<p>
+					<b >12.How can you use NOT EXISTS with a subquery?</b><br>
+					The operator NOT EXISTS is applied in filtering if subquery returns no rows.<br>
+				For Example:<br>
+				SELECT e.name FROM employees e WHERE NOT EXISTS (SELECT 1 FROM departments d WHERE d.department_id = e.department_id);<br>
+				This returns names of employees those who have not been assigned with any department. Here, the use of the condition NOT EXISTS for each employee if there is department_id available from the departments table, for those employees also but if it has found the departments for that employees not, it comes their names in the results. That is to say, this search returns all staff who do not have a valid assigned department.
+
+
+
+			
+					</p>
+					<hr>
+
+					<p>
+					<b >13.How would you use a subquery with aggregate functions such as AVG(), COUNT()?</b><br>
+					You can use a subquery with aggregate functions to perform operations such as calculating the average or count of rows based on some criteria.<br>
+					SELECT department_id FROM employees<br> WHERE <br>salary> (SELECT AVG(salary) FROM employees WHERE department_id = employees.department_id);<br>
+					This return shows that department_id of departments has lesser average salaries of employees that earn more than at least one within that department. This means the subquery, having computed the average of every department the outer query makes a comparison about each employee's salary by using their respective department averages. This is, if an employee's salary exceeds the average the department_id of that employee will appear in the results. That is to say, it marks those departments whose employees' salary surpasses their departmental average salary.
+
+
+
+					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										<p>	
+										<b >14.How do you use a subquery in an INSERT statement?</b><br>
+									You can use a subquery within the INSERT statement when you want to insert results produced by a query into the table. <br>
+							for example.<br>
+							INSERT INTO high_salary_employees (name, salary)<br>
+							SELECT name, salary FROM employees <br>WHERE<br> salary> (SELECT AVG(salary)FROMemployees);<br>
+							This statement will make insertion into the high_salary_employees table of names and their salaries of employees whose compensation is greater than the mean compensation of all employees.<br>
+							This subquery calculates the average salary of all employees in the employees table. The main query then picks up the name and salary of those employees whose salary exceeds this average and pushes this data into the high_salary_employees table.<br>
+							It really determines which employees earn more than the average the details of such employees are then moved into a separate table of high-salary employees.
+
+
+
+
+							<br>
+							 </p><hr>
+						 <p>
+
+					<b >15.How do you use a subquery in an UPDATE statement?</b><br>
+					You can use a subquery in the SET clause of an UPDATE statement if you want to update the rows based on values fetched from another table.<br>
+					Consider the following example:<br>
+					UPDATE employees SET salary =<br>
+					(SELECT MAX(salary) FROM employees WHERE department_id = employees.department_id)<br>
+					WHERE department_id = 5;<br>
+					This statement would update the salaries of all employees in department 5 to the maximum salary within his or her respective department.<br>
+					The subquery determines the maximum salary, MAX(salary) of every department. Then the outer query takes that value and applies it to update the salaries of all employees working in department 5. The query is updating each employee's salary to equal the maximum salary that exists within his or her department, but it does so only for employees working in department 5.<br>
+					Simply, it makes sure every employee in department 5 has their salary upgraded to that of the highest employee within that department.
+
+
+
+
+					
+				</p><hr>
+				<p>
+					<b >16.How do you use a subquery in a DELETE statement?</b><br>
+					
+					 You can use a subquery within a 'DELETE' statement in order to delete rows based on conditions determined by the subquery.<br>
+					Example:<br>
+					DELETE FROM employees WHERE department_id = (SELECT department_id FROM departments WHERE department_name = 'HR');<br>
+					Delete all records from the employees table for employee associated with 'HR' department. This will be done starting with an inner query in which there will be a department_id brought back from a departments table, where department_name is set to equal 'HR' and in the outer query will delete all employees having a match in the departments_id which is brought into the field of comparison by an inner SELECT. In simple words, this query removes all employees working in the HR department hence deleting from the system all those employees linked to that department only.
+
+
+
+
+					
+				</p>
+			</article>
+			<article>
+				<p>
+				</p>
+			</article>
+			<hr>
+			<article>
+				<p>
+
+				<b>17.How would you use a subquery to find records that don't exist in another table?</b><br>
+
+				
+				You can use a subquery with NOT IN or NOT EXISTS to find records in one table that don't have corresponding entries in another table.<br>
+				SELECT name FROM employees WHERE department_id NOT IN (SELECT department_id FROM departments);<br><br>
+				This query brings names of employees whose department_id in the employees table doesn't exist in the departments table.<br>
+				This subquery returns all the departments table's values for the field department_id. Then it checks these values within the outer query against the column of department_id in the employees table. This outer query then retrieves his name when no such department_id of the employees is present in the subquery's list.<br>
+				Simpler words, it is finding employees who don't have a department_id found in the departments table.
+
+
+
+
+					
+					
+				</p>
+				<hr>
+				<p>
+
+
+
+					<b  >18.How do you use ANY and ALL with subqueries?</b><br>
+					
+					ANY and ALL are used with subqueries to compare values in the outer query with a list of values returned by the subquery. <br>
+				Example with ANY:<br>
+				SELECT name FROM employees WHERE salary > ANY (SELECT salary FROM employees WHERE department_id = 2);<br>
+				This query fetches the names of employees whose salaries exceed that of any of the employees in department 2.<br>
+				The subquery retrieves all the salaries of the employees who work in department 2. Then the outer query compares each employee's salary with the list of salaries returned by the subquery. If the salary of an employee is higher than at least one of them, his name will appear in the result.<br>
+				In other words, the query will retrieve all those employees whose salaries are more than that of some employees working in department 2.<br><br>
+				Example with ALL:<br>
+
+				SELECT name FROM employees WHERE salary > ALL (SELECT salary FROM employees WHERE department_id = 2);<br>
+				It brings back the names of all employees whose salaries exceed those of all the employees who work in department 2.<br>
+				A subquery gets a list of the salaries of the employees of department 2 and then the outer query runs a loop through every employee compared with this list. It outputs only those employees whose salary was greater than the maximum in the list of salaries in the department 2.<br>
+				More explicitly, it is asking for workers who earn more than all the people in department 2 earn. It selects only the workers who earn more than every worker in department 2.
+
+
+
+					
+				</p>
+				<hr>
+				<p>    
+					<b  >19.How do you optimize queries that contain subqueries? </b><br><br>
+				
+				
+					Optimizing queries with subqueries is strategies to make their execution time and efficiency better. <br>Here are some key approaches:<br>
+				Convert Subqueries to Joins: Wherever possible, replace correlated subqueries with JOINs. JOINs are usually faster because they allow the database to process data in one pass rather than repeatedly executing a subquery.<br>
+				Use EXISTS or IN Wisely: For correlated subqueries, use EXISTS or IN depending on the size of the data set. EXISTS usually performs better on a larger data set while IN is much better on smaller ones.<br>
+				Avoid Repeated Calculations: Move repeated subquery results into a common table expression, CTE or a temporary table to avoid repeated calculation<br>
+				Optimize Subquery Filters: Place efficient filters and indexes on subqueries in such a manner that a minimum number of data should be passed through for processing.<br>
+				Analyzing execution plans. Execution plans will indicate areas that you will have to examine and adjust so that you can minimize 
+
+
+				</p>
+				<hr>
+				<p>  
+					<b >20.How would you use subqueries for data validation or checks before updates? </b><br>
+					
+ 					
+						You could use subqueries to enforce data validation within your queries to ensure certain conditions must be met before an update can occur. <br>For example, you could validate that a new salary is greater than the average salary in a department before updating an employee's salary:<br><br>
+					UPDATE Employees<br>
+					SET salary = 60000<br>
+					WHERE employee_id = 101<br>
+					AND salary < (SELECT AVG(salary) FROM employees WHERE department_id = 5);<br>
+					This is a query to update the salary of an employee under certain conditions. This compares the salary of employee_id = 101 against the average salaries of his or her department 5 colleagues to determine if it is less and if it is, it will update their salary to 60000. Consider if their actual salary is 55,000 and the average of this employee's fellow department 5 colleagues was 58,000. Because his or her salary was below average, the query bumped his or her salary to be equal to the amount being proposed. If his or her salary is already over the average, nothing happens. Such adjustments are made in an intelligent and fair manner based on how the employee's pay is in comparison to others in their department.    
+
+
+
+					
+				</p>
+			<hr>
+				<p>
+					<b >21.How do you combine two or more subqueries in a single query?</b><br>				
+				
+					You can join two or more subqueries in one query by using logical operators such as AND, OR in the WHERE clause. Or you can place a different subquery in any other part of the whole query. for example: SELECT, FROM, HAVING.<br>
+					Example:<br>
+					SELECT name<br>
+					FROM employees<br>
+					WHERE department_id = (SELECT department_id FROM departments WHERE department_name = 'Sales')<br>
+					AND salary > (SELECT AVG(salary) FROM employees WHERE department_id = 5);<br><br>
+					This query selects the names of employees whose work department is 'Sales' and who have a salary greater than the average salary of those employees in department 5. The query first determines which is the department labeled as 'Sales' by looking up in the departments table to get the ID of that department and then it looks into the employees table to find which are the workers in that department. Finally, it calculates the average salary in department 5 and compares them to those in the employee group of 'Sales'.
+
+
+
+
+
+					
+				</p>
+				
+			<hr>
+			</article>								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			<article>
+				<p>
+					<b >22.In what way do you use subqueries to resolve NULL related problems in queries?</b><br>
+					
+					 Subqueries may also handle NULL values. You may eliminate rows containing NULL or you may replace the NULL with a default value. For instance, you would make use of a subquery to determine whether it is NULL and then replace that value with a default:<br>
+				SELECT name,<br>
+				(SELECT COALESCE(salary, 0) FROM employees WHERE employee_id = e.employee_id) AS salary<br>
+				FROM employees e<br>
+				This query fetches names of all employees and salaries for the same, with provision to take care of any missing salary. It checks for every employee on his salary and in the event of no recorded salary that is when the salary is NULL it substitutes by using COALESCE a value of 0 to the NULL. This means that all employees will have a salary value be it only a placeholder of 0. It is a good way of handling incomplete salary data while still producing an evident and complete list of names of employees along with their corresponding salaries.
+
+						
+
+
+
+
+
+					</p><hr><p>
+					<b >23.How a subquery is used to compare data in two or more tables?</b><br>
+					A subquery may be used for comparing information of two or more tables on a condition basis either on keys or related information. In fact, let us go find some employees who have the highest income and yet this income is lower than his department average:<br>
+					SELECT name, salary<br>
+					FROM employees<br>
+					WHERE salary > (SELECT AVG(salary) FROM employees WHERE department_id = employees.department_id);<br>
+					This statement will fetch the names and salaries of the employees whose salary is greater than the average salary of the respective department. It does so by comparing the salary of every employee with the average salary of all employees belonging to the same department that has been computed through a subquery. If an employee's salary is greater than this departmental average then their name and salary appear in the results. This query is particularly useful in identifying top earners in each department which is helpful in pointing out people who stand out in relation to earnings compared to their peer group.
+
+
+
+
+
+
+					</p>
+									
+			</article>
+			<hr>
+			<article>
+				<p>
+					</p>
+			</article>
+			<hr>
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+										Previous Topic==>&emsp;<a href="understanding-sql-joins-examples-faq.html">Joins FAQ.</a> ||&emsp;Next Topic==>
+											<a href="managing-tables-dml-statements-sql-faq.html">Managing Table Using DML FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+											<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

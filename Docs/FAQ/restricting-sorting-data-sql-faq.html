@@ -1,0 +1,765 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>Restricting and Sorting Data in SQL Must Know Interview Questions FAQ</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="Restricting and sorting data SQL, SQL WHERE clause interview FAQ, SQL ORDER BY questions, SQL interview questions FAQ, SQL data filtering interview, Sorting data in SQL, SQL WHERE and ORDER BY FAQ">
+		
+		<meta name="description" content="SQL interviews with this detailed FAQ on restricting and sorting data. Learn how to use WHERE and ORDER BY clauses with top questions, answers and examples."/>
+<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/restricting-sorting-data-sql-faq.html" />
+
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+		</script>
+		<script type="application/ld+json">
+			{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the WHERE clause used for in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The WHERE clause is the filtering Clause in SQL, giving us just the output we really want. It means no longer loading the entire table but rather placing restrictions conditions to show only those rows that confirm to what we are looking for. For instance, in case you were keen to see only those employees getting paid more than ₹50,000, you would write: SELECT * FROM employees WHERE salary > 50000; Without the WHERE clause, the query would return all records — that includes the ones that are not useful right now. This makes it one of the major segments of most queries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the default sorting order when using the ORDER BY clause?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default, SQL sorts the data in ascending order (ASC if you will) whenever ORDER BY is used. Because of this, whenever a query is written without mentioning (ASC or DESC), SQL will sort from smallest to largest. For example, sorting names alphabetically will arrange them from A-Z. For numbers, they will be ordered from smallest to largest. To reverse the order, you must explicitly state DESC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between filtering data with WHERE and HAVING?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The WHERE clause filters rows before any grouping or aggregation takes place. For example, you would use WHERE to filter employees based on their salary. HAVING is used after the data has been grouped by GROUP BY and is used to filter the grouped data. For example, to filter groups with an average salary greater than ₹50,000, you would use HAVING."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the LIKE operator used for pattern matching in the WHERE clause?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The LIKE operator is used for pattern matching in SQL. It helps in finding matches for a specified pattern. Wildcards such as '%' (for any number of characters) and '_' (for a single character) are used. For example, SELECT * FROM EMPLOYEES WHERE name LIKE 'John%' will return names that start with 'John'."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do logical operators like AND, OR and NOT help in combining filtering conditions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Logical operators like AND, OR, and NOT help combine multiple conditions in SQL queries. AND ensures that all conditions must be satisfied, OR returns results for any condition that is satisfied, and NOT excludes results that match a given condition. These operators allow you to create more refined filtering conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does SQL handle NULLs in an ORDER BY?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SQL treats NULL values differently when sorting. By default, NULLs are placed at the end when sorting in ascending order and at the beginning when sorting in descending order. You can use keywords like NULLS FIRST or NULLS LAST to control the position of NULLs in the sorted result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you sort on a column that contains NULL values and another valued column together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, SQL allows you to sort a column containing NULL values along with another column that contains actual data. By default, NULL values will be sorted at the top in ascending order. You can explicitly control the order of NULLs using NULLS FIRST or NULLS LAST."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Write an SQL query that gets the list of employees sorted by their department ID in ascending manner with NULLs last.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can use the following SQL query: SELECT * FROM employees ORDER BY department_id ASC NULLS LAST; This query sorts the employee table in ascending order by department_id and places NULL values at the end."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the COUNT() aggregate function in SQL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The COUNT() function is used to count the number of rows in a table or the number of non-NULL values in a specific column. For example, SELECT COUNT(*) FROM employees will return the total number of employees in the table."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the significance of NULL in the ORDER BY clause?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In SQL, NULL values are treated differently when sorting. By default, NULLs are considered the smallest value when sorting in ascending order, and the largest value when sorting in descending order. You can control the position of NULLs using NULLS FIRST and NULLS LAST."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to use DISTINCT to remove duplicates from one column but keep values from other columns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The DISTINCT keyword removes duplicates from the specified column(s). For example, SELECT DISTINCT department_id FROM employees will return a list of unique department IDs, eliminating any duplicates."
+      }
+    }
+  ]
+}
+
+
+</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<strong><a href="../index.html" class="logo"><strong>SankalandTech Tutorials</strong></a></strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 class="bgc">Restricting and Sorting Data in SQL: Essential Interview Questions FAQ.</h1>
+											
+													
+				<hr>
+				
+				<h3>1.What is the WHERE clause used for in SQL?</h3>				
+				<p>
+			The WHERE clause is  the filtering Clause in SQL, giving us just the output we really want. It means no longer loading the entire table but rather placing restrictions conditions to show only those rows that confirm to what we are looking for.<br>
+
+		For instance, in case you were keen to see only those employees getting paid more than ₹50,000, you would write it this way:<br><br>
+
+		SELECT * FROM employees WHERE salary > 50000; <br><br>
+
+		Without the WHERE clause, the query would return all records — that includes the ones that are not useful right now. This makes it one of the major segments of most queries.<br>
+
+		The filtering can be done on exact value, a certain range whether defined dates or numbers or even patterns in text. So whether checking for products in a category or customers from a certain city. The WHERE clause filters large amounts of data and helps you get only the most useful and relevant information.
+						
+
+				
+					</p>
+					<hr>
+					
+					<h3>2.How does the ORDER BY clause work on data returned in a query?</h3>
+					<p>
+						The ORDER BY clause is a very useful feature of SQL that allows arranging the data that comes back from a particular query. You can sort either by ascending order (ASC) or descending order.<br>
+
+						For example, if you want to see a listing of all the employees sorted by their salaries from highest to lowest, you might issue this command:<br>
+
+						<br>SELECT * FROM employees ORDER BY salary DESC;<br>
+						<br>If you did not state either ASC or DESC, SQL will use ascending order, which is from low to high. In contrast, if you want to reverse this order (highest to lowest), you simply add DESC to your query.<br>
+
+						Sorting data aids in understanding. It organizes the information in such a way that it is easier for someone to analyze and compare things based on the data, especially if there are huge amounts of data involved. For example, it would probably be easier to find out who the highest paid employee is, if the data were descending on salary.
+											
+
+					
+				</p>
+				<hr>
+				
+				<h3>3.What is the default sorting order when using the ORDER BY clause?</h3><p>
+				
+				By default, SQL sorts the data in ascending order (ASC if you will) whenever ORDER BY is used. <br>Because of this, whenever a query is written without mentioning (ASC or DESC)if the sorting will be ascending or descending, SQL will sort from smallest to largest.<br>
+
+				An example is sorting names alphabetically, wherein SQL arranges them from A-Z.<br> For numbers, it is just the same, they will be ordered from the smallest to the largest number.<br>
+
+				To reverse the order, that is to have a sort from the largest to the smallest, you have to explicitly state DESC. Thus, in essence, the default order of sort will be ascending unless otherwise informed to SQL.
+
+
+			    </p>
+			    <hr>
+			   
+			    <h3>4. Can you sort data in both ascending and descending orders in one query? How?</h3>
+			     <p>
+				Yes, sorting data according to multiple columns or mixing ascending and descending orders all in the same query is possible. <br>
+				For example, suppose you want to retrieve employees  where the department is sorted from A to Z  and within that department  employees salaries should be sorted from lowest to highest  you can use this query now:<br>
+
+				<br>SELECT employee_id, first_name, salary, department FROM employees ORDER BY department ASC, salary DESC;<br>
+
+				<br>In this query:<br>
+
+				-The department column is sorted in an ascending order (A-Z).<br>
+
+				-A salary column is descending within each department (from highest to lowest).<br>
+
+				This method helps arrange the data so that it can be friendly for everyone to read and grasp. Most importantly, it is useful when working with extensive data sets, making them far more approachable and easier to analyze.
+				
+				
+				
+			
+		</p>
+		<hr>
+		
+		<h3>5. What is the difference between filtering data with WHERE and HAVING?</h3>
+		<p>
+		The main difference is when they are used during the query.
+
+			The WHERE clause filters rows before any grouping or aggregation takes place. Imagine you have numbers of emmplyees inforation  and you are looking for employees  with a salary of over ₹50,000.<br> You would first have to discard salaries that do not meet this criterion before organizing the rest into categories.<br>
+
+			So, if you want to filter employees based on their salary, like ₹50,000 or more, you'd use WHERE. That is, it helps you filter the data quite early on.<br>
+
+			Whereas HAVING is used after the data has been grouped together through GROUP BY.<br> For example, the grouping might have been done across departments or job roles and now you want to filter those groups. You can now ask the question, "Which department has an average salary greater than ₹50,000?" This is where HAVING will come in.<br>
+
+			In simpler terms: <br>
+
+			WHERE is like choosing individual employees  based upon specific salary.<br> 
+			HAVING is like choosing entire groups on the basis of an overall summary (like average salary).<br>
+
+
+
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/sql-restricting-sorting-data-interview-questions.jpg" width="430" height="340" alt="SQL interview questions on restricting and sorting data with WHERE and ORDER BY clauses.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							     	
+							     	<h3>6.What is the purpose of the BETWEEN operator in data filtering?</h3>
+							     	<p>
+							     		BETWEEN is used to filter data in a certain range thus being more acceptable, easyand readable than using >= or <=. <br>Think of it as a filter on a shopping site, when you are looking for a product of a price range, all you have to do is key in the minimum and maximum price and the website shows products only in that range.<br>
+
+							So, you're looking to find products whose prices are between ₹50 and ₹100. The SQL code will be written like this:<br> 
+
+							SELECT * FROM PRODUCTS WHERE price BETWEEN 50 AND 100<br>
+
+							This will fetch all products priced between ₹50 and ₹100, including both ₹50 and ₹100. <br>It is a very compact and user friendly way to filter data when working with ranges such as dates, prices, or ages.
+														     	
+															</p><hr>
+								
+								<h3>7.What is the LIKE operator used for pattern matching in the WHERE clause?</h3>
+								<p>
+								The LIKE operator has an excellent capacity for pattern searching wherein the pattern may not be identical. It is like one searching for information on a cell phone, upon searching for "John", the cell phone lists names like "John", "Johnny", "Johnathan", etc. This operator assists in locating various permutations of names (or any other data) that follow a certain pattern.<br>
+
+						Wildcards that can be used:<br>
+
+						% &emsp;for any number of characters. <br>
+						_ &emsp; for a single character.<br>
+
+						As you are looking for employees' names that start with "John", you will write:<br>
+
+						<br>SELECT * FROM EMPLOYEES WHERE name LIKE 'John%'<br>
+
+						<br>This will give you all the names that start with John, such as John, Johnny, Johnathan, and so on. It is a powerful tool to use when exact matches are simply not possible or are impractical.
+														
+
+
+						<hr>
+						
+						<h3>8. What is the IN operator used for while filtering data?</h3><p>
+						The IN operator is helpful for filtering a value against any number in a given list, simply put, it presents a cleaner way than writing many OR conditions.<br>
+
+				Assume that you are looking for employees who belong to a targeted department — let us say the department IDs 101, 102 and 103. Rather than writing:<br>
+
+
+				<br>SELECT * FROM EMPLOYEES WHERE department_id = 101 OR department_id = 102 OR department_id = 103<br>
+				<br>The IN operator gives a more straightforward format to the previous clause:<br>
+
+
+				SELECT * FROM EMPLOYEES WHERE department_id IN (101, 102, 103)<br>
+				This makes your query a lot neater and easier to read, especially if you have a long list of values to check for. It becomes easier and a more efficient way to filter records based on multiple options.
+						
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				
+				<h3>9. How do logical operators like AND, OR and NOT help in combining filtering conditions?</h3><p>
+
+				While filtering data, it is usually necessary to apply more than one condition simultaneously.<br> These logical operators AND, OR and NOT are employed to combine these conditions so you can obtain more refined results.<br>
+
+					The AND operator tells that all conditions must be matched. Let us say that you would like to find employees that belong to department ID 101 and earn more than ₹50,000.<br> Here, you would write:<br>
+
+
+					<br>SELECT * FROM epmloyees WHERE department_id = 101 AND salary > 50000<br><br>
+					Only employees from department 101 with a salary greater than ₹50,000 will be returned here.<br>
+
+					On the contrary, the OR operator gets any result for which at least one condition is satisfied. For instance:<br>
+
+
+					<br>SELECT * FROM epmloyees  WHERE department_id = 102 OR department_id = 103<br><br>
+					This will return employees from either department 102 or 103.<br>
+
+					Use NOT when you wish to exclude certain results. <br>For example, to find the employees who do not belong to department 104:<br><br>
+
+
+					SELECT * FROM epmloyees  WHERE NOT department_id = 104<br><br>
+					These logical operators are a way for you to create more flexible and powerful queries by combining together different filtering rules according to your needs.
+				
+					
+				
+			</p>
+			<hr>
+			
+				<h3>10. Can aggregate functions be used in the WHERE clause? Why or why not?</h3><p>
+
+					 No, as you don't put aggregate functions such as SUM(), AVG(), and COUNT() directly into the WHERE clause. This is because the WHERE clause filters rows before any grouping or aggregation. <br>
+
+				If you are filtering individual employees - let's say those with a salary above ₹50,000  then WHERE is good:<br>
+
+
+				<br>SELECT * FROM employees WHERE salary > 50000<br><br>
+				But if you are filtering grouped data- for example departments with an average salary greater than ₹50,000 then you would use the HAVING clause because it works after the grouping. <br>
+
+				The expression would look like this:<br>
+
+
+				<br>SELECT department_id, AVG(salary)<br>
+				FROM employees<br>
+				GROUP BY department_id<br>
+				HAVING AVG(salary) > 50000<br><br>
+				To sum up, WHERE filters rows, HAVING filters groups that have been created through GROUP BY and aggregate functions.
+										
+			</p>
+			<hr>
+			
+				<h3>11. How does SQL handle NULLs in an ORDER BY?</h3><p>				
+				SQL considers NULL as a different data type when sorting since it represents an unknown or missing value and thus cannot be treated like any other numeric or text value.<br>
+
+				In most SQL implementations, the usual treatment is:<br>
+
+				Sorting in ascending order by the column (ORDER BY column ASC) will generally place all NULL values at the end of the list.<br>
+
+				Sorting in descending order (ORDER BY column DESC) will generally see NULLs come in first.<br>
+
+				Considering an example, consider an employee table, where all employees with no commission (i.e., value is NULL) should be sorted by commission:<br>
+
+				COMMISSION. ORDER BY will sort on ASC; Thus, those employees with a commission in amounts like 500 or 1000 will be displayed first, while employees with (NULL) would be displayed at the end.<br>
+
+				Some other databases will allow you to specify keywords like NULLS FIRST or NULLS LAST that control the display of NULLs:<br>
+
+
+				<br>SELECT * FROM employees ORDER BY commission ASC NULLS FIRST;<br><br>
+				This would bring the NULL values to the top, even in ascending order.<br>
+
+				Understanding NULL behavior during sorting is very important in working with incomplete data so that missing values are not accidentally ignored or misread during the analysis.
+
+
+				<br>
+				</p>
+				
+					<hr>
+
+					
+					<h3>12. What is the default position of NULL values in an ascending or descending sort?</h3><p>NULLs are lowest values in an ascending sorting scheme, but they are the highest values in a descending order. Hence, when an ORDER BY clause is set as ORDER BY column ASC, NULLs come first. On the other hand, when an ORDER BY clause is set as ORDER BY column DESC, NULLs come last. If you want to change this setting you will have to set NULLS FIRST or NULLS LAST in your select statement to control the placement of NULLs.
+
+			
+					</p>
+					<hr>
+
+					
+					<h3>13. What statements can you make to SQL that make explicit that NULLs appear first or last in the sort?</h3><p>
+
+						NULLS FIRST or NULLS LAST in the ORDER BY clause, in case you want to control NULLs positions for sorting in SQL. For instance, in case you wish NULL values appear at last while sorting in ascending order, then you have ORDER BY column ASC NULLS LAST. This will explicitly move the NULL values to the last of the sorted data. NULLS FIRST can be used for the NULLs come first in the result.
+					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+										
+										<h3>14. Can you sort on a column that contains NULL values and another valued column together? Explain.</h3><p>
+										Yes, SQL gives you that option. You can sort your records using a column that has NULL values along with another column that has actual data. This kind of thing is very common in the real world, where some fields are optional or left blank.<br>
+
+							Consider This Example:<br>
+							Consider that a list of employees has an additional record for a column called bonus. Not all employees get a bonus, so for some of them, this column has NULL.<br> So you would like to sort the employees list as follows:<br>
+
+							By the amount of bonus received (from low to high), and:<br>
+
+							Then, according to their first name in alphabetical order.<br><br>
+
+							Here is how you present the SQL query:<br><br>
+
+							SELECT employee_id, first_name, bonus <br>  
+							FROM employees  <br>
+							ORDER BY bonus ASC, first_name ASC;<br><br>How Does SQL Handle This?<br><br>
+							1. It first goes to column bonus. It prefers the NULL values to be in the topmost place by default when you sort in ascending order.<br>
+
+							2. Further, it sorts all records that have the same bonus (or NULL) by first_name, A to Z.<br>
+
+							So whether or not the bonus column has missing values (NULL), SQL will still present a neat-ordered result. This second column comes in handy in breaking ties or organizing rows in the event where the bonus is the same or missing.<br>
+
+							Want to Move NULLs to the Bottom?<br>
+							In instances where you don't want NULL values to show up at the top, you can use:<br>
+
+							<br>SELECT * FROM employees ORDER BY bonus ASC NULLS LAST, first_name ASC;<br><br>
+							It makes the list more valuable, especially if you want those employees with bonuses to be on top and those without bonuses go down.
+
+
+							
+							 </p><hr>
+						 
+
+					<h3>15.What if the ORDER BY clause contains an unselected column in the SELECT statement?</h3><p>
+					It is quite possible that any column can be put in the ORDER BY clause which might not at all appear in the SELECT list. This is one of the important things in SQL allowing to decide what an output should look like but not what is sorted out on the result set.<br>
+
+				For Example:<br>
+				An employee table now has an employee_id, a first_name, a department_id, and a hire_date.<br>
+
+				Next, you want to display employee ID and name but want to add sorting by the date each employee was hired (hire_date). You may not want to put hire_date in your output at the end, but you can sort by it.<br>
+
+				Here is the SQL query:<br>
+
+				<br>SELECT employee_id, first_name <br>
+				FROM employees <br>
+				ORDER BY hire_date ASC;<br>
+
+				<br>What is happening here?<br>
+				This means employee_id and first_name are selected from the table.<br>
+
+				However, the resulting output is sorted by the hire_date column.<br>
+
+				Although the hire_date is not possessed by the output, SQL makes use of it behind the scenes to order the data.<br>
+
+				It keeps your output clean and focused while benefiting from an additional layer of sorting.
+					
+				</p><hr>
+				
+					<h3>16.Write an SQL query that gets the list of employees sorted by their department ID in ascending manner with NULLs last.</h3><p>
+					SELECT *<br>
+					FROM employees<br>
+					ORDER BY department_id ASC NULLS LAST;<br>
+					The entire Employee table can be accessed by this query the data returned will be sorted in ascending order according to department_id. NULL has the first position in the order, thus, it is not very readable output. To fix this, the NULLS LAST clause pushes the rows with NULL values to the end of an ordered list.<br> For instance, if the department_id has the values 101, 102, NULL, 103 then the result will be sorted as 101, 102, 103, NULL. They are especially important when dealing with incomplete data, making the output a little bit cleaner and more intuitive.
+					
+
+					
+				</p>
+			</article>
+			<article>
+				<p>
+				</p>
+			</article>
+			<hr>
+			<article>
+				
+
+				<h3>17.Write one SQL query that gives all transactions for which the Amount is more than ₹1000.</h3><p> The results have to be sorted by the TransactionDate in ascending order, but, where applicable, if the TransactionDate is NULL, those rows should appear at the end. In cases of having multiple transactions sharing the same date, further sorting them must be done by the Amount in descending order, thereby bringing higher-value transactions first.<br><br>
+
+
+					The following SQL query:<br>
+
+					SELECT TransactionID, CustomerID, Amount, TransactionDate<br>
+					FROM Transactions<br>
+					WHERE Amount > 1000<br>
+					ORDER BY TransactionDate ASC NULLS LAST, Amount DESC;<br>
+					<br>Explanation:<br>
+					WHERE Amount > 1000<br>
+					This filters out the records to have then that only transactions with the amount greater than ₹1000 are included into the result set. Other, smaller transactions are excluded.<br>
+
+					<br>ORDER BY TransactionDate ASC NULLS LAST<br>
+					This has the transactions arranged in order by their date in ascending order (oldest to newest). Any transactions that have no date (i.e., the date is NULL) will be at the end of the list-thus reserving the meaningful records upfront.<br>
+
+					<br>Amount DESC<br>
+					When two or more transactions share the same date, this part ensures they are sorted by the transaction amount, starting with the highest value. This is helpful when you want to quickly identify the most valuable transactions for each date.
+					
+					
+				</p>
+				<hr>
+				<h3>18.Write an SQL query that will return a list of students who have grades between 70 and 90 ordered by grade in descending order.</h3><p>
+					SELECT * FROM students<br>
+					WHERE GRADE BETWEEN 70 AND 90<br>
+					ORDER BY grade DESC;<br>
+					This SQL statement fetches all rows in the students table whose grade is between 70 and 90 inclusive. The predicate forces the server to return only those rows that contain grades within this range. Following this filtering process the query orders the results by the grade column in descending order ORDER BY grade DESC. This will mean students whose grades are nearer to 90 appear first in the result set thus making it easier to view top performers within this grade range.
+					
+
+					
+				</p>
+				<hr>
+				   
+					<h3>19.What is the Difference between GROUP BY and ORDER BY in SQL.</h3><p> 
+					Basically, grouping and ordering are the two types of organizing data in SQL. However, their purposes totally differ. GROUP BY groups together rows that have identical values in specified columns so that aggregate functions can be used on them.<br> For example, to find out the total salary in each department, GROUP BY gives the result with the department-wise salary information that is added up for that department.<br> After that, the ORDER BY clause sorts the modified result set either in ascending or descending order based on one or more columns. Therefore, ORDER BY comes into action after the aggregation has been done, thus making the final output readable and meaning-giving.<br><br>
+
+					The core difference between GROUP BY and ORDER BY is in their application and function on data.<br> GROUP BY caters to the aggregation of data, ORDER BY caters to the sorting of data. <br>For instance, GROUP BY will group employees on a departmental basis, whereas ORDER BY will sort those groups by total salary descending.<br> GROUP BY works by reducing the number of rows in the result set for the groups, whereas ORDER BY leaves all rows in the alphabetized format. They can run parallel to each other in complex queries in which GROUP BY aggregates some information and ORDER BY sorts the result set to produce meaningful and well-defined output.
+								
+				</p>
+				<hr>
+				
+					<h3>20.What is the COUNT() aggregate function in SQL?</h3><p>  
+					The COUNT() function counts the number of rows for a table or non NULL values for a specific column. For example, SELECT COUNT(*) FROM employees; will count the number of employees present in the table. You can count some conditions too. For example, SELECT COUNT(salary) FROM employees WHERE department = 'IT'; would count the number of employees from the IT department with some salary. Most commonly it is used along with GROUP BY to count number of records in each group.
+					
+
+					
+				</p>
+			<hr>
+				
+					<h3>21.How can you optimize a query that uses ORDER BY on an enormous dataset?</h3><p>
+					Use an index on the column being sorted in an ORDER BY statement. This causes the database to return your query faster because it needs to only sort and find the data. If you have a query that frequently orders by employees by salary an index on the salary column can speed that query up. In general, avoid ordering large result sets without filtering because such a query is going to slow you down. You can also limit the number of rows returned  if only a small amount of sorted data is needed.
+					
+
+					
+				</p>
+				
+			<hr>
+			</article>								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			<article>
+				
+					<h3>22.Explain the importance of knowing the difference between ORDER BY and GROUP BY.? </h3><p>
+					Knowing the difference between ORDER BY and GROUP BY is important mainly because they serve very different purposes. ORDER BY sets the order of the resulting set of rows, that is either ascending or descending, based on one or more selected columns. This means it is more or less only concerned about ordering the data. <br>Whereas GROUP BY refers to the action of grouping records based on a particular common property usually used together with aggregate functions like SUM(), AVG(), or COUNT() to summarize the data for example by total sales per region or average salary per department. ORDER BY and GROUP BY, when applied correctly, create very efficient and useful query writing. However, if misused, one can get severely misguided with the incorrect results or overly complex queries.
+					
+
+					</p><hr>
+					<h3>23. What is the significance of NULL in the ORDER BY clause?</h3><p>
+					
+					Special rule applies in the case of NULL while ordering values in ORDER BY clause. By default, NULLs are considered the smallest value and sorted before other values in ascending order (ASC). On the other hand, NULLs are treated as the greatest value and sorted after other values in case of descending order (DESC). You can enforce the ordering of NULLs yourself, as to whether they should appear at the start or at the end of the sorting. You can track NULLs explicitly into your result set with the use of NULLS FIRST and NULLS LAST keywords. These keywords can be helpful in the presentation of your data in a way that reflects missing or undefined variables of interest.</p>
+									
+			</article>
+			<hr>
+			<article>
+			
+					<h3>24. How to use DISTINCT to remove duplicates from one column but keep values from other columns?</h3>	<p>
+					The DISTINCT keyword in SQL eliminates duplicate values in the result set.<br> If one wants to get a list of unique values from a column, say, from the employees table, different department_ids can be queried:<br>
+
+						<br>SELECT DISTINCT department_id FROM employees;<br>
+
+						<br>A unique list of department IDs is fetched from the employees table. Normally, if more than one employee belongs to the same department, the department IDs will be repeated. But with the use of the DISTINCT keyword, the query ensures that every department ID is only shown once in the results. This is useful if you want to see all the distinct departments in your organization without duplicates. Thus your data is cleaner and organized, especially while dealing with large sets of information. Hence, DISTINCT helps simplify your data, summarizes it, and only displays unique values.<br>
+
+						This can be worked out using the GROUP BY clause. By grouping the rows based on one column, you may apply useful functions such as COUNT() or MAX() onto the other columns. <br>For instance, to count how many employees there are for each department, one can write:<br>
+
+						<br>SELECT department_id, COUNT(*) AS employee_count<br>
+						FROM employees<br>
+						GROUP BY department_id;<br>
+
+						<br>This query will fetch one row per department and count the employees without repeating any department ID.
+										
+				</p>
+
+
+
+
+
+
+
+
+
+
+			</article>
+			<hr>
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+											Previous Topic==>&emsp;<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrive data Using SELECT Statement FAQ</a> ||&emsp;Next Topic==>
+											<a href="single-row-functions-customize-output-sql-faq.html">Single Row function FAQ.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="../../sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="../../Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+										<b>  Topics for Account Management Case Study</b><br>
+											
+		<a href="../../account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="../../account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="../../account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="../../account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="../../account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

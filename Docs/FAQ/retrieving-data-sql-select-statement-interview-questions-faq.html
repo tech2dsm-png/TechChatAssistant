@@ -1,0 +1,570 @@
+<!DOCTYPE HTML>
+<!--
+	
+	
+	
+-->
+<html>
+	<head>
+		<title>Top 22 SQL SELECT Interview Questions with Answers</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="keywords" content="SQL SELECT interview questions, SQL data retrieval, SQL SELECT syntax, SQL DISTINCT, SQL WHERE clause, SQL JOIN examples, SQL GROUP BY, SQL HAVING clause, SQL LIMIT OFFSET, SQL SELECT from multiple tables, SQL SELECT vs SELECT column, SQL IS NULL, SQL filtering queries, SQL query examples, SQL SELECT FAQs">
+		
+		<meta name="description" content="Master SQL SELECT queries with these 22 real interview questions. Covers syntax, DISTINCT, filtering, JOINs and best practices for data retrieval."/>
+<link rel="canonical" href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/retrieving-data-sql-select-statement-interview-questions-faq.html" />
+
+
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/intstyle.css" />
+		<script>
+					document.addEventListener("contextmenu", function(event)
+					{
+						event.preventDefault();
+						    
+					}, false);
+				</script>
+					<script type="application/ld+json">
+						{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the SQL SELECT statement do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The SQL SELECT statement retrieves data from a database table. More than one table can be queried using the SELECT statement, and specific data can be retrieved either fully or conditionally. It’s the heart of database operations as it enables presenting stored information in a structured format for further processing, analysis, or reporting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between SELECT * and SELECT column_name?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SELECT * retrieves all columns from the table, while SELECT column_name retrieves only specified columns. Using SELECT column_name improves performance by limiting unnecessary data retrieval, which is especially useful for large tables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the syntax for getting a subset of columns out of the table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the SELECT statement specifying only the required columns: SELECT column1, column2 FROM table_name. For example: SELECT name, salary FROM employees. This optimizes query performance by fetching only needed data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you limit the number of rows returned in a result set?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "To limit rows, use database-specific syntax: ROWNUM in Oracle, LIMIT in MySQL/PostgreSQL, and TOP in SQL Server. LIMIT can also be used with OFFSET for pagination. These techniques help improve performance by returning only the needed rows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you retrieve data from multiple tables using the SELECT statement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Use JOINs (INNER JOIN, LEFT JOIN, RIGHT JOIN) in a SELECT statement to retrieve data from multiple tables based on a common column. Example: SELECT column_name FROM table1 INNER JOIN table2 ON table1.column = table2.column."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you use a SELECT statement to include the contents of two tables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use a JOIN clause like INNER JOIN to fetch rows with matching values from both tables. Example: SELECT t1.col, t2.col FROM table1 t1 INNER JOIN table2 t2 ON t1.id = t2.id."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you apply the SELECT statement to filter data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the WHERE clause with conditions to filter data. Example: SELECT column_name FROM table_name WHERE condition. Conditions can use operators like =, >, <, or LIKE for pattern matching."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is GROUP BY used for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GROUP BY groups rows with the same values in specified columns and is often used with aggregate functions like COUNT(), SUM(), etc. Example: SELECT dept, COUNT(*) FROM employees GROUP BY dept; summarizes data by department."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you select multiple columns in one go from multiple tables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, using JOINs. For example: SELECT t1.col1, t2.col2 FROM table1 t1 INNER JOIN table2 t2 ON t1.id = t2.id. This allows you to retrieve relevant columns from multiple related tables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the IN operator in a SELECT statement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use IN to filter by a set of values. Example: SELECT * FROM table_name WHERE column_name IN ('val1', 'val2'). It’s more concise and efficient than using multiple OR conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Explain how you fetch data from the table which contains NULL values?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use IS NULL in the WHERE clause. Example: SELECT * FROM table_name WHERE column_name IS NULL; to get rows with NULL values. Use IS NOT NULL to get rows with actual values."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a use for conditions in the selection of a subset of data from a table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Conditions are used in WHERE clause to filter data. Example: SELECT * FROM table_name WHERE column_name = 'value'; retrieves only rows that meet specific criteria like =, >, <, LIKE, IN, etc."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you use the DISTINCT keyword so that you receive no duplicate records?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DISTINCT eliminates duplicate rows from the result set. Example: SELECT DISTINCT column_name FROM table_name; returns only unique values for that column."
+      }
+    }
+  ]
+}
+
+
+		</script>
+		
+		<style>
+				
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="" class="logo"><strong> Retrieving data using SELECT statement Intervie questions SQL </strong> </a>
+									
+								</header>
+
+							<!-- Banner -->
+								<section id="banner">
+									<div class="content">
+										<header>
+											
+											
+										</header>
+										<article>
+											<h1 class="bgc">Top 22 SQL Interview Questions on Retrieving Data Using SELECT</h1>
+											
+													
+				<hr>
+				
+				<h3>1.What does the SQL SELECT statement do? </h3><p>
+				
+				The SQL SELECT statement retrieves data from a database table. More than one table can be queried using the SELECT statement and the exact data that a user wishes to view can be retrieved either in its entirety or data conditioned upon. This is the statement heart of database operations as it enables a user to present stored information in a structured format. Results that are returned by a SELECT query can be processed for further analysis or reporting or processing this is one of the most frequently used SQL commands.
+
+				
+					</p>
+					<hr>
+				
+					<h3>2.What is the syntax of SELECT in retrieving all columns in a table?</h3>
+					<p>
+					
+					One can extract all columns from a table by using the SELECT statement combined with an asterisk ‘*’ as a wildcard for column selection. For example, SELECT * FROM table_name; fetches all columns along with their corresponding rows of the table specified. This is useful when you want to view all the data in a table, especially when you are unsure of exactly which columns you will need or if you want to view an entire dataset.
+
+					
+				</p>
+				<hr>
+			
+				<h3>3.What is the difference between SELECT * and SELECT column_name?</h3><p>
+					
+				SELECT * selects every column from corresponding table, whereas SELECT column_name is specific to the column being retrieved from the rows in results. <br>The major difference lies on data retrieval, for if you fetch everything using SELECT *, it will fetch all columns for each row included in your results-meaning this is used when you want to work with your data in the table in its entirety. If you want to retrieve just a few columns, SELECT column_name is the better way to go.<br> This shows which columns to pick up, thus avoiding unnecessary data and making performance improvements to the way the query works.<br> SELECT column_name is usually much more efficient, especially in large tables, as the quantity of data being fetched is limited.
+
+
+			    </p>
+			    <hr>
+			    
+			    <h3>4.How Do you read or retrieve distinct values for a column?</h3>
+			    <p>
+				You use the DISTINCT keyword along with your SELECT statement to pull distinct values from a column. Thus, this keyword would remove all the duplicate values and it would display only unique entries in the result set. For example: 'department id column' would require distinct department ids and must know about departments without repetition.<br> Your query would consist of:<br>
+
+			<br>SELECT DISTINCT department_id FROM employees; <br>
+			<br>Your query will make use of this, as it will return the department ids only, without duplicates. This is essential since it is specific to ways of eliminating redundancy in data ensuring that analysis is conducted on a unique information basis.
+
+
+	
+			
+		</p>
+		<hr>
+		
+		<h3>5.What is the syntax for getting a subset of columns out of the table?</h3><p>
+			   
+       	SELECT statement in this case, with the required columns specific in it, if you do not need certain columns. <br>Here goes the basic syntax: <br>
+
+				<br>SELECT column1, column2, ... FROM table_name;<br>
+				<br>So, if we just needed to obtain those from the employee table:<br> 
+
+				<br>SELECT name, salary FROM employees; <br>
+				In this manner, you are just fetching what you truly need but in terms of optimizing your query especially when you're working in large databases. It means lesser data transferred and an improved performance concerning query itself.
+
+		
+
+
+			</p>
+			
+				</article>
+                 <article>
+				<p>	</p>
+				</article>
+										
+									
+										
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										
+									</header>
+									<div>
+										<article>
+											
+											<div >
+												
+										<p> <img src="images/sql-select-interview-questions-data-retrieval.jpg" width="430" height="340" alt="SQL SELECT query retrieving data example with database illustration.">
+											
+
+
+ 
+												</p>
+											</div>
+										</article>
+										
+										
+									
+									
+									<article>
+										<p>
+										
+					
+
+									
+								</p>
+									
+				                
+								
+								</article>
+									<article>
+							
+							     	<h3>6.How do you limit the number of rows returned in a result set?</h3><p>
+							     	
+									 To limit the number of rows returned in a result set, different database systems have their own syntax. In Oracle ROWNUM is used to limit the number of rows. however, a crucial point to remember is that ROWNUM applies before any sorting in the query, so if sorting is needed, it's best to surround it with a subquery. In MySQL and PostgreSQL the LIMIT clause is used for specifying the maximum number of rows to be returned and it can also combine with OFFSET in order to skip a certain number of rows. therefore, it is the best tool for application pagination. SQL Server uses the keyword TOP usually written immediately after the SELECT keyword for limiting the number of the returned rows like LIMIT does in the other databases. All of these strategies remove all the unnecessary rows in a result set in order to improve performance concentrating data output that is based on the needs of a query.
+							     	
+								</p><hr>
+								
+								<h3>7.How to sort a result set in ascending or descending order? </h3><p>
+								
+								To sort a result set, you can use the ORDER BY clause in SQL. You can define the column by using which you want to sort your results. You can also define the sorting order as either ASC for ascending or DESC for descending. For example, SELECT column_name FROM table_name ORDER BY column_name ASC; will sort in ascending order while `DESC` would do it in descending order. Sorting organizes data in such a way that helps in easy analysis and or displays.
+
+
+						<hr>
+						
+						<h3>8.Can you retrieve data from multiple tables using the SELECT statement?</h3><p>
+						You can get values from different tables using the SELECT statement with various types of joins like INNER JOIN, LEFT JOIN and RIGHT JOIN. These joins enable fetching data from more than two correlated tables based on a common column. For example, SELECT column_name FROM table1 INNER JOIN table2 ON table1.column = table2.column;. It fetches the values from both the tables by comparing the column values.
+					
+				</p>
+				<hr>
+			</article>
+			<article>
+				
+				<h3>9.How do you use a SELECT statement to include the contents of two tables?</h3><p>
+					
+					You use the JOIN clause to specify how the two tables are related. The most common type is INNER JOIN that returns only rows with matching values in both tables. For example, SELECT table1.column, table2.column FROM table1 INNER JOIN table2 ON table1.common_column = table2.common_column; it will bring data from both the tables where the value in common_columns matches. Other joins like LEFT JOIN or RIGHT JOIN can be used accordingly based on the output.
+					
+				
+			</p>
+			<hr>
+			
+				<h3>10.What is CROSS JOIN?</h3><p>
+				A CROSS JOIN is a kind of join which returns the Cartesian product of two tables. This means that it combines each row of the first table with every row of the second table regardless of whether there is a match between the rows. For example, SELECT * FROM table1 CROSS JOIN table2; will return a result set containing every possible combination of rows between the two tables. This join type is helpful in cases where you need all possible pairings, for example, when creating combinations or permutations.							
+			</p>
+			<hr>
+			
+				<h3>11.How do you apply the SELECT statement to filter data?</h3><p>
+				 The WHERE clause is essentially to put restrictions limiting the rows that can qualify  to the results. For example, SELECT column_name FROM table_name WHERE condition says that it will return only those rows for which the condition is true.<br> The conditions can be of various kinds such as =, >, < or LIKE pattern matching, and this is how we filter data within those predetermined parameters, ranges or text referents. 
+
+
+				
+				</p>
+				
+					<hr>
+
+					
+					<h3>12.How can you handle duplicate rows in SQL statements?</h3><p>
+					The DISTINCT keyword found in SQL is capable of removing duplicate rows from appearing in queries.<br> SELECT DISTINCT column_name FROM table_name;<br> returns unique values in a specified column, thereby removing any repeated rows.<br> To eliminate columns expected with duplicates that are undesired, it works very well. For example anomalies could be in producing a listings of unique products IDs or records customer IDs.
+
+
+
+			
+					</p>
+					<hr>
+
+			
+					<h3>13.What is GROUP BY used for? </h3><p>
+					The GROUP BY clause in SQL groups rows that have the same values in specified columns into summary rows. It is most often used in conjunction with aggregate functions, such as COUNT(), SUM(), AVG(), MAX(), and MIN(), to create calculations across all the rows in one group. Example: SELECT column_name, COUNT(*) FROM table_name GROUP BY column_name; you will group the data on the column you specify and return the count of rows for each of those groups. This is useful in scenarios where you want to summarize data, like summing sales per product.
+					
+									</p>
+									<hr>
+         						</article> 
+         						
+         						 <article>
+         						 	<p> 
+         						 	</p>
+         						</article> 
+         						
+         																	
+									<article>
+									
+										<h3>14.What is the purpose of using the HAVING clause in SQL? </h3><p>
+										The HAVING clause in SQL is used when the situation is such that you need to filter results after a GROUP BY operation has taken place. The HAVING clause filters groups of rows resulting from the GROUP BY clause, while WHERE filters rows before doing the grouping. For example, the following statement would return groups where the count of rows is more than 5: SELECT column_name, COUNT(*) FROM table_name GROUP BY column_name HAVING COUNT(*) > 5; This allows for filtering on grouped data that can't be done in WHERE - exclude groups that do not meet some criteria.
+
+							<br>
+							 </p><hr>
+						 
+
+					<h3>15. Can you select multiple columns in one go from multiple tables?</h3><p>
+					
+					Yes. You can select multiple columns in Inner Join or Outter Join. Suppose the tables are related. This can be achieved using Join statement for columns from both tables. <br>For example,<br> SELECT table1.column_name, table2.column_name FROM table1 INNER JOIN table2 ON table1.id = table2.id;<br> gives commands to retrieve two different tables based on the match in the "id" column. This way, you can concatenate across several columns so that you can easily get complete information from several parts of the database.
+
+					
+				</p><hr>
+				
+					<h3>16.How do you select records based on a pattern?</h3><p>
+					You have to use the LIKE clause for matching the pattern-based records. This LIKE operator is a great savior if you have to match text strings, with wildcards generally used to establish the required pattern. <br>SELECT * FROM table_name WHERE column_name LIKE ‘A%’;<br> it returns all the records which have column value beginning with the letter 'A'. The ‘%’ symbol denotes for any character or characters, whereas ‘-’ stands for exactly one. This feature allows searching or filtering of data with a desired pattern.
+
+					
+				</p>
+			</article>
+			<article>
+				<p>
+				</p>
+			</article>
+			<hr>
+			<article>
+			
+
+				<h3>17.How do I use the IN operator in a SELECT statement?</h3><p>
+				IN operator uses a filter based on a list of values meaning you can check a column's value to be one of a given set.<br> Eg- <br>SELECT * FROM table_name WHERE column_name IN('value1', 'value2', 'value3');<br>This returns rows where the column matches one of the listed values. Writing it this way can be even more efficient than writing multiple instances of OR, and typically it is used to compare a column against a predefined list of values.
+					
+					
+				</p>
+				<hr>
+		
+
+
+
+					<h3>18.How do you use BETWEEN in a SELECT query?</h3><p>
+					The BETWEEN operator is applied in a SELECT query to filter data based on a range of values. It selects those records where the column value will be between the specified range, inclusive of the boundary values. For example, SELECT * FROM table_name WHERE column_name BETWEEN 10 AND 20; This statement will return all rows whose ‘column_name’ has a value between 10 and 20, inclusive 10 and 20. BETWEEN can be used for numbers or dates or text so it is very useful in retrieving records in some range such as dates within one month or prices within some range.
+
+
+					
+				</p>
+				<hr>
+				   
+					<h3>19.Explain how you fetch data from the table which contains NULL values? </h3><p>
+					
+					You would use the IS NULL condition in the WHERE clause to fetch data from a table that has NULL values. <br>For example, <br>SELECT * FROM table_name WHERE column_name IS NULL;<br> returns rows that contain NULL values in the column mentioned. On the contrary, if you want to include rows where a column doesn't have NULL values, then you'd use IS NOT NULL. This is particularly handy when dealing with incomplete or missing data in a database as NULL values signify the lack of data in many columns. 
+			
+				</p>
+				<hr>
+				 
+					<h3>20.How do you use SELECT INTO?</h3><p>
+						SELECT INTO is the command in SQL through which we create a new table and insert data into it from the results of a query.<br> For instance,<br> SELECT * INTO new_table FROM old_table;<br> This would create a new table called new_table, then copy all the data from the old_table into it. This is useful if you want to build a new table as a copy to save some portion of the data, or to do some transformation of the data before building a new table. 
+
+					
+				</p>
+			<hr>
+				
+					<h3>21.What is a use for conditions in the selection of a subset of data from a table?</h3><p>
+			  The use of conditions for selecting a subset of data from a table. <br>
+					The WHERE clause is used against conditions to select a subset of data from the table.<br> For example:<br> SELECT * FROM table_name WHERE column_name = 'value'; <br>This will only retrieve those rows where the value of column_name equals 'value'. Among the other comparison operators are '=', '>', '<', 'LIKE', 'IN', 'BETWEEN', and many more that let you filter according to a certain criterion such as falling within a specific range of dates or matching against a certain exact pattern.
+
+					
+				</p>
+				
+			<hr>
+			</article>								
+			
+			<article>
+				<p>
+				</p>
+			</article>
+			<article>
+				
+					<h3>22. How do you use the DISTINCT keyword so that you receive no duplicate records?</h3><p>
+					DISTINCT keyword eliminates copies of rows from the resultant set of a SELECT statement.<br> For instance, this SELECT statement will return only unique values in that specific column without repeating them.<br> SELECT DISTINCT column_name FROM table_name.<br> When you want to fetch unique records, such as unique customer names or product categories, without repeating any value, this can come quite handy.
+					
+
+					</p><hr>
+									
+			</article>
+		
+			<article>
+										
+											<!-- <div>   commented by me -->
+																
+											<p>
+											Previous Topic==>&emsp; ||&emsp;Next Topic==>
+											<a href="restricting-sorting-data-sql-faq.html">Restricting and sorting data FAQ SQL.</a>&nbsp;&nbsp;
+											</p>
+											<hr>
+											<p><a href="https://www.sankalandtech.com/sql-faq-interview-questions/sql-faq.html">Top SQL Interview Questions</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/employee-salary-management-sql/index.html"> Employee Salary Management FAQ!.</a>&emsp; &emsp;
+												<a href="https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/top-25-plsql-interview-questions.html">Top 25 PL/SQL Interview Questions</a><br>
+											<h3>  Topics for Account Management Case Study</h3><p>
+											
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/index.html">CASE Study SQL (Account Management)</a><br>
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/cross-join-sql.html">Joins With Group by Having</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/equi-join-banking-sql.html"> Equi Join</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/joins-with-subqueries.html">Joins with Subqueries</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/self-join-banking-sql.html"> Self Join</a>&emsp;
+		<a href="https://www.sankalandtech.com/account-management-case-study-sql/outer-join-banking-study-sql.html"> Outer Join</a>&emsp;
+											</p>	
+											<hr>				
+											
+															
+									</div>
+								</section>
+
+							<!-- Section -->
+								
+
+						</div>
+						<div>
+				<!-- footer menu -->
+			</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<section>
+									<header class="">
+										<div>
+										<p>
+
+</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+							<!-- Section -->
+								
+
+							<!-- Section -->
+
+							<!-- Search -->
+								<!--<section id="search" class="alt">
+									<form method="post" action="#">
+										<input type="text" name="query" id="query" placeholder="Search" />
+									</form> 
+								</section> -->
+
+							<!-- Menu -->
+								
+								<nav id="menu">
+									<header class="major">
+										<h2>Topics Wise SQL Interview Questions (FAQ). </h2>
+									</header>
+									<ul>
+									
+									<li>
+			<a href="retrieving-data-sql-select-statement-interview-questions-faq.html">Retrieving Data using the SQL SELECT FAQ</a></li>
+			<li><a href="restricting-sorting-data-sql-faq.html">Restricting and Sorting Data FAQ</a></li>
+			<li><a href="single-row-functions-customize-output-sql-faq.html">Using Single-Row Functions to Customize Output FAQ</a></li>
+			<li><a href="conversion-functions-conditional-expressions-sql-faq.html">Using Conversion Functions and Conditional Expressions FAQ</a></li>
+			<li><a href="aggregated-data-group-functions-sql-faq.html">Reporting Aggregated Data Using Group Functions FAQ</a></li>
+			<li><a href="displaying-data-multiple-tables-sql-faq.html">Displaying Data from Multiple Tables FAQ</a></li>
+			<li><a href="subqueries-solve-queries-sql-faq.html">Using Subqueries to Solve Queries FAQ</a></li>
+			<li><a href="managing-tables-dml-statements-sql-faq.html">Managing Tables using DML Statements FAQ</a></li>
+			<li><a href="managing-indexes-synonyms-sequences-sql-faq.html">Managing Indexes, Synonyms, and Sequences FAQ</a></li>
+			<li><a href="ddl-manage-tables-relationships-sql-faq.html">Using DDL to Manage Tables and Their Relationships FAQ</a></li>
+			<li><a href="managing-views-sql-faq.html">Managing Views FAQ</a></li>
+			<li><a href="set-operators-sql-faq.html">Using Set Operators in SQL FAQ.</a></li>
+			<li><a href="indexing-best-practices-sql-faq.html">Indexing Best Practices FAQ.</a></li>
+			<li><a href="window-functions-analytic-functions-sql-faq.html">Window Functions and Analytic Functions FAQ.</a></li>
+			<li><a href="transactions-acid-properties-sql-faq.html">Understanding Transactions and ACID Properties FAQ.</a></li>
+			<li><a href="performance-optimization-sql-faq.html">Performance Optimization Techniques in SQL FAQ.</a></li>
+			<li><a href="dynamic-sql-faq.html">Dynamic SQL FAQ.</a></li>
+			<li><a href="normalization-faq.html">Normalization FAQ.</a></li>
+			<li><a href="../index.html">Home</a></li>
+			<li><a href="../C/whyC.html">Why C Language</a></li>
+								</ul>
+								</nav>
+
+							<!-- Section   for activities -->
+								<section>
+									<header class="">
+										<div>
+										<p>
+
+										</p>	
+									</div>
+									
+
+									</header>
+									
+			
+								</section>
+
+							<!-- Section -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<ul class="contact">
+										<li class="icon solid fa-envelope"><a href="#">tech2dsm@gmail.com</a></li>
+										<!--<li class="icon solid fa-phone">-----</li>
+										<li class="icon solid fa-home"><br />
+										</li> -->
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; Sankalan Data Tech. All rights reserved. </p>
+
+								</footer>
+
+
+						</div>
+					</div>
+
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+
+	</body>
+</html>

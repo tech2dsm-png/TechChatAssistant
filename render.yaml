@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: tech-chat-assistant
+    runtime: python
+    plan: free
+    # Ensures all dependencies from your 3.13-compatible list are installed
+    buildCommand: "pip install -r requirements.txt"
+    # Production start command using Gunicorn as the process manager
+    startCommand: "gunicorn -w 4 -k uvicorn.workers.UvicornWorker app.main:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: GROQ_API_KEY
+        sync: false # You will be prompted to paste your key in the Render dashboard
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_ENVIRONMENT
+        sync: false
+      - key: PINECONE_INDEX_NAME
+        sync: false

@@ -1,27 +1,27 @@
-# --- Web Framework & Server ---
-Flask==3.1.2
+# --- FastAPI Framework & Server (The Fix) ---
+fastapi==0.115.0
+uvicorn[standard]==0.34.0
 gunicorn==23.0.0
-python-dotenv==1.0.0
-Werkzeug==3.1.4
+python-dotenv==1.1.0
 
 # --- AI & LLM (Groq & LangChain) ---
 groq==0.37.1
-langchain>=0.2.0
-langchain-community>=0.2.0
-langchain-core>=0.2.0
-langchain-groq==1.1.1
-langchain-huggingface==1.2.0
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-core>=0.3.0
+langchain-groq==0.2.0
+langchain-huggingface==0.1.0
 
-# --- Vector Database (THE CRITICAL FIX) ---
-# Replacing 'pinecone-client==3.0.0' with the modern 'pinecone'
-pinecone>=5.4.0
+# --- Vector Database ---
 faiss-cpu==1.13.2
+# Pinecone is included if you still use it for other parts, else remove
+pinecone>=5.4.0 
 
-# --- Core Dependencies (Compatible with Python 3.13) ---
+# --- Core Dependencies (Python 3.13 Compatible) ---
 numpy>=1.26.4
 pydantic>=2.10.0
 requests==2.32.5
 aiohttp>=3.10.6
 beautifulsoup4==4.12.2
-pillow>=10.0.0
+pillow>=11.0.0
 typing-extensions>=4.12.0

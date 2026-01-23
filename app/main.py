@@ -3,15 +3,19 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from app.core.config import settings
-from app.api.v1 import chat  # Import your chat route
+from app.api.v1 import chat
 
-# 1. Initialize the FastAPI app
+# -------------------------------------------------
+# 1. Initialize FastAPI app
+# -------------------------------------------------
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION
 )
 
+# -------------------------------------------------
 # 2. CORS Settings
+# -------------------------------------------------
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -20,18 +24,49 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# 3. Updated Root Route: This now shows your actual Chat UI
+# -------------------------------------------------
+# 3. Root Route (Frontend Safe for Local + Render)
+# -------------------------------------------------
 @app.get("/")
 async def root():
-    # This finds the chat.html in your frontend folder
-    frontend_path = os.path.join(os.getcwd(), "frontend", "chat.html")
-    return FileResponse(frontend_path)
+    # Absolute path to frontend/chat.html
+    frontend_path = os.path.join(
+        os.path.dirname(__file__),   # app/
+        "..",                        # project root
+        "frontend",
+        "chat.html"
+    )
+    frontend_path = os.path.abspath(frontend_path)
 
-# 4. Link your chat logic
-# This connects the frontend to your Groq AI brain
+    # Serve UI if exists, otherwise keep API alive
+    if os.path.exists(frontend_path):
+        return FileResponse(frontend_path)
+
+    return {
+        "status": "Sankalan Tech Assistant running",
+        "message": "Frontend not found. API is live."
+    }
+
+# -------------------------------------------------
+# 4. Health Check (recommended for Render)
+# -------------------------------------------------
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+# -------------------------------------------------
+# 5. API Routes
+# -------------------------------------------------
 app.include_router(chat.router, prefix="/api/v1")
 
+# -------------------------------------------------
+# 6. Local Development Entry Point
+# -------------------------------------------------
 if __name__ == "__main__":
     import uvicorn
-    # This starts the server on http://127.0.0.1:8000
-    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run(
+        "app.main:app",
+        host="127.0.0.1",
+        port=8000,
+        reload=True
+    )

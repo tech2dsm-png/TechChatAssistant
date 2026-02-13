@@ -1,3 +1,4 @@
+import os
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from functools import lru_cache
 
@@ -7,30 +8,50 @@ class Settings(BaseSettings):
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
 
-    # --- API Keys (Loaded from .env) ---
-    GROQ_API_KEY: str                     # REQUIRED for Groq
-    PINECONE_API_KEY: str | None = None   # OPTIONAL, not needed for FAISS
-    TAVILY_API_KEY: str = "optional_for_now"  # OPTIONAL with default
+    # --- Provider Switch ---
+    # Set this to 'ollama' or 'groq' in your .env
+    MODEL_PROVIDER: str = "ollama" 
 
-    # --- AI & Database Settings ---
-    PINECONE_INDEX: str | None = None     # OPTIONAL, not needed for FAISS
-    PRIMARY_MODEL: str = "llama3-70b-8192"  # Using Llama-3-70b via Groq
+    # --- API Keys ---
+    # Optional here so the app doesn't crash if you're only using Ollama
+    GROQ_API_KEY: str | None = None  
+    TAVILY_API_KEY: str = "optional_for_now"
+
+    # --- Model Selection ---
+    PRIMARY_MODEL: str = "llama3-70b-8192"  # For Groq
+    LOCAL_MODEL: str = "llama3.2"           # For Ollama
 
     # --- Config Management ---
     model_config = SettingsConfigDict(
         env_file=".env",
         case_sensitive=True,
-        extra="ignore"  # ignores extra env variables
+        extra="ignore"
     )
 
 @lru_cache()
 def get_settings() -> Settings:
-    """
-    Returns a cached instance of settings. 
-    Using lru_cache ensures we only read the .env file once, 
-    saving CPU and RAM on your machine or Render.
-    """
     return Settings()
 
-# Global instance for easy import
 settings = get_settings()
+
+# --- The Model Factory ---
+def get_llm():
+    """
+    Dynamically returns the correct LLM based on the .env provider.
+    """
+    if settings.MODEL_PROVIDER.lower() == "groq":
+        if not settings.GROQ_API_KEY:
+            raise ValueError("GROQ_API_KEY is missing in .env but provider is set to 'groq'")
+        
+        from langchain_groq import ChatGroq
+        return ChatGroq(
+            api_key=settings.GROQ_API_KEY,
+            model_name=settings.PRIMARY_MODEL,
+            temperature=0
+        )
+    else:
+        from langchain_ollama import ChatOllama
+        return ChatOllama(
+            model=settings.LOCAL_MODEL,
+            temperature=0
+        )

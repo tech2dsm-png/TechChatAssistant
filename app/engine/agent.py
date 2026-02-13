@@ -1,56 +1,76 @@
 import os
-from dotenv import load_dotenv
-from langchain_groq import ChatGroq
+from app.core.config import get_llm, settings
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 
-# Load API Key (Locally from .env, on Render from Environment Variables)
-load_dotenv() 
+# Initialize models via the Factory
+llm = get_llm()
 
-# Initialize models
-# Using a 2026 stable Llama model and efficient embeddings
-llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.3)
+# Embeddings remain local
 embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
 def run_sankalan_agent(user_question: str):
-    # USE DYNAMIC PATHS: This ensures Render can find the folder regardless of root
+    # Dynamic path for the FAISS index
     base_dir = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
     index_path = os.path.join(base_dir, "app", "data", "faiss_index")
     
-    # Safety check for database
     if not os.path.exists(index_path):
-        print(f"CRITICAL: Index not found at {index_path}")
-        return "System Notice: Knowledge Base not found on server. Please ensure 'app/data/faiss_index' is uploaded to GitHub."
+        return "System Notice: Knowledge Base not found."
 
     try:
-        # Load Database (allow_dangerous_deserialization is REQUIRED for FAISS .pkl files)
-        vector_db = FAISS.load_local(
-            index_path, 
-            embeddings, 
-            allow_dangerous_deserialization=True
-        )
+        # Load FAISS index
+        vector_db = FAISS.load_local(index_path, embeddings, allow_dangerous_deserialization=True)
+        results = vector_db.similarity_search_with_score(user_question, k=5)
         
-        results = vector_db.similarity_search_with_score(user_question, k=3)
+        # Threshold: 1.0 is standard. 
         best_score = results[0][1] if results else 99.0
         
-        # Decision Logic: If score is low (lower = more similar in FAISS L2 distance)
-        # Note: 0.6 is a strict threshold; adjust to 1.0 if it's too picky.
-        if best_score < 0.6:
-            sources = {os.path.basename(doc.metadata.get('source', 'Document')) for doc, _ in results}
+        if best_score < 1.0:
+            # --- CASE 1: MATCH FOUND IN YOUR FILES ---
             context = "\n---\n".join([doc.page_content for doc, _ in results])
             
-            system_prompt = f"Answer strictly using this provided context:\n{context}"
-            response = llm.invoke([("system", system_prompt), ("human", user_question)])
+            system_prompt = (
+                "You are a strict Technical Assistant. "
+                "Answer the question ONLY using the provided context. "
+                "If the answer is not in the context, say you do not know.\n\n"
+                f"CONTEXT:\n{context}"
+            )
             
-            source_label = ", ".join(sources)
-            return f"{response.content}\n\n📍 **Source:** {source_label}"
+            response = llm.invoke([("system", system_prompt), ("human", user_question)])
+            answer = response.content if hasattr(response, 'content') else str(response)
+
+            explore_url = "https://www.sankalandtech.com/Tutorials/sql-plsql-faq-interview/retrieving-data-sql-select-statement-interview-questions-faq.html"
+            source_url = "https://www.sankalandtech.com/"
+            
+            # Formatted with \n for a new line
+            footer = (
+                f"\n\nExplore More: To browse all topics, visit our full navigation index at: {explore_url}\n"
+                f"\nSource: {source_url}"
+            )
+            return f"{answer}{footer}"
 
         else:
-            # Fallback to general AI knowledge
-            system_prompt = "You are a helpful Technical Assistant. Answer using your general knowledge."
+            # --- CASE 2: GENERAL KNOWLEDGE FALLBACK (e.g., "What is SQL?") ---
+            system_prompt = (
+                "You are a helpful Technical Assistant. This topic is not in the local Knowledge Base. "
+                "Provide a concise, one-paragraph answer using your general knowledge."
+            )
+            
             response = llm.invoke([("system", system_prompt), ("human", user_question)])
-            return f"{response.content}\n\n🌍 **Source:** General Knowledge (Llama 3)"
+            answer = response.content if hasattr(response, 'content') else str(response)
+            
+            # Professional Fallback Links
+            index_url = "https://www.sankalandtech.com/Tutorials/index.html"
+            source_label = "Global Technical Knowledge"
+            
+            # Formatted with \n for a new line
+            footer = (
+                f"\n\nExplore More: To browse our official tutorials, visit: {index_url}\n"
+                f"Source: {source_label}"
+            )
+            
+            return f"{answer}{footer}"
 
     except Exception as e:
-        print(f"Error in Agent: {e}")
-        return "I encountered a technical error. Please check the server logs."
+        print(f"Error: {e}")
+        return "I encountered a technical error."

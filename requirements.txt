@@ -1,27 +1,28 @@
-# --- FastAPI Framework & Server (The Fix) ---
-fastapi==0.115.0
-uvicorn[standard]==0.34.0
+fastapi==0.109.0
+uvicorn[standard]==0.40.0
 gunicorn==23.0.0
-python-dotenv==1.1.0
+python-dotenv==1.0.0
 
-# --- AI & LLM (Groq & LangChain) ---
+langchain==1.2.6
+langchain-community==0.4.1
+langchain-core==1.2.7
+langchain-huggingface==1.2.0
+langchain-ollama==1.0.1
 groq==0.37.1
-langchain>=0.3.0
-langchain-community>=0.3.0
-langchain-core>=0.3.0
-langchain-groq==0.2.0
-langchain-huggingface==0.1.0
+ollama==0.6.1
+huggingface-hub==0.36.0
+sentence-transformers==5.2.0
+transformers==4.57.6
+torch==2.9.1
 
-# --- Vector Database ---
 faiss-cpu==1.13.2
-# Pinecone is included if you still use it for other parts, else remove
-pinecone>=5.4.0 
+chromadb==1.4.1
 
-# --- Core Dependencies (Python 3.13 Compatible) ---
-numpy>=1.26.4
-pydantic>=2.10.0
-requests==2.32.5
-aiohttp>=3.10.6
 beautifulsoup4==4.12.2
-pillow>=11.0.0
-typing-extensions>=4.12.0
+lxml==6.0.2
+numpy==1.26.4
+pydantic==2.12.5
+requests==2.32.5
+rich==14.2.0
+tqdm==4.67.1
+typing-extensions==4.15.0
